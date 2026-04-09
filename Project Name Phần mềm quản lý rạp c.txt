@@ -1,0 +1,126 @@
+Project Name: Phần mềm quản lý rạp chiếu phim
+Mô tả: Dự án phát triển phần mềm quản lý rạp chiếu phim.
+
+Outcome: Hệ thống phần mềm quản lý rạp chiếu phim được triển khai và vận hành thành công.
+
+Total Effort: 405 man-days
+
+Total Budget: 486.000.000 VND (@ 1.200.000 VND/man-day)
+
+Total Duration: ~136 ngày làm việc (01/08/2025 – 14/02/2026)
+
+1. Giai đoạn Phân tích và Thiết kế (20 man-days)
+Duration: 21 ngày (01/08/2025 - 29/08/2025) - Không thay đổi
+
+1.1. Phân tích yêu cầu hệ thống (8 man-days)
+Code: 1.1
+
+Duration: 10 ngày (01/08 - 14/08/2025)
+
+1.2. Thiết kế kiến trúc hệ thống (12 man-days)
+Code: 1.2
+
+Duration: 11 ngày (15/08 - 29/08/2025)
+
+2. Giai đoạn Phát triển Phần mềm (350 man-days)
+2.1. Module Đăng ký, Đăng nhập (40 man-days)
+Code: 2.1
+
+Duration: 18 ngày (01/09 – 24/09/2025) - Không thay đổi
+
+2.2. Module Đặt vé, Dịch vụ và Thanh toán (60 man-days)
+Code: 2.2
+
+Duration: 25 ngày (25/09 – 29/10/2025) - Không thay đổi
+
+2.3. Module Quản trị Hệ thống (110 man-days)
+Code: 2.3
+
+Duration: 33 ngày (25/09 – 10/11/2025) - Bắt đầu như kế hoạch
+
+2.4. Module Quản lý Rạp chiếu (70 man-days)
+Code: 2.4
+
+Duration: 33 ngày (06/10 – 20/11/2025) - (BẮT ĐẦU GỐI ĐẦU)
+
+2.5. Phát triển Website (40 man-days)
+Code: 2.5
+
+Duration: 32 ngày (20/10 – 04/12/2025) - (BẮT ĐẦU GỐI ĐẦU)
+
+2.6. Tích hợp hệ thống (15 man-days) - [ĐIỀU CHỈNH]
+Code: 2.6
+
+Duration: 8 ngày (05/12 - 16/12/2025)
+
+Effort: 15 man-days (tăng từ 8)
+
+Budget: 18.000.000 VNĐ
+
+Assigned Team: System Architect, 2 Senior Developers, 1 QA Engineer
+
+Outcome: Toàn bộ hệ thống được tích hợp, dữ liệu lưu thông chính xác giữa các module, hiệu năng được tối ưu.
+
+Mô tả công việc: Kết nối tất cả các module, kiểm tra các luồng nghiệp vụ end-to-end, và tối ưu hiệu suất tổng thể.
+
+Sub-packages:
+
+2.6.1: Tích hợp và kiểm thử luồng dữ liệu giữa các module (7 man-days)
+
+2.6.2: Tối ưu hiệu năng CSDL và các API quan trọng (4 man-days)
+
+2.6.3: Rà soát, sửa lỗi tích hợp và chuẩn bị môi trường Staging (4 man-days)
+
+Mốc quan trọng: 16/12/2025: Hoàn thành lập trình và tích hợp.
+
+3. Giai đoạn Kiểm thử & Chỉnh sửa (40 man-days) - [ĐIỀU CHỈNH]
+Code: 3
+
+Duration: 25 ngày (17/12/2025 - 27/01/2026)
+
+Effort: 40 man-days (tăng từ 15)
+
+Budget: 48.000.000 VNĐ
+
+Assigned Team: 3 QA Engineers, 1 Security Tester, 1 Performance Tester
+
+Outcome: Hệ thống ổn định, đáp ứng các tiêu chí nghiệm thu và tiêu chuẩn bảo mật, sẵn sàng cho UAT.
+
+Mô tả công việc: Thực hiện kiểm thử toàn diện trên môi trường Staging để đảm bảo chất lượng trước khi triển khai.
+
+Sub-packages:
+
+3.1: Viết Test Plan và Test Cases chi tiết (8 man-days)
+
+3.2: Kiểm thử chức năng End-to-End (Regression Testing) (15 man-days)
+
+3.3: Kiểm thử hiệu năng và chịu tải (Load Testing) (8 man-days)
+
+3.4: Kiểm thử bảo mật (Vulnerability Assessment) (5 man-days)
+
+3.5: Ghi nhận và theo dõi lỗi (4 man-days)
+
+Mốc quan trọng: 27/01/2026: Hoàn thành kiểm thử và chỉnh sửa.
+
+4. Giai đoạn Bàn giao & Nghiệm thu (10 man-days)
+Code: 4
+
+Duration: 13 ngày (28/01/2026 - 14/02/2026)
+
+Effort: 10 man-days - Không thay đổi
+
+Budget: 12.000.000 VNĐ
+
+Mô tả công việc: Hoàn tất các thủ tục cuối cùng để đóng dự án.
+
+Sub-packages:
+
+4.1: Chuẩn bị tài liệu kỹ thuật và hướng dẫn sử dụng (4 man-days)
+
+4.2: Tổ chức đào tạo cho người dùng (3 man-days)
+
+4.3: Triển khai hệ thống lên Production (2 man-days)
+
+4.4: Hỗ trợ nghiệm thu và ký biên bản bàn giao (1 man-day)
+
+Mốc quan trọng: 14/02/2026: Bàn giao và nghiệm thu dự án.

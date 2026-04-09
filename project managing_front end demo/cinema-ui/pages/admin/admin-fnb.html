@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý F&B</title>
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+    <div class="admin-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo" style="margin-bottom: 2rem; text-align: center;">🎬 CINEMA ADMIN</div>
+            <ul class="sidebar-menu">
+                <li class="sidebar-item">
+                    <a href="admin-dashboard.html" class="sidebar-link">
+                        📊 Dashboard
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="admin-movies.html" class="sidebar-link">
+                        🎬 Quản lý phim
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="admin-cinemas.html" class="sidebar-link">
+                        🏢 Quản lý rạp
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="admin-promotions.html" class="sidebar-link">
+                        🎁 Quản lý khuyến mãi
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="admin-customers.html" class="sidebar-link">
+                        👥 Quản lý khách hàng
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="admin-fnb.html" class="sidebar-link active">
+                        🍿 Quản lý F&B
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="admin-reports.html" class="sidebar-link">
+                        📈 Thống kê
+                    </a>
+                </li>
+                <li class="sidebar-item" style="margin-top: 2rem;">
+                    <a href="../../index.html" class="sidebar-link">
+                        🏠 Về trang chủ
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="#" class="sidebar-link">
+                        🚪 Đăng xuất
+                    </a>
+                </li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <div class="flex-between mb-lg">
+                <div>
+                    <h1 style="font-size: 2rem; margin-bottom: 0.5rem;">Quản lý F&B</h1>
+                    <p style="color: var(--text-secondary);">Quản lý bỏng, nước và combo trong hệ thống</p>
+                </div>
+                <button class="btn btn-primary" onclick="openAddItemModal()">+ Thêm sản phẩm</button>
+            </div>
+
+            <!-- F&B Items Table -->
+            <div>
+                <h3 style="color: var(--primary-color); margin-bottom: 1.5rem; font-size: 1.5rem;">Danh sách Sản phẩm F&B</h3>
+                
+                <div style="background: var(--bg-secondary); border-radius: var(--radius-md); overflow: hidden;">
+                    <table style="width: 100%; border-collapse: collapse;">
+                        <thead>
+                            <tr style="background: var(--bg-primary); border-bottom: 2px solid var(--border-color);">
+                                <th style="padding: 1rem; text-align: left; font-weight: 600; color: var(--text-primary);">STT</th>
+                                <th style="padding: 1rem; text-align: left; font-weight: 600; color: var(--text-primary);">Ảnh</th>
+                                <th style="padding: 1rem; text-align: left; font-weight: 600; color: var(--text-primary);">Tên sản phẩm</th>
+                                <th style="padding: 1rem; text-align: left; font-weight: 600; color: var(--text-primary);">Loại</th>
+                                <th style="padding: 1rem; text-align: left; font-weight: 600; color: var(--text-primary);">Giá</th>
+                                <th style="padding: 1rem; text-align: left; font-weight: 600; color: var(--text-primary);">Số lượng</th>
+                                <th style="padding: 1rem; text-align: left; font-weight: 600; color: var(--text-primary);">Mô tả</th>
+                                <th style="padding: 1rem; text-align: left; font-weight: 600; color: var(--text-primary);">Thao tác</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr onclick="openItemDetail(1)" style="cursor: pointer; border-bottom: 1px solid var(--border-color);" 
+                                onmouseover="this.style.background='var(--bg-primary)'" 
+                                onmouseout="this.style.background='transparent'">
+                                <td style="padding: 1rem; color: var(--text-secondary);">1</td>
+                                <td style="padding: 1rem;">
+                                    <div style="width: 60px; height: 60px; background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%); border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center; font-size: 1.5rem;">🍿</div>
+                                </td>
+                                <td style="padding: 1rem;"><strong style="color: var(--text-primary);">Bỏng Ngô Size L</strong></td>
+                                <td style="padding: 1rem;"><span class="badge badge-warning">Bỏng</span></td>
+                                <td style="padding: 1rem; color: #22c55e; font-weight: 600;">45.000đ</td>
+                                <td style="padding: 1rem; color: var(--text-primary);">250</td>
+                                <td style="padding: 1rem; color: var(--text-secondary);">Bỏng ngô tươi, vị bơ thơm ngon</td>
+                                <td style="padding: 1rem;">
+                                    <button class="btn btn-sm btn-secondary" onclick="event.stopPropagation(); openEditItemModal(1)" style="margin-right: 0.5rem;">✏️</button>
+                                    <button class="btn btn-sm btn-danger" onclick="event.stopPropagation(); deleteItem(1)">🗑️</button>
+                                </td>
+                            </tr>
+                            <tr onclick="openItemDetail(2)" style="cursor: pointer; border-bottom: 1px solid var(--border-color);" 
+                                onmouseover="this.style.background='var(--bg-primary)'" 
+                                onmouseout="this.style.background='transparent'">
+                                <td style="padding: 1rem; color: var(--text-secondary);">2</td>
+                                <td style="padding: 1rem;">
+                                    <div style="width: 60px; height: 60px; background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%); border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center; font-size: 1.5rem;">🍿</div>
+                                </td>
+                                <td style="padding: 1rem;"><strong style="color: var(--text-primary);">Bỏng Ngô Size M</strong></td>
+                                <td style="padding: 1rem;"><span class="badge badge-warning">Bỏng</span></td>
+                                <td style="padding: 1rem; color: #22c55e; font-weight: 600;">35.000đ</td>
+                                <td style="padding: 1rem; color: var(--text-primary);">320</td>
+                                <td style="padding: 1rem; color: var(--text-secondary);">Bỏng ngô tươi, vị bơ thơm ngon</td>
+                                <td style="padding: 1rem;">
+                                    <button class="btn btn-sm btn-secondary" onclick="event.stopPropagation(); openEditItemModal(2)" style="margin-right: 0.5rem;">✏️</button>
+                                    <button class="btn btn-sm btn-danger" onclick="event.stopPropagation(); deleteItem(2)">🗑️</button>
+                                </td>
+                            </tr>
+                            <tr onclick="openItemDetail(3)" style="cursor: pointer; border-bottom: 1px solid var(--border-color);" 
+                                onmouseover="this.style.background='var(--bg-primary)'" 
+                                onmouseout="this.style.background='transparent'">
+                                <td style="padding: 1rem; color: var(--text-secondary);">3</td>
+                                <td style="padding: 1rem;">
+                                    <div style="width: 60px; height: 60px; background: linear-gradient(135deg, #FF6B6B 0%, #C92A2A 100%); border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center; font-size: 1.5rem;">🥤</div>
+                                </td>
+                                <td style="padding: 1rem;"><strong style="color: var(--text-primary);">Coca Cola Size L</strong></td>
+                                <td style="padding: 1rem;"><span class="badge badge-danger">Nước</span></td>
+                                <td style="padding: 1rem; color: #22c55e; font-weight: 600;">35.000đ</td>
+                                <td style="padding: 1rem; color: var(--text-primary);">180</td>
+                                <td style="padding: 1rem; color: var(--text-secondary);">Nước ngọt có gas, mát lạnh</td>
+                                <td style="padding: 1rem;">
+                                    <button class="btn btn-sm btn-secondary" onclick="event.stopPropagation(); openEditItemModal(3)" style="margin-right: 0.5rem;">✏️</button>
+                                    <button class="btn btn-sm btn-danger" onclick="event.stopPropagation(); deleteItem(3)">🗑️</button>
+                                </td>
+                            </tr>
+                            <tr onclick="openItemDetail(4)" style="cursor: pointer; border-bottom: 1px solid var(--border-color);" 
+                                onmouseover="this.style.background='var(--bg-primary)'" 
+                                onmouseout="this.style.background='transparent'">
+                                <td style="padding: 1rem; color: var(--text-secondary);">4</td>
+                                <td style="padding: 1rem;">
+                                    <div style="width: 60px; height: 60px; background: linear-gradient(135deg, #FF6B6B 0%, #C92A2A 100%); border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center; font-size: 1.5rem;">🥤</div>
+                                </td>
+                                <td style="padding: 1rem;"><strong style="color: var(--text-primary);">Pepsi Size L</strong></td>
+                                <td style="padding: 1rem;"><span class="badge badge-danger">Nước</span></td>
+                                <td style="padding: 1rem; color: #22c55e; font-weight: 600;">35.000đ</td>
+                                <td style="padding: 1rem; color: var(--text-primary);">160</td>
+                                <td style="padding: 1rem; color: var(--text-secondary);">Nước ngọt có gas, mát lạnh</td>
+                                <td style="padding: 1rem;">
+                                    <button class="btn btn-sm btn-secondary" onclick="event.stopPropagation(); openEditItemModal(4)" style="margin-right: 0.5rem;">✏️</button>
+                                    <button class="btn btn-sm btn-danger" onclick="event.stopPropagation(); deleteItem(4)">🗑️</button>
+                                </td>
+                            </tr>
+                            <tr onclick="openItemDetail(5)" style="cursor: pointer; border-bottom: 1px solid var(--border-color);" 
+                                onmouseover="this.style.background='var(--bg-primary)'" 
+                                onmouseout="this.style.background='transparent'">
+                                <td style="padding: 1rem; color: var(--text-secondary);">5</td>
+                                <td style="padding: 1rem;">
+                                    <div style="width: 60px; height: 60px; background: linear-gradient(135deg, #51CF66 0%, #2F9E44 100%); border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center; font-size: 1.5rem;">🎁</div>
+                                </td>
+                                <td style="padding: 1rem;"><strong style="color: var(--text-primary);">Combo 1 - Đơn</strong></td>
+                                <td style="padding: 1rem;"><span class="badge badge-success">Combo</span></td>
+                                <td style="padding: 1rem; color: #22c55e; font-weight: 600;">65.000đ</td>
+                                <td style="padding: 1rem; color: var(--text-primary);">95</td>
+                                <td style="padding: 1rem; color: var(--text-secondary);">1 bỏng M + 1 nước L</td>
+                                <td style="padding: 1rem;">
+                                    <button class="btn btn-sm btn-secondary" onclick="event.stopPropagation(); openEditItemModal(5)" style="margin-right: 0.5rem;">✏️</button>
+                                    <button class="btn btn-sm btn-danger" onclick="event.stopPropagation(); deleteItem(5)">🗑️</button>
+                                </td>
+                            </tr>
+                            <tr onclick="openItemDetail(6)" style="cursor: pointer; border-bottom: 1px solid var(--border-color);" 
+                                onmouseover="this.style.background='var(--bg-primary)'" 
+                                onmouseout="this.style.background='transparent'">
+                                <td style="padding: 1rem; color: var(--text-secondary);">6</td>
+                                <td style="padding: 1rem;">
+                                    <div style="width: 60px; height: 60px; background: linear-gradient(135deg, #51CF66 0%, #2F9E44 100%); border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center; font-size: 1.5rem;">🎁</div>
+                                </td>
+                                <td style="padding: 1rem;"><strong style="color: var(--text-primary);">Combo 2 - Đôi</strong></td>
+                                <td style="padding: 1rem;"><span class="badge badge-success">Combo</span></td>
+                                <td style="padding: 1rem; color: #22c55e; font-weight: 600;">120.000đ</td>
+                                <td style="padding: 1rem; color: var(--text-primary);">78</td>
+                                <td style="padding: 1rem; color: var(--text-secondary);">2 bỏng L + 2 nước L</td>
+                                <td style="padding: 1rem;">
+                                    <button class="btn btn-sm btn-secondary" onclick="event.stopPropagation(); openEditItemModal(6)" style="margin-right: 0.5rem;">✏️</button>
+                                    <button class="btn btn-sm btn-danger" onclick="event.stopPropagation(); deleteItem(6)">🗑️</button>
+                                </td>
+                            </tr>
+                            <tr onclick="openItemDetail(7)" style="cursor: pointer;" 
+                                onmouseover="this.style.background='var(--bg-primary)'" 
+                                onmouseout="this.style.background='transparent'">
+                                <td style="padding: 1rem; color: var(--text-secondary);">7</td>
+                                <td style="padding: 1rem;">
+                                    <div style="width: 60px; height: 60px; background: linear-gradient(135deg, #51CF66 0%, #2F9E44 100%); border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center; font-size: 1.5rem;">🎁</div>
+                                </td>
+                                <td style="padding: 1rem;"><strong style="color: var(--text-primary);">Combo 3 - Gia đình</strong></td>
+                                <td style="padding: 1rem;"><span class="badge badge-success">Combo</span></td>
+                                <td style="padding: 1rem; color: #22c55e; font-weight: 600;">199.000đ</td>
+                                <td style="padding: 1rem; color: var(--text-primary);">42</td>
+                                <td style="padding: 1rem; color: var(--text-secondary);">3 bỏng L + 3 nước L + 1 snack</td>
+                                <td style="padding: 1rem;">
+                                    <button class="btn btn-sm btn-secondary" onclick="event.stopPropagation(); openEditItemModal(7)" style="margin-right: 0.5rem;">✏️</button>
+                                    <button class="btn btn-sm btn-danger" onclick="event.stopPropagation(); deleteItem(7)">🗑️</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Add Item Modal -->
+    <div id="addItemModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Thêm Sản phẩm F&B</h2>
+                <span class="close" onclick="closeAddItemModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="addItemForm">
+                    <div class="form-group">
+                        <label for="itemType">Loại sản phẩm *</label>
+                        <select id="itemType" required style="width: 100%; padding: 0.75rem; background: var(--bg-primary); border: 1px solid var(--border-color); border-radius: var(--radius-sm); color: var(--text-primary);">
+                            <option value="">-- Chọn loại --</option>
+                            <option value="popcorn">🍿 Bỏng</option>
+                            <option value="drink">🥤 Nước</option>
+                            <option value="combo">🎁 Combo</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="itemName">Tên sản phẩm *</label>
+                        <input type="text" id="itemName" placeholder="VD: Bỏng Ngô Size L" required>
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div class="form-group">
+                            <label for="itemPrice">Giá (VNĐ) *</label>
+                            <input type="number" id="itemPrice" placeholder="VD: 45000" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="itemQuantity">Số lượng *</label>
+                            <input type="number" id="itemQuantity" placeholder="VD: 100" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="itemDescription">Mô tả *</label>
+                        <textarea id="itemDescription" rows="3" placeholder="VD: Bỏng ngô tươi, vị bơ thơm ngon" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="itemImage">URL ảnh minh họa</label>
+                        <input type="text" id="itemImage" placeholder="VD: https://example.com/image.jpg">
+                        <small style="color: var(--text-secondary); display: block; margin-top: 0.25rem;">Để trống sẽ sử dụng icon mặc định theo loại</small>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeAddItemModal()">Hủy</button>
+                <button class="btn btn-primary" onclick="submitAddItem()">Thêm</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Item Modal -->
+    <div id="editItemModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Chỉnh sửa Sản phẩm F&B</h2>
+                <span class="close" onclick="closeEditItemModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="editItemForm">
+                    <div class="form-group">
+                        <label>Số thứ tự</label>
+                        <input type="text" id="editItemNumber" readonly style="background: var(--bg-primary); cursor: not-allowed;">
+                    </div>
+                    <div class="form-group">
+                        <label for="editItemType">Loại sản phẩm *</label>
+                        <select id="editItemType" required style="width: 100%; padding: 0.75rem; background: var(--bg-primary); border: 1px solid var(--border-color); border-radius: var(--radius-sm); color: var(--text-primary);">
+                            <option value="popcorn">🍿 Bỏng</option>
+                            <option value="drink">🥤 Nước</option>
+                            <option value="combo">🎁 Combo</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="editItemName">Tên sản phẩm *</label>
+                        <input type="text" id="editItemName" required>
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div class="form-group">
+                            <label for="editItemPrice">Giá (VNĐ) *</label>
+                            <input type="number" id="editItemPrice" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="editItemQuantity">Số lượng *</label>
+                            <input type="number" id="editItemQuantity" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="editItemDescription">Mô tả *</label>
+                        <textarea id="editItemDescription" rows="3" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="editItemImage">URL ảnh minh họa</label>
+                        <input type="text" id="editItemImage">
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-danger" onclick="deleteCurrentItem()">Xóa sản phẩm</button>
+                <button class="btn btn-secondary" onclick="closeEditItemModal()">Hủy</button>
+                <button class="btn btn-primary" onclick="submitEditItem()">Cập nhật</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Item Detail Modal -->
+    <div id="itemDetailModal" class="modal">
+        <div class="modal-content" style="max-width: 700px;">
+            <div class="modal-header">
+                <h2>Chi tiết Sản phẩm F&B</h2>
+                <span class="close" onclick="closeItemDetailModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <!-- Item Info -->
+                <div style="margin-bottom: 2rem;">
+                    <div style="display: flex; gap: 2rem; margin-bottom: 1.5rem;">
+                        <div id="detailItemImage" style="width: 120px; height: 120px; background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; font-size: 3rem; flex-shrink: 0;">
+                            🍿
+                        </div>
+                        <div style="flex: 1;">
+                            <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 1rem;">
+                                <div>
+                                    <h3 id="detailItemName" style="color: var(--primary-color); margin: 0 0 0.5rem 0; font-size: 1.5rem;">Bỏng Ngô Size L</h3>
+                                    <p id="detailItemNumber" style="margin: 0; color: var(--text-secondary);">STT: 1</p>
+                                </div>
+                                <span id="detailItemTypeBadge" class="badge badge-warning">Bỏng</span>
+                            </div>
+                            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem;">
+                                <div style="background: var(--bg-primary); padding: 1rem; border-radius: var(--radius-sm);">
+                                    <p style="margin: 0; color: var(--text-secondary); font-size: 0.85rem;">💰 Giá bán</p>
+                                    <p id="detailItemPrice" style="margin: 0.25rem 0 0 0; color: #22c55e; font-weight: 600; font-size: 1.1rem;">45.000đ</p>
+                                </div>
+                                <div style="background: var(--bg-primary); padding: 1rem; border-radius: var(--radius-sm);">
+                                    <p style="margin: 0; color: var(--text-secondary); font-size: 0.85rem;">📦 Tồn kho</p>
+                                    <p id="detailItemQuantity" style="margin: 0.25rem 0 0 0; color: var(--text-primary); font-weight: 600; font-size: 1.1rem;">250</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="background: var(--bg-primary); padding: 1rem; border-radius: var(--radius-sm); margin-bottom: 1rem;">
+                        <p style="margin: 0; color: var(--text-secondary); font-size: 0.85rem;">📝 Mô tả</p>
+                        <p id="detailItemDescription" style="margin: 0.5rem 0 0 0; color: var(--text-primary); line-height: 1.6;">Bỏng ngô tươi, vị bơ thơm ngon</p>
+                    </div>
+                </div>
+
+                <hr style="border: none; border-top: 1px solid var(--border-color); margin: 1.5rem 0;">
+
+                <!-- Item Statistics -->
+                <div>
+                    <h4 style="margin-bottom: 1rem; color: var(--text-primary);">📊 Thống kê bán hàng</h4>
+                    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem;">
+                        <div style="text-align: center; padding: 1rem; background: var(--bg-primary); border-radius: var(--radius-sm);">
+                            <p style="margin: 0; color: var(--text-secondary); font-size: 0.85rem;">Đã bán (tháng)</p>
+                            <p style="margin: 0.5rem 0 0 0; color: var(--primary-color); font-size: 1.5rem; font-weight: 600;">1,245</p>
+                        </div>
+                        <div style="text-align: center; padding: 1rem; background: var(--bg-primary); border-radius: var(--radius-sm);">
+                            <p style="margin: 0; color: var(--text-secondary); font-size: 0.85rem;">Doanh thu (tháng)</p>
+                            <p style="margin: 0.5rem 0 0 0; color: #22c55e; font-size: 1.5rem; font-weight: 600;">56M</p>
+                        </div>
+                        <div style="text-align: center; padding: 1rem; background: var(--bg-primary); border-radius: var(--radius-sm);">
+                            <p style="margin: 0; color: var(--text-secondary); font-size: 0.85rem;">Đánh giá</p>
+                            <p style="margin: 0.5rem 0 0 0; color: #eab308; font-size: 1.5rem; font-weight: 600;">⭐ 4.8</p>
+                        </div>
+                    </div>
+                </div>
+
+                <hr style="border: none; border-top: 1px solid var(--border-color); margin: 1.5rem 0;">
+
+                <!-- Sales History -->
+                <div>
+                    <h4 style="margin-bottom: 1rem; color: var(--text-primary);">📈 Lịch sử bán hàng gần đây</h4>
+                    <div style="background: var(--bg-primary); border-radius: var(--radius-md); overflow: hidden;">
+                        <table style="width: 100%; border-collapse: collapse;">
+                            <thead>
+                                <tr style="background: var(--bg-secondary); border-bottom: 1px solid var(--border-color);">
+                                    <th style="padding: 0.75rem; text-align: left; font-size: 0.85rem; color: var(--text-secondary);">Ngày</th>
+                                    <th style="padding: 0.75rem; text-align: left; font-size: 0.85rem; color: var(--text-secondary);">Số lượng</th>
+                                    <th style="padding: 0.75rem; text-align: left; font-size: 0.85rem; color: var(--text-secondary);">Doanh thu</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr style="border-bottom: 1px solid var(--border-color);">
+                                    <td style="padding: 0.75rem; color: var(--text-primary);">17/10/2024</td>
+                                    <td style="padding: 0.75rem; color: var(--text-primary);">48</td>
+                                    <td style="padding: 0.75rem; color: #22c55e; font-weight: 600;">2.160.000đ</td>
+                                </tr>
+                                <tr style="border-bottom: 1px solid var(--border-color);">
+                                    <td style="padding: 0.75rem; color: var(--text-primary);">16/10/2024</td>
+                                    <td style="padding: 0.75rem; color: var(--text-primary);">52</td>
+                                    <td style="padding: 0.75rem; color: #22c55e; font-weight: 600;">2.340.000đ</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 0.75rem; color: var(--text-primary);">15/10/2024</td>
+                                    <td style="padding: 0.75rem; color: var(--text-primary);">45</td>
+                                    <td style="padding: 0.75rem; color: #22c55e; font-weight: 600;">2.025.000đ</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-danger" onclick="deleteItemFromDetail()">Xóa sản phẩm</button>
+                <button class="btn btn-secondary" onclick="closeItemDetailModal()">Đóng</button>
+                <button class="btn btn-primary" onclick="openEditItemFromDetail()">Cập nhật</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../../js/main.js"></script>
+    <script>
+        // Global state
+        window.currentItemId = null;
+
+        // F&B Item data
+        const fnbData = {
+            1: {
+                number: 1,
+                name: 'Bỏng Ngô Size L',
+                type: 'popcorn',
+                price: 45000,
+                quantity: 250,
+                description: 'Bỏng ngô tươi, vị bơ thơm ngon',
+                image: '',
+                icon: '🍿',
+                iconBg: 'linear-gradient(135deg, #FFD700 0%, #FFA500 100%)',
+                sold: 1245,
+                revenue: 56025000,
+                rating: 4.8
+            },
+            2: {
+                number: 2,
+                name: 'Bỏng Ngô Size M',
+                type: 'popcorn',
+                price: 35000,
+                quantity: 320,
+                description: 'Bỏng ngô tươi, vị bơ thơm ngon',
+                image: '',
+                icon: '🍿',
+                iconBg: 'linear-gradient(135deg, #FFD700 0%, #FFA500 100%)',
+                sold: 1580,
+                revenue: 55300000,
+                rating: 4.7
+            },
+            3: {
+                number: 3,
+                name: 'Coca Cola Size L',
+                type: 'drink',
+                price: 35000,
+                quantity: 180,
+                description: 'Nước ngọt có gas, mát lạnh',
+                image: '',
+                icon: '🥤',
+                iconBg: 'linear-gradient(135deg, #FF6B6B 0%, #C92A2A 100%)',
+                sold: 892,
+                revenue: 31220000,
+                rating: 4.6
+            },
+            4: {
+                number: 4,
+                name: 'Pepsi Size L',
+                type: 'drink',
+                price: 35000,
+                quantity: 160,
+                description: 'Nước ngọt có gas, mát lạnh',
+                image: '',
+                icon: '🥤',
+                iconBg: 'linear-gradient(135deg, #FF6B6B 0%, #C92A2A 100%)',
+                sold: 745,
+                revenue: 26075000,
+                rating: 4.5
+            },
+            5: {
+                number: 5,
+                name: 'Combo 1 - Đơn',
+                type: 'combo',
+                price: 65000,
+                quantity: 95,
+                description: '1 bỏng M + 1 nước L',
+                image: '',
+                icon: '🎁',
+                iconBg: 'linear-gradient(135deg, #51CF66 0%, #2F9E44 100%)',
+                sold: 658,
+                revenue: 42770000,
+                rating: 4.9
+            },
+            6: {
+                number: 6,
+                name: 'Combo 2 - Đôi',
+                type: 'combo',
+                price: 120000,
+                quantity: 78,
+                description: '2 bỏng L + 2 nước L',
+                image: '',
+                icon: '🎁',
+                iconBg: 'linear-gradient(135deg, #51CF66 0%, #2F9E44 100%)',
+                sold: 512,
+                revenue: 61440000,
+                rating: 5.0
+            },
+            7: {
+                number: 7,
+                name: 'Combo 3 - Gia đình',
+                type: 'combo',
+                price: 199000,
+                quantity: 42,
+                description: '3 bỏng L + 3 nước L + 1 snack',
+                image: '',
+                icon: '🎁',
+                iconBg: 'linear-gradient(135deg, #51CF66 0%, #2F9E44 100%)',
+                sold: 324,
+                revenue: 64476000,
+                rating: 4.9
+            }
+        };
+
+        function getTypeBadge(type) {
+            const badges = {
+                'popcorn': '<span class="badge badge-warning">Bỏng</span>',
+                'drink': '<span class="badge badge-danger">Nước</span>',
+                'combo': '<span class="badge badge-success">Combo</span>'
+            };
+            return badges[type] || '';
+        }
+
+        function getTypeLabel(type) {
+            const labels = {
+                'popcorn': 'Bỏng',
+                'drink': 'Nước',
+                'combo': 'Combo'
+            };
+            return labels[type] || '';
+        }
+
+        // Add Item Modal Functions
+        function openAddItemModal() {
+            document.getElementById('addItemModal').style.display = 'block';
+        }
+
+        function closeAddItemModal() {
+            document.getElementById('addItemModal').style.display = 'none';
+            document.getElementById('addItemForm').reset();
+        }
+
+        function submitAddItem() {
+            const type = document.getElementById('itemType').value;
+            const name = document.getElementById('itemName').value;
+            const price = document.getElementById('itemPrice').value;
+            const quantity = document.getElementById('itemQuantity').value;
+            const description = document.getElementById('itemDescription').value;
+
+            if (!type || !name || !price || !quantity || !description) {
+                alert('Vui lòng điền đầy đủ thông tin bắt buộc!');
+                return;
+            }
+
+            alert(`Thêm sản phẩm thành công!\n\nLoại: ${getTypeLabel(type)}\nTên: ${name}\nGiá: ${parseInt(price).toLocaleString('vi-VN')}đ\nSố lượng: ${quantity}`);
+            closeAddItemModal();
+        }
+
+        // Edit Item Modal Functions
+        function openEditItemModal(id) {
+            const item = fnbData[id];
+            if (!item) return;
+
+            document.getElementById('editItemNumber').value = item.number;
+            document.getElementById('editItemType').value = item.type;
+            document.getElementById('editItemName').value = item.name;
+            document.getElementById('editItemPrice').value = item.price;
+            document.getElementById('editItemQuantity').value = item.quantity;
+            document.getElementById('editItemDescription').value = item.description;
+            document.getElementById('editItemImage').value = item.image;
+
+            window.currentItemId = id;
+            document.getElementById('editItemModal').style.display = 'block';
+        }
+
+        function closeEditItemModal() {
+            document.getElementById('editItemModal').style.display = 'none';
+            window.currentItemId = null;
+        }
+
+        function submitEditItem() {
+            const name = document.getElementById('editItemName').value;
+            
+            if (!name) {
+                alert('Vui lòng điền đầy đủ thông tin!');
+                return;
+            }
+
+            alert('Cập nhật thông tin sản phẩm thành công!');
+            closeEditItemModal();
+        }
+
+        function deleteCurrentItem() {
+            if (confirm('Bạn có chắc chắn muốn xóa sản phẩm này? Thao tác này không thể hoàn tác!')) {
+                alert('Đã xóa sản phẩm thành công!');
+                closeEditItemModal();
+            }
+        }
+
+        // Item Detail Modal Functions
+        function openItemDetail(id) {
+            const item = fnbData[id];
+            if (!item) return;
+
+            // Update item info
+            document.getElementById('detailItemNumber').textContent = `STT: ${item.number}`;
+            document.getElementById('detailItemName').textContent = item.name;
+            document.getElementById('detailItemPrice').textContent = item.price.toLocaleString('vi-VN') + 'đ';
+            document.getElementById('detailItemQuantity').textContent = item.quantity;
+            document.getElementById('detailItemDescription').textContent = item.description;
+            document.getElementById('detailItemTypeBadge').innerHTML = getTypeBadge(item.type);
+            
+            // Update icon
+            const iconDiv = document.getElementById('detailItemImage');
+            iconDiv.style.background = item.iconBg;
+            iconDiv.textContent = item.icon;
+
+            // Update statistics section
+            const statsParent = document.querySelector('#itemDetailModal .modal-body > div:nth-child(3) > div');
+            statsParent.innerHTML = `
+                <div style="text-align: center; padding: 1rem; background: var(--bg-primary); border-radius: var(--radius-sm);">
+                    <p style="margin: 0; color: var(--text-secondary); font-size: 0.85rem;">Đã bán (tháng)</p>
+                    <p style="margin: 0.5rem 0 0 0; color: var(--primary-color); font-size: 1.5rem; font-weight: 600;">${item.sold.toLocaleString('vi-VN')}</p>
+                </div>
+                <div style="text-align: center; padding: 1rem; background: var(--bg-primary); border-radius: var(--radius-sm);">
+                    <p style="margin: 0; color: var(--text-secondary); font-size: 0.85rem;">Doanh thu (tháng)</p>
+                    <p style="margin: 0.5rem 0 0 0; color: #22c55e; font-size: 1.5rem; font-weight: 600;">${(item.revenue / 1000000).toFixed(1)}M</p>
+                </div>
+                <div style="text-align: center; padding: 1rem; background: var(--bg-primary); border-radius: var(--radius-sm);">
+                    <p style="margin: 0; color: var(--text-secondary); font-size: 0.85rem;">Đánh giá</p>
+                    <p style="margin: 0.5rem 0 0 0; color: #eab308; font-size: 1.5rem; font-weight: 600;">⭐ ${item.rating}</p>
+                </div>
+            `;
+
+            window.currentItemId = id;
+            document.getElementById('itemDetailModal').style.display = 'block';
+        }
+
+        function closeItemDetailModal() {
+            document.getElementById('itemDetailModal').style.display = 'none';
+            window.currentItemId = null;
+        }
+
+        function openEditItemFromDetail() {
+            closeItemDetailModal();
+            if (window.currentItemId) {
+                openEditItemModal(window.currentItemId);
+            }
+        }
+
+        function deleteItemFromDetail() {
+            if (confirm('Bạn có chắc chắn muốn xóa sản phẩm này? Thao tác này không thể hoàn tác!')) {
+                alert('Đã xóa sản phẩm thành công!');
+                closeItemDetailModal();
+            }
+        }
+
+        function deleteItem(id) {
+            if (confirm('Bạn có chắc chắn muốn xóa sản phẩm này? Thao tác này không thể hoàn tác!')) {
+                alert('Đã xóa sản phẩm thành công!');
+            }
+        }
+
+        // Close modals when clicking outside
+        window.onclick = function(event) {
+            const modals = ['addItemModal', 'editItemModal', 'itemDetailModal'];
+            modals.forEach(modalId => {
+                const modal = document.getElementById(modalId);
+                if (event.target === modal) {
+                    modal.style.display = 'none';
+                }
+            });
+        }
+    </script>
+
+    <style>
+        /* Modal center on screen */
+        .modal .modal-content {
+            margin: 5% auto !important;
+            max-height: 85vh;
+            overflow-y: auto;
+        }
+    </style>
+</body>
+</html>
+
+
+
+

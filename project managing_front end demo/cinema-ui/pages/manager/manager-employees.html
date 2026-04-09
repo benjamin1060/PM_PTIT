@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý nhân viên</title>
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+    <div class="admin-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo" style="margin-bottom: 2rem; text-align: center;">🎬 QUẢN LÝ RẠP</div>
+            <ul class="sidebar-menu">
+                <li class="sidebar-item">
+                    <a href="manager-dashboard.html" class="sidebar-link">
+                        📊 Dashboard
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="manager-employees.html" class="sidebar-link active">
+                        👥 Quản lý nhân viên
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="manager-showtimes.html" class="sidebar-link">
+                        �️ Quản lý suất chiếu
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="manager-rooms.html" class="sidebar-link">
+                        🚪 Quản lý phòng chiếu
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="manager-reports.html" class="sidebar-link">
+                        📊 Báo cáo doanh thu
+                    </a>
+                </li>
+                <li class="sidebar-item" style="margin-top: 2rem;">
+                    <a href="../../index.html" class="sidebar-link">
+                        🏠 Về trang chủ
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="#" class="sidebar-link">
+                        🚪 Đăng xuất
+                    </a>
+                </li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <div class="flex-between mb-lg">
+                <div>
+                    <h1 id="pageTitle" style="font-size: 2rem; margin-bottom: 0.5rem;">Quản lý Nhân viên</h1>
+                    <p style="color: var(--text-secondary);">Chọn rạp để xem danh sách nhân viên</p>
+                </div>
+                <div>
+                    <button id="backToCinemasBtn" class="btn btn-secondary" onclick="showCinemasList()" style="display: none; margin-right: 1rem;">← Quay lại</button>
+                    <button id="addEmployeeBtn" class="btn btn-primary" onclick="openAddEmployeeModal()" style="display: none;">+ Thêm nhân viên</button>
+                </div>
+            </div>
+
+            <!-- Cinemas Table -->
+            <div id="cinemasTable">
+                <h3 style="color: var(--primary-color); margin-bottom: 1.5rem; font-size: 1.5rem;">Danh sách Rạp</h3>
+                
+                <div style="background: var(--bg-secondary); border-radius: var(--radius-md); overflow: hidden;">
+                    <table style="width: 100%; border-collapse: collapse;">
+                        <thead>
+                            <tr style="background: var(--bg-primary); border-bottom: 2px solid var(--border-color);">
+                                <th style="padding: 1rem; text-align: left; font-weight: 600; color: var(--text-primary);">Tên rạp</th>
+                                <th style="padding: 1rem; text-align: left; font-weight: 600; color: var(--text-primary);">Địa chỉ</th>
+                                <th style="padding: 1rem; text-align: left; font-weight: 600; color: var(--text-primary);">Số nhân viên</th>
+                                <th style="padding: 1rem; text-align: left; font-weight: 600; color: var(--text-primary);">Trạng thái</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr onclick="showEmployeesList(1)" style="cursor: pointer; border-bottom: 1px solid var(--border-color);" 
+                                onmouseover="this.style.background='var(--bg-primary)'" 
+                                onmouseout="this.style.background='transparent'">
+                                <td style="padding: 1rem;"><strong style="color: var(--text-primary);">🎬 Galaxy Nguyễn Du</strong></td>
+                                <td style="padding: 1rem; color: var(--text-secondary);">116 Nguyễn Du, Q.1, TP.HCM</td>
+                                <td style="padding: 1rem; color: var(--text-primary);">24 nhân viên</td>
+                                <td style="padding: 1rem;"><span class="badge badge-success">Đang hoạt động</span></td>
+                            </tr>
+                            <tr onclick="showEmployeesList(2)" style="cursor: pointer; border-bottom: 1px solid var(--border-color);" 
+                                onmouseover="this.style.background='var(--bg-primary)'" 
+                                onmouseout="this.style.background='transparent'">
+                                <td style="padding: 1rem;"><strong style="color: var(--text-primary);">🎬 Galaxy Tân Bình</strong></td>
+                                <td style="padding: 1rem; color: var(--text-secondary);">246 Nguyễn Hồng Đào, Tân Bình, TP.HCM</td>
+                                <td style="padding: 1rem; color: var(--text-primary);">28 nhân viên</td>
+                                <td style="padding: 1rem;"><span class="badge badge-success">Đang hoạt động</span></td>
+                            </tr>
+                            <tr onclick="showEmployeesList(3)" style="cursor: pointer; border-bottom: 1px solid var(--border-color);" 
+                                onmouseover="this.style.background='var(--bg-primary)'" 
+                                onmouseout="this.style.background='transparent'">
+                                <td style="padding: 1rem;"><strong style="color: var(--text-primary);">🎬 Galaxy Kinh Dương Vương</strong></td>
+                                <td style="padding: 1rem; color: var(--text-secondary);">718B Kinh Dương Vương, Q.6, TP.HCM</td>
+                                <td style="padding: 1rem; color: var(--text-primary);">20 nhân viên</td>
+                                <td style="padding: 1rem;"><span class="badge badge-success">Đang hoạt động</span></td>
+                            </tr>
+                            <tr onclick="showEmployeesList(4)" style="cursor: pointer; border-bottom: 1px solid var(--border-color);" 
+                                onmouseover="this.style.background='var(--bg-primary)'" 
+                                onmouseout="this.style.background='transparent'">
+                                <td style="padding: 1rem;"><strong style="color: var(--text-primary);">🎬 Galaxy Trung Chánh</strong></td>
+                                <td style="padding: 1rem; color: var(--text-secondary);">P. Trung Mỹ Tây, Q.12, TP.HCM</td>
+                                <td style="padding: 1rem; color: var(--text-primary);">18 nhân viên</td>
+                                <td style="padding: 1rem;"><span class="badge badge-success">Đang hoạt động</span></td>
+                            </tr>
+                            <tr onclick="showEmployeesList(5)" style="cursor: pointer;" 
+                                onmouseover="this.style.background='var(--bg-primary)'" 
+                                onmouseout="this.style.background='transparent'">
+                                <td style="padding: 1rem;"><strong style="color: var(--text-primary);">🎬 Galaxy Linh Trung</strong></td>
+                                <td style="padding: 1rem; color: var(--text-secondary);">Thủ Đức, TP.HCM</td>
+                                <td style="padding: 1rem; color: var(--text-primary);">22 nhân viên</td>
+                                <td style="padding: 1rem;"><span class="badge badge-success">Đang hoạt động</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Employees Table -->
+            <div id="employeesTable" style="display: none;">
+                <h3 id="tableTitle" style="color: var(--primary-color); margin-bottom: 1.5rem; font-size: 1.5rem;">Danh sách Nhân viên</h3>
+                
+                <div style="background: var(--bg-secondary); border-radius: var(--radius-md); overflow: hidden;">
+                    <table style="width: 100%; border-collapse: collapse;">
+                        <thead>
+                            <tr style="background: var(--bg-primary); border-bottom: 2px solid var(--border-color);">
+                                <th style="padding: 1rem; text-align: left; font-weight: 600; color: var(--text-primary);">Mã NV</th>
+                                <th style="padding: 1rem; text-align: left; font-weight: 600; color: var(--text-primary);">Họ tên</th>
+                                <th style="padding: 1rem; text-align: left; font-weight: 600; color: var(--text-primary);">Chức vụ</th>
+                                <th style="padding: 1rem; text-align: left; font-weight: 600; color: var(--text-primary);">Số điện thoại</th>
+                                <th style="padding: 1rem; text-align: left; font-weight: 600; color: var(--text-primary);">Email</th>
+                                <th style="padding: 1rem; text-align: left; font-weight: 600; color: var(--text-primary);">Trạng thái</th>
+                                <th style="padding: 1rem; text-align: left; font-weight: 600; color: var(--text-primary);">Thao tác</th>
+                            </tr>
+                        </thead>
+                        <tbody id="employeesTableBody">
+                            <!-- Will be populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Add Employee Modal -->
+    <div id="addEmployeeModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Thêm Nhân viên</h2>
+                <span class="close" onclick="closeAddEmployeeModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="addEmployeeForm">
+                    <div class="form-group">
+                        <label for="empId">Mã nhân viên *</label>
+                        <input type="text" id="empId" placeholder="VD: NV001" required style="text-transform: uppercase;">
+                    </div>
+                    <div class="form-group">
+                        <label for="empName">Họ tên *</label>
+                        <input type="text" id="empName" placeholder="VD: Nguyễn Văn An" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="empPosition">Chức vụ *</label>
+                        <select id="empPosition" required style="width: 100%; padding: 0.75rem; background: var(--bg-primary); border: 1px solid var(--border-color); border-radius: var(--radius-sm); color: var(--text-primary);">
+                            <option value="">-- Chọn chức vụ --</option>
+                            <option value="manager">👔 Quản lý rạp</option>
+                            <option value="cashier">💰 Thu ngân</option>
+                            <option value="technician">🔧 Kỹ thuật viên</option>
+                            <option value="security">🛡️ Bảo vệ</option>
+                            <option value="cleaner">🧹 Vệ sinh</option>
+                        </select>
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div class="form-group">
+                            <label for="empPhone">Số điện thoại *</label>
+                            <input type="tel" id="empPhone" placeholder="VD: 0901234567" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="empEmail">Email *</label>
+                            <input type="email" id="empEmail" placeholder="VD: an@galaxy.vn" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="empCCCD">CCCD *</label>
+                        <input type="text" id="empCCCD" placeholder="VD: 079012345678" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="empAddress">Địa chỉ *</label>
+                        <textarea id="empAddress" rows="2" placeholder="VD: 123 Lê Lợi, Q.1, TP.HCM" required></textarea>
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div class="form-group">
+                            <label for="empBirthday">Ngày sinh *</label>
+                            <input type="date" id="empBirthday" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="empSalary">Lương cơ bản (VNĐ) *</label>
+                            <input type="number" id="empSalary" placeholder="VD: 8000000" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="empStartDate">Ngày vào làm *</label>
+                        <input type="date" id="empStartDate" required>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeAddEmployeeModal()">Hủy</button>
+                <button class="btn btn-primary" onclick="submitAddEmployee()">Thêm</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Employee Modal -->
+    <div id="editEmployeeModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Chỉnh sửa Thông tin Nhân viên</h2>
+                <span class="close" onclick="closeEditEmployeeModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="editEmployeeForm">
+                    <div class="form-group">
+                        <label>Mã nhân viên</label>
+                        <input type="text" id="editEmpId" readonly style="background: var(--bg-primary); cursor: not-allowed;">
+                    </div>
+                    <div class="form-group">
+                        <label for="editEmpName">Họ tên *</label>
+                        <input type="text" id="editEmpName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="editEmpPosition">Chức vụ *</label>
+                        <select id="editEmpPosition" required style="width: 100%; padding: 0.75rem; background: var(--bg-primary); border: 1px solid var(--border-color); border-radius: var(--radius-sm); color: var(--text-primary);">
+                            <option value="manager">👔 Quản lý rạp</option>
+                            <option value="cashier">💰 Thu ngân</option>
+                            <option value="technician">🔧 Kỹ thuật viên</option>
+                            <option value="security">🛡️ Bảo vệ</option>
+                            <option value="cleaner">🧹 Vệ sinh</option>
+                        </select>
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div class="form-group">
+                            <label for="editEmpPhone">Số điện thoại *</label>
+                            <input type="tel" id="editEmpPhone" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="editEmpEmail">Email *</label>
+                            <input type="email" id="editEmpEmail" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="editEmpAddress">Địa chỉ *</label>
+                        <textarea id="editEmpAddress" rows="2" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="editEmpSalary">Lương cơ bản (VNĐ) *</label>
+                        <input type="number" id="editEmpSalary" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="editEmpStatus">Trạng thái *</label>
+                        <select id="editEmpStatus" required style="width: 100%; padding: 0.75rem; background: var(--bg-primary); border: 1px solid var(--border-color); border-radius: var(--radius-sm); color: var(--text-primary);">
+                            <option value="working">Đang làm việc</option>
+                            <option value="leave">Nghỉ phép</option>
+                            <option value="resigned">Đã nghỉ việc</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-danger" onclick="deleteCurrentEmployee()">Xóa nhân viên</button>
+                <button class="btn btn-secondary" onclick="closeEditEmployeeModal()">Hủy</button>
+                <button class="btn btn-primary" onclick="submitEditEmployee()">Cập nhật</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Employee Detail Modal -->
+    <div id="employeeDetailModal" class="modal">
+        <div class="modal-content" style="max-width: 900px;">
+            <div class="modal-header">
+                <h2>Chi tiết Nhân viên</h2>
+                <span class="close" onclick="closeEmployeeDetailModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <!-- Employee Info -->
+                <div style="margin-bottom: 2rem;">
+                    <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 1.5rem;">
+                        <div>
+                            <h3 id="detailEmpName" style="color: var(--primary-color); margin: 0 0 0.5rem 0; font-size: 1.5rem;">Nguyễn Văn An</h3>
+                            <p id="detailEmpId" style="margin: 0; color: var(--text-secondary);">Mã: NV001</p>
+                        </div>
+                        <span id="detailEmpStatusBadge" class="badge badge-success">Đang làm việc</span>
+                    </div>
+
+                    <div style="background: var(--bg-primary); padding: 1.5rem; border-radius: var(--radius-md); margin-bottom: 1.5rem;">
+                        <h4 style="margin: 0 0 1rem 0; color: var(--text-primary); font-size: 1.1rem;">👤 Thông tin cá nhân</h4>
+                        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem;">
+                            <div>
+                                <p style="margin: 0; color: var(--text-secondary); font-size: 0.85rem;">📅 Ngày sinh</p>
+                                <p id="detailEmpBirthday" style="margin: 0.25rem 0 0 0; color: var(--text-primary); font-weight: 500;">15/03/1995</p>
+                            </div>
+                            <div>
+                                <p style="margin: 0; color: var(--text-secondary); font-size: 0.85rem;">🆔 CCCD</p>
+                                <p id="detailEmpCCCD" style="margin: 0.25rem 0 0 0; color: var(--text-primary); font-weight: 500;">079012345678</p>
+                            </div>
+                            <div>
+                                <p style="margin: 0; color: var(--text-secondary); font-size: 0.85rem;">📱 SĐT</p>
+                                <p id="detailEmpPhone" style="margin: 0.25rem 0 0 0; color: var(--text-primary); font-weight: 500;">0901234567</p>
+                            </div>
+                            <div>
+                                <p style="margin: 0; color: var(--text-secondary); font-size: 0.85rem;">📧 Email</p>
+                                <p id="detailEmpEmail" style="margin: 0.25rem 0 0 0; color: var(--text-primary); font-weight: 500;">an@galaxy.vn</p>
+                            </div>
+                            <div style="grid-column: span 2;">
+                                <p style="margin: 0; color: var(--text-secondary); font-size: 0.85rem;">📍 Địa chỉ</p>
+                                <p id="detailEmpAddress" style="margin: 0.25rem 0 0 0; color: var(--text-primary); font-weight: 500;">123 Lê Lợi, Q.1, TP.HCM</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="background: var(--bg-primary); padding: 1.5rem; border-radius: var(--radius-md);">
+                        <h4 style="margin: 0 0 1rem 0; color: var(--text-primary); font-size: 1.1rem;">💼 Thông tin công việc</h4>
+                        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem;">
+                            <div>
+                                <p style="margin: 0; color: var(--text-secondary); font-size: 0.85rem;">👔 Chức vụ</p>
+                                <p id="detailEmpPosition" style="margin: 0.25rem 0 0 0; color: var(--text-primary); font-weight: 500;">💰 Thu ngân</p>
+                            </div>
+                            <div>
+                                <p style="margin: 0; color: var(--text-secondary); font-size: 0.85rem;">📅 Ngày vào làm</p>
+                                <p id="detailEmpStartDate" style="margin: 0.25rem 0 0 0; color: var(--text-primary); font-weight: 500;">01/04/2024</p>
+                            </div>
+                            <div>
+                                <p style="margin: 0; color: var(--text-secondary); font-size: 0.85rem;">💰 Lương cơ bản</p>
+                                <p id="detailEmpSalary" style="margin: 0.25rem 0 0 0; color: #22c55e; font-weight: 600; font-size: 1.05rem;">8.000.000đ</p>
+                            </div>
+                            <div>
+                                <p style="margin: 0; color: var(--text-secondary); font-size: 0.85rem;">🏢 Rạp làm việc</p>
+                                <p id="detailEmpCinema" style="margin: 0.25rem 0 0 0; color: var(--text-primary); font-weight: 500;">Galaxy Nguyễn Du</p>
+                            </div>
+                            <div>
+                                <p style="margin: 0; color: var(--text-secondary); font-size: 0.85rem;">⏰ Ca làm việc</p>
+                                <p id="detailEmpShift" style="margin: 0.25rem 0 0 0; color: var(--text-primary); font-weight: 500;">Ca sáng (8h-16h)</p>
+                            </div>
+                            <div>
+                                <p style="margin: 0; color: var(--text-secondary); font-size: 0.85rem;">⭐ Đánh giá</p>
+                                <p id="detailEmpRating" style="margin: 0.25rem 0 0 0; color: #eab308; font-weight: 600;">⭐ 4.8/5</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <hr style="border: none; border-top: 1px solid var(--border-color); margin: 1.5rem 0;">
+
+                <!-- Statistics -->
+                <div>
+                    <h4 style="margin-bottom: 1rem; color: var(--text-primary);">📊 Thống kê làm việc (Tháng này)</h4>
+                    <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-bottom: 1.5rem;">
+                        <div style="text-align: center; padding: 1rem; background: var(--bg-primary); border-radius: var(--radius-sm);">
+                            <p style="margin: 0; color: var(--text-secondary); font-size: 0.85rem;">Ngày làm việc</p>
+                            <p style="margin: 0.5rem 0 0 0; color: var(--primary-color); font-size: 1.5rem; font-weight: 600;">22</p>
+                        </div>
+                        <div style="text-align: center; padding: 1rem; background: var(--bg-primary); border-radius: var(--radius-sm);">
+                            <p style="margin: 0; color: var(--text-secondary); font-size: 0.85rem;">Số ca đã làm</p>
+                            <p style="margin: 0.5rem 0 0 0; color: var(--text-primary); font-size: 1.5rem; font-weight: 600;">44</p>
+                        </div>
+                        <div style="text-align: center; padding: 1rem; background: var(--bg-primary); border-radius: var(--radius-sm);">
+                            <p style="margin: 0; color: var(--text-secondary); font-size: 0.85rem;">Tổng giờ làm</p>
+                            <p style="margin: 0.5rem 0 0 0; color: #22c55e; font-size: 1.5rem; font-weight: 600;">176h</p>
+                        </div>
+                        <div style="text-align: center; padding: 1rem; background: var(--bg-primary); border-radius: var(--radius-sm);">
+                            <p style="margin: 0; color: var(--text-secondary); font-size: 0.85rem;">Nghỉ có phép</p>
+                            <p style="margin: 0.5rem 0 0 0; color: #eab308; font-size: 1.5rem; font-weight: 600;">2</p>
+                        </div>
+                    </div>
+                </div>
+
+                <hr style="border: none; border-top: 1px solid var(--border-color); margin: 1.5rem 0;">
+
+                <!-- Work History -->
+                <div>
+                    <h4 style="margin-bottom: 1rem; color: var(--text-primary);">📅 Lịch sử làm việc gần đây</h4>
+                    <div style="background: var(--bg-primary); border-radius: var(--radius-md); overflow: hidden;">
+                        <table style="width: 100%; border-collapse: collapse;">
+                            <thead>
+                                <tr style="background: var(--bg-secondary); border-bottom: 1px solid var(--border-color);">
+                                    <th style="padding: 0.75rem; text-align: left; font-size: 0.85rem; color: var(--text-secondary);">Ngày</th>
+                                    <th style="padding: 0.75rem; text-align: left; font-size: 0.85rem; color: var(--text-secondary);">Ca làm việc</th>
+                                    <th style="padding: 0.75rem; text-align: left; font-size: 0.85rem; color: var(--text-secondary);">Giờ vào</th>
+                                    <th style="padding: 0.75rem; text-align: left; font-size: 0.85rem; color: var(--text-secondary);">Giờ ra</th>
+                                    <th style="padding: 0.75rem; text-align: left; font-size: 0.85rem; color: var(--text-secondary);">Trạng thái</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr style="border-bottom: 1px solid var(--border-color);">
+                                    <td style="padding: 0.75rem; color: var(--text-primary);">17/10/2024</td>
+                                    <td style="padding: 0.75rem; color: var(--text-primary);">Ca sáng</td>
+                                    <td style="padding: 0.75rem; color: var(--text-secondary);">07:58</td>
+                                    <td style="padding: 0.75rem; color: var(--text-secondary);">16:05</td>
+                                    <td style="padding: 0.75rem;"><span class="badge badge-success">Đúng giờ</span></td>
+                                </tr>
+                                <tr style="border-bottom: 1px solid var(--border-color);">
+                                    <td style="padding: 0.75rem; color: var(--text-primary);">16/10/2024</td>
+                                    <td style="padding: 0.75rem; color: var(--text-primary);">Ca sáng</td>
+                                    <td style="padding: 0.75rem; color: var(--text-secondary);">08:02</td>
+                                    <td style="padding: 0.75rem; color: var(--text-secondary);">16:00</td>
+                                    <td style="padding: 0.75rem;"><span class="badge badge-success">Đúng giờ</span></td>
+                                </tr>
+                                <tr style="border-bottom: 1px solid var(--border-color);">
+                                    <td style="padding: 0.75rem; color: var(--text-primary);">15/10/2024</td>
+                                    <td style="padding: 0.75rem; color: var(--text-primary);">Ca sáng</td>
+                                    <td style="padding: 0.75rem; color: var(--text-secondary);">07:55</td>
+                                    <td style="padding: 0.75rem; color: var(--text-secondary);">16:10</td>
+                                    <td style="padding: 0.75rem;"><span class="badge badge-success">Đúng giờ</span></td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 0.75rem; color: var(--text-primary);">14/10/2024</td>
+                                    <td style="padding: 0.75rem; color: var(--text-primary);">Ca sáng</td>
+                                    <td style="padding: 0.75rem; color: var(--text-secondary);">08:15</td>
+                                    <td style="padding: 0.75rem; color: var(--text-secondary);">16:00</td>
+                                    <td style="padding: 0.75rem;"><span class="badge badge-warning">Đi muộn</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-danger" onclick="deleteEmployeeFromDetail()">Xóa nhân viên</button>
+                <button class="btn btn-secondary" onclick="closeEmployeeDetailModal()">Đóng</button>
+                <button class="btn btn-primary" onclick="openEditEmployeeFromDetail()">Cập nhật</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../../js/main.js"></script>
+    <script>
+        // Global state
+        window.currentCinemaId = null;
+        window.currentEmployeeId = null;
+
+        // Cinema names
+        const cinemaNames = {
+            1: 'Galaxy Nguyễn Du',
+            2: 'Galaxy Tân Bình',
+            3: 'Galaxy Kinh Dương Vương',
+            4: 'Galaxy Trung Chánh',
+            5: 'Galaxy Linh Trung'
+        };
+
+        // Employees data by cinema
+        const employeesByCinema = {
+            1: [ // Galaxy Nguyễn Du
+                { id: 'NV001', name: 'Nguyễn Văn An', position: 'cashier', positionLabel: '💰 Thu ngân', phone: '0901234567', email: 'an@galaxy.vn', status: 'working', cccd: '079012345678', address: '123 Lê Lợi, Q.1, TP.HCM', birthday: '15/03/1995', salary: 8000000, startDate: '01/04/2024', shift: 'Ca sáng (8h-16h)', rating: 4.8, daysWorked: 22, shiftsWorked: 44, totalHours: 176, leaves: 2 },
+                { id: 'NV002', name: 'Trần Thị Bình', position: 'cashier', positionLabel: '💰 Thu ngân', phone: '0912345678', email: 'binh@galaxy.vn', status: 'working', cccd: '079023456789', address: '456 Nguyễn Huệ, Q.1, TP.HCM', birthday: '20/08/1998', salary: 7500000, startDate: '15/05/2024', shift: 'Ca chiều (14h-22h)', rating: 4.6, daysWorked: 20, shiftsWorked: 40, totalHours: 160, leaves: 1 },
+                { id: 'NV003', name: 'Lê Minh Châu', position: 'technician', positionLabel: '🔧 Kỹ thuật viên', phone: '0923456789', email: 'chau@galaxy.vn', status: 'working', cccd: '079034567890', address: '789 Trần Hưng Đạo, Q.5, TP.HCM', birthday: '10/11/1992', salary: 12000000, startDate: '01/01/2023', shift: 'Ca hành chính', rating: 4.9, daysWorked: 22, shiftsWorked: 44, totalHours: 176, leaves: 0 },
+                { id: 'NV004', name: 'Phạm Hoàng Dũng', position: 'security', positionLabel: '🛡️ Bảo vệ', phone: '0934567890', email: 'dung@galaxy.vn', status: 'working', cccd: '079045678901', address: '321 Lý Thường Kiệt, Q.10, TP.HCM', birthday: '05/02/1990', salary: 6500000, startDate: '10/03/2024', shift: 'Ca đêm (22h-6h)', rating: 4.5, daysWorked: 22, shiftsWorked: 44, totalHours: 176, leaves: 3 },
+                { id: 'NV005', name: 'Võ Thị Hằng', position: 'cleaner', positionLabel: '🧹 Vệ sinh', phone: '0945678901', email: 'hang@galaxy.vn', status: 'leave', cccd: '079056789012', address: '654 Võ Văn Tần, Q.3, TP.HCM', birthday: '12/07/1988', salary: 6000000, startDate: '20/02/2024', shift: 'Ca sáng (6h-14h)', rating: 4.7, daysWorked: 18, shiftsWorked: 36, totalHours: 144, leaves: 4 }
+            ],
+            2: [ // Galaxy Tân Bình - more employees
+                { id: 'NV006', name: 'Hoàng Văn Cường', position: 'manager', positionLabel: '👔 Quản lý rạp', phone: '0956789012', email: 'cuong@galaxy.vn', status: 'working', cccd: '079067890123', address: '111 Cộng Hòa, Tân Bình, TP.HCM', birthday: '25/04/1985', salary: 18000000, startDate: '01/01/2020', shift: 'Ca hành chính', rating: 4.9, daysWorked: 22, shiftsWorked: 44, totalHours: 176, leaves: 0 },
+                { id: 'NV007', name: 'Đặng Thu Hà', position: 'cashier', positionLabel: '💰 Thu ngân', phone: '0967890123', email: 'ha@galaxy.vn', status: 'working', cccd: '079078901234', address: '222 Trường Chinh, Tân Bình, TP.HCM', birthday: '30/09/1996', salary: 7800000, startDate: '15/06/2023', shift: 'Ca sáng (8h-16h)', rating: 4.7, daysWorked: 22, shiftsWorked: 44, totalHours: 176, leaves: 1 },
+                { id: 'NV008', name: 'Bùi Minh Tuấn', position: 'technician', positionLabel: '🔧 Kỹ thuật viên', phone: '0978901234', email: 'tuan@galaxy.vn', status: 'working', cccd: '079089012345', address: '333 Lạc Long Quân, Tân Bình, TP.HCM', birthday: '18/06/1993', salary: 11500000, startDate: '01/03/2022', shift: 'Ca hành chính', rating: 4.8, daysWorked: 22, shiftsWorked: 44, totalHours: 176, leaves: 0 }
+            ],
+            3: [ // Galaxy Kinh Dương Vương
+                { id: 'NV009', name: 'Phan Thị Mai', position: 'cashier', positionLabel: '💰 Thu ngân', phone: '0989012345', email: 'mai@galaxy.vn', status: 'working', cccd: '079090123456', address: '444 Kinh Dương Vương, Q.6, TP.HCM', birthday: '22/12/1997', salary: 7500000, startDate: '01/07/2024', shift: 'Ca sáng (8h-16h)', rating: 4.6, daysWorked: 20, shiftsWorked: 40, totalHours: 160, leaves: 2 }
+            ],
+            4: [ // Galaxy Trung Chánh
+                { id: 'NV010', name: 'Lý Văn Nam', position: 'security', positionLabel: '🛡️ Bảo vệ', phone: '0990123456', email: 'nam@galaxy.vn', status: 'working', cccd: '079001234567', address: '555 Trung Mỹ Tây, Q.12, TP.HCM', birthday: '14/05/1989', salary: 6500000, startDate: '10/04/2024', shift: 'Ca đêm (22h-6h)', rating: 4.4, daysWorked: 22, shiftsWorked: 44, totalHours: 176, leaves: 1 }
+            ],
+            5: [ // Galaxy Linh Trung
+                { id: 'NV011', name: 'Ngô Thị Lan', position: 'cashier', positionLabel: '💰 Thu ngân', phone: '0901234568', email: 'lan@galaxy.vn', status: 'working', cccd: '079012345679', address: '666 Linh Trung, Thủ Đức, TP.HCM', birthday: '08/03/1995', salary: 7800000, startDate: '01/05/2024', shift: 'Ca chiều (14h-22h)', rating: 4.7, daysWorked: 22, shiftsWorked: 44, totalHours: 176, leaves: 1 }
+            ]
+        };
+
+        // Show/Hide tables
+        function showCinemasList() {
+            document.getElementById('cinemasTable').style.display = 'block';
+            document.getElementById('employeesTable').style.display = 'none';
+            document.getElementById('backToCinemasBtn').style.display = 'none';
+            document.getElementById('addEmployeeBtn').style.display = 'none';
+            document.getElementById('pageTitle').textContent = 'Quản lý Nhân viên';
+            window.currentCinemaId = null;
+        }
+
+        function showEmployeesList(cinemaId) {
+            window.currentCinemaId = cinemaId;
+            const employees = employeesByCinema[cinemaId] || [];
+            
+            // Update header
+            document.getElementById('pageTitle').textContent = cinemaNames[cinemaId];
+            document.getElementById('tableTitle').textContent = `Danh sách Nhân viên - ${cinemaNames[cinemaId]}`;
+            
+            // Generate table rows
+            const tbody = document.getElementById('employeesTableBody');
+            tbody.innerHTML = employees.map(emp => {
+                const statusBadge = emp.status === 'working' ? '<span class="badge badge-success">Đang làm việc</span>' :
+                                   emp.status === 'leave' ? '<span class="badge badge-warning">Nghỉ phép</span>' :
+                                   '<span class="badge badge-danger">Đã nghỉ việc</span>';
+                
+                return `
+                    <tr onclick="openEmployeeDetail('${emp.id}')" style="cursor: pointer; border-bottom: 1px solid var(--border-color);" 
+                        onmouseover="this.style.background='var(--bg-primary)'" 
+                        onmouseout="this.style.background='transparent'">
+                        <td style="padding: 1rem; color: var(--text-secondary);">${emp.id}</td>
+                        <td style="padding: 1rem;"><strong style="color: var(--text-primary);">${emp.name}</strong></td>
+                        <td style="padding: 1rem; color: var(--text-primary);">${emp.positionLabel}</td>
+                        <td style="padding: 1rem; color: var(--text-secondary);">${emp.phone}</td>
+                        <td style="padding: 1rem; color: var(--text-secondary);">${emp.email}</td>
+                        <td style="padding: 1rem;">${statusBadge}</td>
+                        <td style="padding: 1rem;">
+                            <button class="btn btn-sm btn-secondary" onclick="event.stopPropagation(); openEditEmployeeModal('${emp.id}')" style="margin-right: 0.5rem;">✏️</button>
+                            <button class="btn btn-sm btn-danger" onclick="event.stopPropagation(); deleteEmployee('${emp.id}')">🗑️</button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+            
+            // Show/hide elements
+            document.getElementById('cinemasTable').style.display = 'none';
+            document.getElementById('employeesTable').style.display = 'block';
+            document.getElementById('backToCinemasBtn').style.display = 'inline-block';
+            document.getElementById('addEmployeeBtn').style.display = 'inline-block';
+        }
+
+        // Find employee by ID
+        function findEmployee(empId) {
+            for (let cinemaId in employeesByCinema) {
+                const employee = employeesByCinema[cinemaId].find(e => e.id === empId);
+                if (employee) return { employee, cinemaId };
+            }
+            return null;
+        }
+
+        // Add Employee Modal
+        function openAddEmployeeModal() {
+            document.getElementById('addEmployeeModal').style.display = 'block';
+        }
+
+        function closeAddEmployeeModal() {
+            document.getElementById('addEmployeeModal').style.display = 'none';
+            document.getElementById('addEmployeeForm').reset();
+        }
+
+        function submitAddEmployee() {
+            const id = document.getElementById('empId').value;
+            const name = document.getElementById('empName').value;
+            
+            if (!id || !name) {
+                alert('Vui lòng điền đầy đủ thông tin bắt buộc!');
+                return;
+            }
+            
+            alert(`Thêm nhân viên thành công!\n\nMã: ${id}\nTên: ${name}\nRạp: ${cinemaNames[window.currentCinemaId]}`);
+            closeAddEmployeeModal();
+        }
+
+        // Edit Employee Modal
+        function openEditEmployeeModal(empId) {
+            const result = findEmployee(empId);
+            if (!result) return;
+            
+            const emp = result.employee;
+            document.getElementById('editEmpId').value = emp.id;
+            document.getElementById('editEmpName').value = emp.name;
+            document.getElementById('editEmpPosition').value = emp.position;
+            document.getElementById('editEmpPhone').value = emp.phone;
+            document.getElementById('editEmpEmail').value = emp.email;
+            document.getElementById('editEmpAddress').value = emp.address;
+            document.getElementById('editEmpSalary').value = emp.salary;
+            document.getElementById('editEmpStatus').value = emp.status;
+            
+            window.currentEmployeeId = empId;
+            document.getElementById('editEmployeeModal').style.display = 'block';
+        }
+
+        function closeEditEmployeeModal() {
+            document.getElementById('editEmployeeModal').style.display = 'none';
+            window.currentEmployeeId = null;
+        }
+
+        function submitEditEmployee() {
+            alert('Cập nhật thông tin nhân viên thành công!');
+            closeEditEmployeeModal();
+        }
+
+        function deleteCurrentEmployee() {
+            if (confirm('Bạn có chắc chắn muốn xóa nhân viên này? Thao tác này không thể hoàn tác!')) {
+                alert('Đã xóa nhân viên thành công!');
+                closeEditEmployeeModal();
+            }
+        }
+
+        // Employee Detail Modal
+        function openEmployeeDetail(empId) {
+            const result = findEmployee(empId);
+            if (!result) return;
+            
+            const emp = result.employee;
+            const cinemaName = cinemaNames[result.cinemaId];
+            
+            // Update info
+            document.getElementById('detailEmpId').textContent = `Mã: ${emp.id}`;
+            document.getElementById('detailEmpName').textContent = emp.name;
+            document.getElementById('detailEmpBirthday').textContent = emp.birthday;
+            document.getElementById('detailEmpCCCD').textContent = emp.cccd;
+            document.getElementById('detailEmpPhone').textContent = emp.phone;
+            document.getElementById('detailEmpEmail').textContent = emp.email;
+            document.getElementById('detailEmpAddress').textContent = emp.address;
+            document.getElementById('detailEmpPosition').textContent = emp.positionLabel;
+            document.getElementById('detailEmpStartDate').textContent = emp.startDate;
+            document.getElementById('detailEmpSalary').textContent = emp.salary.toLocaleString('vi-VN') + 'đ';
+            document.getElementById('detailEmpCinema').textContent = cinemaName;
+            document.getElementById('detailEmpShift').textContent = emp.shift;
+            document.getElementById('detailEmpRating').textContent = `⭐ ${emp.rating}/5`;
+            
+            // Status badge
+            const statusBadge = emp.status === 'working' ? '<span class="badge badge-success">Đang làm việc</span>' :
+                               emp.status === 'leave' ? '<span class="badge badge-warning">Nghỉ phép</span>' :
+                               '<span class="badge badge-danger">Đã nghỉ việc</span>';
+            document.getElementById('detailEmpStatusBadge').innerHTML = statusBadge;
+            
+            window.currentEmployeeId = empId;
+            document.getElementById('employeeDetailModal').style.display = 'block';
+        }
+
+        function closeEmployeeDetailModal() {
+            document.getElementById('employeeDetailModal').style.display = 'none';
+            window.currentEmployeeId = null;
+        }
+
+        function openEditEmployeeFromDetail() {
+            closeEmployeeDetailModal();
+            if (window.currentEmployeeId) {
+                openEditEmployeeModal(window.currentEmployeeId);
+            }
+        }
+
+        function deleteEmployeeFromDetail() {
+            if (confirm('Bạn có chắc chắn muốn xóa nhân viên này? Thao tác này không thể hoàn tác!')) {
+                alert('Đã xóa nhân viên thành công!');
+                closeEmployeeDetailModal();
+            }
+        }
+
+        function deleteEmployee(empId) {
+            if (confirm('Bạn có chắc chắn muốn xóa nhân viên này? Thao tác này không thể hoàn tác!')) {
+                alert('Đã xóa nhân viên thành công!');
+            }
+        }
+
+        // Close modals when clicking outside
+        window.onclick = function(event) {
+            const modals = ['addEmployeeModal', 'editEmployeeModal', 'employeeDetailModal'];
+            modals.forEach(modalId => {
+                const modal = document.getElementById(modalId);
+                if (event.target === modal) {
+                    modal.style.display = 'none';
+                }
+            });
+        }
+    </script>
+
+    <style>
+        /* Modal center on screen */
+        .modal .modal-content {
+            margin: 5% auto !important;
+            max-height: 85vh;
+            overflow-y: auto;
+        }
+    </style>
+</body>
+</html>
+
+
+

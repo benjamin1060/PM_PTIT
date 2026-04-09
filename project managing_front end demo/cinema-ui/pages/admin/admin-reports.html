@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thống kê toàn hệ thống - Admin</title>
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+    <div class="admin-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo" style="margin-bottom: 2rem; text-align: center;">🎬 CINEMA ADMIN</div>
+            <ul class="sidebar-menu">
+                <li class="sidebar-item">
+                    <a href="admin-dashboard.html" class="sidebar-link">
+                        📊 Dashboard
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="admin-movies.html" class="sidebar-link">
+                        🎬 Quản lý phim
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="admin-cinemas.html" class="sidebar-link">
+                        🏢 Quản lý rạp
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="admin-promotions.html" class="sidebar-link">
+                        🎁 Quản lý khuyến mãi
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="admin-customers.html" class="sidebar-link">
+                        👥 Quản lý khách hàng
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="admin-fnb.html" class="sidebar-link">
+                        🍿 Quản lý F&B
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="admin-reports.html" class="sidebar-link active">
+                        📈 Thống kê
+                    </a>
+                </li>
+                <li class="sidebar-item" style="margin-top: 2rem;">
+                    <a href="../../index.html" class="sidebar-link">
+                        🏠 Về trang chủ
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="#" class="sidebar-link">
+                        🚪 Đăng xuất
+                    </a>
+                </li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <div class="flex-between mb-lg">
+                <div>
+                    <h1 style="font-size: 2rem; margin-bottom: 0.5rem;">Thống kê Toàn hệ thống</h1>
+                    <p style="color: var(--text-secondary);">Tổng quan doanh thu và hoạt động của <strong style="color: var(--primary-color);">toàn bộ chuỗi rạp</strong></p>
+                </div>
+                <div style="display: flex; gap: 1rem;">
+                    <button class="btn btn-secondary" onclick="exportSystemReport()">📥 Xuất báo cáo</button>
+                    <button class="btn btn-primary" onclick="window.print()">🖨️ In báo cáo</button>
+                </div>
+            </div>
+
+            <!-- Filter Bar -->
+            <div style="background: var(--bg-secondary); padding: 1.5rem; border-radius: var(--radius-md); margin-bottom: 2rem;">
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
+                    <div>
+                        <label style="display: block; margin-bottom: 0.5rem; color: var(--text-secondary); font-size: 0.9rem;">Từ ngày</label>
+                        <input type="date" class="form-control" value="2024-01-01" id="startDate">
+                    </div>
+                    <div>
+                        <label style="display: block; margin-bottom: 0.5rem; color: var(--text-secondary); font-size: 0.9rem;">Đến ngày</label>
+                        <input type="date" class="form-control" value="2024-01-31" id="endDate">
+                    </div>
+                    <div>
+                        <label style="display: block; margin-bottom: 0.5rem; color: var(--text-secondary); font-size: 0.9rem;">Rạp chiếu</label>
+                        <select class="form-control" id="cinemaFilter">
+                            <option value="all">Tất cả rạp</option>
+                            <option value="C001">Galaxy Nguyễn Du</option>
+                            <option value="C002">Galaxy Tân Bình</option>
+                            <option value="C003">Galaxy Quang Trung</option>
+                            <option value="C004">Galaxy Kinh Dương Vương</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label style="display: block; margin-bottom: 0.5rem; color: var(--text-secondary); font-size: 0.9rem;">Loại báo cáo</label>
+                        <select class="form-control" id="reportType">
+                            <option value="revenue">Doanh thu</option>
+                            <option value="cinema">Theo rạp</option>
+                            <option value="movie">Theo phim</option>
+                            <option value="customer">Khách hàng</option>
+                        </select>
+                    </div>
+                    <div style="display: flex; align-items: flex-end;">
+                        <button class="btn btn-primary" style="width: 100%;" onclick="filterSystemReport()">🔍 Lọc</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- System Summary Cards -->
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-bottom: 2rem;">
+                <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 1.5rem; border-radius: var(--radius-md); color: white;">
+                    <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 1rem;">
+                        <div>
+                            <p style="margin: 0; opacity: 0.9; font-size: 0.9rem;">Tổng doanh thu hệ thống</p>
+                            <h2 style="margin: 0.5rem 0 0 0; font-size: 2rem;">8.950.000.000đ</h2>
+                        </div>
+                        <div style="background: rgba(255,255,255,0.2); width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem;">
+                            💰
+                        </div>
+                    </div>
+                    <p style="margin: 0; font-size: 0.85rem; opacity: 0.9;">
+                        <span style="color: #4ade80;">↑ 18.2%</span> so với tháng trước
+                    </p>
+                </div>
+
+                <div style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); padding: 1.5rem; border-radius: var(--radius-md); color: white;">
+                    <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 1rem;">
+                        <div>
+                            <p style="margin: 0; opacity: 0.9; font-size: 0.9rem;">Tổng số rạp hoạt động</p>
+                            <h2 style="margin: 0.5rem 0 0 0; font-size: 2rem;">12 rạp</h2>
+                        </div>
+                        <div style="background: rgba(255,255,255,0.2); width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem;">
+                            🏢
+                        </div>
+                    </div>
+                    <p style="margin: 0; font-size: 0.85rem; opacity: 0.9;">
+                        85 phòng chiếu | 12.450 ghế
+                    </p>
+                </div>
+
+                <div style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); padding: 1.5rem; border-radius: var(--radius-md); color: white;">
+                    <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 1rem;">
+                        <div>
+                            <p style="margin: 0; opacity: 0.9; font-size: 0.9rem;">Tổng vé bán ra</p>
+                            <h2 style="margin: 0.5rem 0 0 0; font-size: 2rem;">68.450 vé</h2>
+                        </div>
+                        <div style="background: rgba(255,255,255,0.2); width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem;">
+                            🎫
+                        </div>
+                    </div>
+                    <p style="margin: 0; font-size: 0.85rem; opacity: 0.9;">
+                        Tỷ lệ lấp đầy: <strong>76.8%</strong>
+                    </p>
+                </div>
+
+                <div style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); padding: 1.5rem; border-radius: var(--radius-md); color: white;">
+                    <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 1rem;">
+                        <div>
+                            <p style="margin: 0; opacity: 0.9; font-size: 0.9rem;">Khách hàng thành viên</p>
+                            <h2 style="margin: 0.5rem 0 0 0; font-size: 2rem;">24.580</h2>
+                        </div>
+                        <div style="background: rgba(255,255,255,0.2); width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem;">
+                            👥
+                        </div>
+                    </div>
+                    <p style="margin: 0; font-size: 0.85rem; opacity: 0.9;">
+                        <span style="color: #4ade80;">↑ 1.250</span> thành viên mới
+                    </p>
+                </div>
+            </div>
+
+            <!-- Charts Grid -->
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 2rem;">
+                <!-- System Revenue Chart -->
+                <div style="background: var(--bg-secondary); padding: 1.5rem; border-radius: var(--radius-md);">
+                    <h3 style="color: var(--primary-color); margin: 0 0 1.5rem 0;">Doanh thu toàn hệ thống (7 ngày gần nhất)</h3>
+                    <div style="height: 280px; display: flex; align-items: flex-end; gap: 0.5rem; border-bottom: 2px solid var(--border-color); padding-bottom: 1rem;">
+                        <div style="flex: 1; display: flex; flex-direction: column; align-items: center;">
+                            <div style="width: 100%; background: linear-gradient(to top, var(--primary-color), var(--secondary-color)); height: 160px; border-radius: 4px 4px 0 0; position: relative;">
+                                <span style="position: absolute; top: -25px; left: 50%; transform: translateX(-50%); font-size: 0.75rem; font-weight: 600;">280M</span>
+                            </div>
+                            <span style="margin-top: 0.5rem; font-size: 0.75rem; color: var(--text-secondary);">T2</span>
+                        </div>
+                        <div style="flex: 1; display: flex; flex-direction: column; align-items: center;">
+                            <div style="width: 100%; background: linear-gradient(to top, var(--primary-color), var(--secondary-color)); height: 185px; border-radius: 4px 4px 0 0; position: relative;">
+                                <span style="position: absolute; top: -25px; left: 50%; transform: translateX(-50%); font-size: 0.75rem; font-weight: 600;">320M</span>
+                            </div>
+                            <span style="margin-top: 0.5rem; font-size: 0.75rem; color: var(--text-secondary);">T3</span>
+                        </div>
+                        <div style="flex: 1; display: flex; flex-direction: column; align-items: center;">
+                            <div style="width: 100%; background: linear-gradient(to top, var(--primary-color), var(--secondary-color)); height: 145px; border-radius: 4px 4px 0 0; position: relative;">
+                                <span style="position: absolute; top: -25px; left: 50%; transform: translateX(-50%); font-size: 0.75rem; font-weight: 600;">255M</span>
+                            </div>
+                            <span style="margin-top: 0.5rem; font-size: 0.75rem; color: var(--text-secondary);">T4</span>
+                        </div>
+                        <div style="flex: 1; display: flex; flex-direction: column; align-items: center;">
+                            <div style="width: 100%; background: linear-gradient(to top, var(--primary-color), var(--secondary-color)); height: 195px; border-radius: 4px 4px 0 0; position: relative;">
+                                <span style="position: absolute; top: -25px; left: 50%; transform: translateX(-50%); font-size: 0.75rem; font-weight: 600;">340M</span>
+                            </div>
+                            <span style="margin-top: 0.5rem; font-size: 0.75rem; color: var(--text-secondary);">T5</span>
+                        </div>
+                        <div style="flex: 1; display: flex; flex-direction: column; align-items: center;">
+                            <div style="width: 100%; background: linear-gradient(to top, var(--primary-color), var(--secondary-color)); height: 250px; border-radius: 4px 4px 0 0; position: relative;">
+                                <span style="position: absolute; top: -25px; left: 50%; transform: translateX(-50%); font-size: 0.75rem; font-weight: 600;">425M</span>
+                            </div>
+                            <span style="margin-top: 0.5rem; font-size: 0.75rem; color: var(--text-secondary);">T6</span>
+                        </div>
+                        <div style="flex: 1; display: flex; flex-direction: column; align-items: center;">
+                            <div style="width: 100%; background: linear-gradient(to top, var(--primary-color), var(--secondary-color)); height: 270px; border-radius: 4px 4px 0 0; position: relative;">
+                                <span style="position: absolute; top: -25px; left: 50%; transform: translateX(-50%); font-size: 0.75rem; font-weight: 600;">460M</span>
+                            </div>
+                            <span style="margin-top: 0.5rem; font-size: 0.75rem; color: var(--text-secondary);">T7</span>
+                        </div>
+                        <div style="flex: 1; display: flex; flex-direction: column; align-items: center;">
+                            <div style="width: 100%; background: linear-gradient(to top, var(--primary-color), var(--secondary-color)); height: 265px; border-radius: 4px 4px 0 0; position: relative;">
+                                <span style="position: absolute; top: -25px; left: 50%; transform: translateX(-50%); font-size: 0.75rem; font-weight: 600;">450M</span>
+                            </div>
+                            <span style="margin-top: 0.5rem; font-size: 0.75rem; color: var(--text-secondary);">CN</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Top Movies -->
+                <div style="background: var(--bg-secondary); padding: 1.5rem; border-radius: var(--radius-md);">
+                    <h3 style="color: var(--primary-color); margin: 0 0 1.5rem 0;">Top 5 phim có doanh thu cao nhất</h3>
+                    <div style="display: flex; flex-direction: column; gap: 1rem;">
+                        <div style="background: var(--bg-primary); padding: 1rem; border-radius: var(--radius-sm); display: flex; align-items: center; gap: 1rem;">
+                            <div style="font-size: 1.5rem;">🥇</div>
+                            <div style="flex: 1;">
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                                    <strong style="color: var(--text-primary);">Mai</strong>
+                                    <strong style="color: var(--primary-color);">2.850M</strong>
+                                </div>
+                                <div style="background: var(--bg-secondary); height: 6px; border-radius: 3px; overflow: hidden;">
+                                    <div style="background: linear-gradient(90deg, var(--primary-color), var(--secondary-color)); width: 100%; height: 100%;"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div style="background: var(--bg-primary); padding: 1rem; border-radius: var(--radius-sm); display: flex; align-items: center; gap: 1rem;">
+                            <div style="font-size: 1.5rem;">🥈</div>
+                            <div style="flex: 1;">
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                                    <strong style="color: var(--text-primary);">Godzilla x Kong</strong>
+                                    <strong style="color: var(--primary-color);">2.420M</strong>
+                                </div>
+                                <div style="background: var(--bg-secondary); height: 6px; border-radius: 3px; overflow: hidden;">
+                                    <div style="background: linear-gradient(90deg, var(--primary-color), var(--secondary-color)); width: 85%; height: 100%;"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div style="background: var(--bg-primary); padding: 1rem; border-radius: var(--radius-sm); display: flex; align-items: center; gap: 1rem;">
+                            <div style="font-size: 1.5rem;">🥉</div>
+                            <div style="flex: 1;">
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                                    <strong style="color: var(--text-primary);">Kung Fu Panda 4</strong>
+                                    <strong style="color: var(--primary-color);">1.650M</strong>
+                                </div>
+                                <div style="background: var(--bg-secondary); height: 6px; border-radius: 3px; overflow: hidden;">
+                                    <div style="background: linear-gradient(90deg, var(--primary-color), var(--secondary-color)); width: 58%; height: 100%;"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div style="background: var(--bg-primary); padding: 1rem; border-radius: var(--radius-sm); display: flex; align-items: center; gap: 1rem;">
+                            <div style="font-size: 1.2rem; color: var(--text-secondary);">4</div>
+                            <div style="flex: 1;">
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                                    <strong style="color: var(--text-primary);">Lật Mặt 7</strong>
+                                    <strong style="color: var(--primary-color);">1.280M</strong>
+                                </div>
+                                <div style="background: var(--bg-secondary); height: 6px; border-radius: 3px; overflow: hidden;">
+                                    <div style="background: linear-gradient(90deg, var(--primary-color), var(--secondary-color)); width: 45%; height: 100%;"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div style="background: var(--bg-primary); padding: 1rem; border-radius: var(--radius-sm); display: flex; align-items: center; gap: 1rem;">
+                            <div style="font-size: 1.2rem; color: var(--text-secondary);">5</div>
+                            <div style="flex: 1;">
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                                    <strong style="color: var(--text-primary);">Dune 2</strong>
+                                    <strong style="color: var(--primary-color);">980M</strong>
+                                </div>
+                                <div style="background: var(--bg-secondary); height: 6px; border-radius: 3px; overflow: hidden;">
+                                    <div style="background: linear-gradient(90deg, var(--primary-color), var(--secondary-color)); width: 34%; height: 100%;"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cinema Performance Table -->
+            <div style="margin-bottom: 2rem;">
+                <h3 style="color: var(--primary-color); margin-bottom: 1.5rem; font-size: 1.3rem;">
+                    🏢 Thống kê hiệu suất theo rạp
+                </h3>
+                
+                <div style="background: var(--bg-secondary); border-radius: var(--radius-md); overflow: hidden;">
+                    <table style="width: 100%; border-collapse: collapse;">
+                        <thead>
+                            <tr style="background: var(--bg-primary); border-bottom: 2px solid var(--border-color);">
+                                <th style="padding: 1rem; text-align: left; font-weight: 600; color: var(--text-primary);">Rạp chiếu</th>
+                                <th style="padding: 1rem; text-align: left; font-weight: 600; color: var(--text-primary);">Số phòng</th>
+                                <th style="padding: 1rem; text-align: left; font-weight: 600; color: var(--text-primary);">Số ghế</th>
+                                <th style="padding: 1rem; text-align: left; font-weight: 600; color: var(--text-primary);">Vé bán</th>
+                                <th style="padding: 1rem; text-align: left; font-weight: 600; color: var(--text-primary);">Tỷ lệ lấp đầy</th>
+                                <th style="padding: 1rem; text-align: left; font-weight: 600; color: var(--text-primary);">Doanh thu</th>
+                                <th style="padding: 1rem; text-align: left; font-weight: 600; color: var(--text-primary);">Thao tác</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr onclick="openCinemaDetail('C001')" style="cursor: pointer; border-bottom: 1px solid var(--border-color);" 
+                                onmouseover="this.style.background='var(--bg-primary)'" 
+                                onmouseout="this.style.background='transparent'">
+                                <td style="padding: 1rem;">
+                                    <div style="display: flex; align-items: center; gap: 1rem;">
+                                        <div style="width: 50px; height: 50px; background: linear-gradient(135deg, var(--primary-color), var(--secondary-color)); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.2rem;">🏢</div>
+                                        <div>
+                                            <strong style="color: var(--text-primary); display: block; margin-bottom: 0.25rem;">Galaxy Nguyễn Du</strong>
+                                            <span style="color: var(--text-secondary); font-size: 0.85rem;">📍 Quận 1, TP.HCM</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td style="padding: 1rem; color: var(--text-primary);">8 phòng</td>
+                                <td style="padding: 1rem; color: var(--text-primary);">1.240 ghế</td>
+                                <td style="padding: 1rem; color: var(--text-primary);">
+                                    <strong>8.450 vé</strong>
+                                    <br><span style="font-size: 0.85rem; color: var(--text-secondary);">248 suất</span>
+                                </td>
+                                <td style="padding: 1rem;">
+                                    <div style="display: flex; align-items: center; gap: 0.5rem;">
+                                        <div style="flex: 1; background: var(--bg-primary); height: 8px; border-radius: 4px; overflow: hidden; max-width: 100px;">
+                                            <div style="background: var(--success-color); width: 85%; height: 100%;"></div>
+                                        </div>
+                                        <span style="color: var(--success-color); font-weight: 600; font-size: 0.9rem;">85%</span>
+                                    </div>
+                                </td>
+                                <td style="padding: 1rem;">
+                                    <strong style="color: var(--primary-color); font-size: 1.1rem;">1.250.000.000đ</strong>
+                                    <br><span style="font-size: 0.85rem; color: var(--success-color);">↑ 12.5%</span>
+                                </td>
+                                <td style="padding: 1rem;">
+                                    <button class="btn btn-sm btn-secondary" onclick="event.stopPropagation(); openCinemaDetail('C001')">📊 Chi tiết</button>
+                                </td>
+                            </tr>
+                            <tr onclick="openCinemaDetail('C002')" style="cursor: pointer; border-bottom: 1px solid var(--border-color);" 
+                                onmouseover="this.style.background='var(--bg-primary)'" 
+                                onmouseout="this.style.background='transparent'">
+                                <td style="padding: 1rem;">
+                                    <div style="display: flex; align-items: center; gap: 1rem;">
+                                        <div style="width: 50px; height: 50px; background: linear-gradient(135deg, #f093fb, #f5576c); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.2rem;">🏢</div>
+                                        <div>
+                                            <strong style="color: var(--text-primary); display: block; margin-bottom: 0.25rem;">Galaxy Tân Bình</strong>
+                                            <span style="color: var(--text-secondary); font-size: 0.85rem;">📍 Quận Tân Bình, TP.HCM</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td style="padding: 1rem; color: var(--text-primary);">7 phòng</td>
+                                <td style="padding: 1rem; color: var(--text-primary);">1.080 ghế</td>
+                                <td style="padding: 1rem; color: var(--text-primary);">
+                                    <strong>7.820 vé</strong>
+                                    <br><span style="font-size: 0.85rem; color: var(--text-secondary);">215 suất</span>
+                                </td>
+                                <td style="padding: 1rem;">
+                                    <div style="display: flex; align-items: center; gap: 0.5rem;">
+                                        <div style="flex: 1; background: var(--bg-primary); height: 8px; border-radius: 4px; overflow: hidden; max-width: 100px;">
+                                            <div style="background: var(--success-color); width: 82%; height: 100%;"></div>
+                                        </div>
+                                        <span style="color: var(--success-color); font-weight: 600; font-size: 0.9rem;">82%</span>
+                                    </div>
+                                </td>
+                                <td style="padding: 1rem;">
+                                    <strong style="color: var(--primary-color); font-size: 1.1rem;">1.120.000.000đ</strong>
+                                    <br><span style="font-size: 0.85rem; color: var(--success-color);">↑ 9.8%</span>
+                                </td>
+                                <td style="padding: 1rem;">
+                                    <button class="btn btn-sm btn-secondary" onclick="event.stopPropagation(); openCinemaDetail('C002')">📊 Chi tiết</button>
+                                </td>
+                            </tr>
+                            <tr onclick="openCinemaDetail('C003')" style="cursor: pointer; border-bottom: 1px solid var(--border-color);" 
+                                onmouseover="this.style.background='var(--bg-primary)'" 
+                                onmouseout="this.style.background='transparent'">
+                                <td style="padding: 1rem;">
+                                    <div style="display: flex; align-items: center; gap: 1rem;">
+                                        <div style="width: 50px; height: 50px; background: linear-gradient(135deg, #4facfe, #00f2fe); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.2rem;">🏢</div>
+                                        <div>
+                                            <strong style="color: var(--text-primary); display: block; margin-bottom: 0.25rem;">Galaxy Quang Trung</strong>
+                                            <span style="color: var(--text-secondary); font-size: 0.85rem;">📍 Quận Gò Vấp, TP.HCM</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td style="padding: 1rem; color: var(--text-primary);">6 phòng</td>
+                                <td style="padding: 1rem; color: var(--text-primary);">950 ghế</td>
+                                <td style="padding: 1rem; color: var(--text-primary);">
+                                    <strong>6.580 vé</strong>
+                                    <br><span style="font-size: 0.85rem; color: var(--text-secondary);">186 suất</span>
+                                </td>
+                                <td style="padding: 1rem;">
+                                    <div style="display: flex; align-items: center; gap: 0.5rem;">
+                                        <div style="flex: 1; background: var(--bg-primary); height: 8px; border-radius: 4px; overflow: hidden; max-width: 100px;">
+                                            <div style="background: var(--warning-color); width: 78%; height: 100%;"></div>
+                                        </div>
+                                        <span style="color: var(--warning-color); font-weight: 600; font-size: 0.9rem;">78%</span>
+                                    </div>
+                                </td>
+                                <td style="padding: 1rem;">
+                                    <strong style="color: var(--primary-color); font-size: 1.1rem;">920.000.000đ</strong>
+                                    <br><span style="font-size: 0.85rem; color: var(--success-color);">↑ 7.2%</span>
+                                </td>
+                                <td style="padding: 1rem;">
+                                    <button class="btn btn-sm btn-secondary" onclick="event.stopPropagation(); openCinemaDetail('C003')">📊 Chi tiết</button>
+                                </td>
+                            </tr>
+                            <tr onclick="openCinemaDetail('C004')" style="cursor: pointer; border-bottom: 1px solid var(--border-color);" 
+                                onmouseover="this.style.background='var(--bg-primary)'" 
+                                onmouseout="this.style.background='transparent'">
+                                <td style="padding: 1rem;">
+                                    <div style="display: flex; align-items: center; gap: 1rem;">
+                                        <div style="width: 50px; height: 50px; background: linear-gradient(135deg, #fa709a, #fee140); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.2rem;">🏢</div>
+                                        <div>
+                                            <strong style="color: var(--text-primary); display: block; margin-bottom: 0.25rem;">Galaxy Kinh Dương Vương</strong>
+                                            <span style="color: var(--text-secondary); font-size: 0.85rem;">📍 Quận 6, TP.HCM</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td style="padding: 1rem; color: var(--text-primary);">5 phòng</td>
+                                <td style="padding: 1rem; color: var(--text-primary);">780 ghế</td>
+                                <td style="padding: 1rem; color: var(--text-primary);">
+                                    <strong>5.240 vé</strong>
+                                    <br><span style="font-size: 0.85rem; color: var(--text-secondary);">155 suất</span>
+                                </td>
+                                <td style="padding: 1rem;">
+                                    <div style="display: flex; align-items: center; gap: 0.5rem;">
+                                        <div style="flex: 1; background: var(--bg-primary); height: 8px; border-radius: 4px; overflow: hidden; max-width: 100px;">
+                                            <div style="background: var(--warning-color); width: 72%; height: 100%;"></div>
+                                        </div>
+                                        <span style="color: var(--warning-color); font-weight: 600; font-size: 0.9rem;">72%</span>
+                                    </div>
+                                </td>
+                                <td style="padding: 1rem;">
+                                    <strong style="color: var(--primary-color); font-size: 1.1rem;">750.000.000đ</strong>
+                                    <br><span style="font-size: 0.85rem; color: var(--success-color);">↑ 5.8%</span>
+                                </td>
+                                <td style="padding: 1rem;">
+                                    <button class="btn btn-sm btn-secondary" onclick="event.stopPropagation(); openCinemaDetail('C004')">📊 Chi tiết</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Additional Stats -->
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+                <!-- Customer Stats -->
+                <div style="background: var(--bg-secondary); padding: 1.5rem; border-radius: var(--radius-md);">
+                    <h3 style="color: var(--primary-color); margin: 0 0 1.5rem 0;">📊 Thống kê khách hàng</h3>
+                    <div style="display: flex; flex-direction: column; gap: 1rem;">
+                        <div style="display: flex; justify-content: space-between; padding: 1rem; background: var(--bg-primary); border-radius: var(--radius-sm);">
+                            <span style="color: var(--text-primary);">Khách hàng mới (tháng này)</span>
+                            <strong style="color: var(--primary-color);">1.250</strong>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; padding: 1rem; background: var(--bg-primary); border-radius: var(--radius-sm);">
+                            <span style="color: var(--text-primary);">Khách hàng VIP</span>
+                            <strong style="color: var(--primary-color);">3.840</strong>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; padding: 1rem; background: var(--bg-primary); border-radius: var(--radius-sm);">
+                            <span style="color: var(--text-primary);">Tỷ lệ giữ chân khách hàng</span>
+                            <strong style="color: var(--success-color);">87.5%</strong>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; padding: 1rem; background: var(--bg-primary); border-radius: var(--radius-sm);">
+                            <span style="color: var(--text-primary);">Số vé TB/khách hàng</span>
+                            <strong style="color: var(--primary-color);">2.78 vé</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- F&B Stats -->
+                <div style="background: var(--bg-secondary); padding: 1.5rem; border-radius: var(--radius-md);">
+                    <h3 style="color: var(--primary-color); margin: 0 0 1.5rem 0;">🍿 Thống kê F&B</h3>
+                    <div style="display: flex; flex-direction: column; gap: 1rem;">
+                        <div style="display: flex; justify-content: space-between; padding: 1rem; background: var(--bg-primary); border-radius: var(--radius-sm);">
+                            <span style="color: var(--text-primary);">Tổng doanh thu F&B</span>
+                            <strong style="color: var(--primary-color);">2.350.000.000đ</strong>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; padding: 1rem; background: var(--bg-primary); border-radius: var(--radius-sm);">
+                            <span style="color: var(--text-primary);">Tỷ lệ F&B/Vé</span>
+                            <strong style="color: var(--primary-color);">26.3%</strong>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; padding: 1rem; background: var(--bg-primary); border-radius: var(--radius-sm);">
+                            <span style="color: var(--text-primary);">Sản phẩm bán chạy nhất</span>
+                            <strong style="color: var(--primary-color);">Bắp rang bơ</strong>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; padding: 1rem; background: var(--bg-primary); border-radius: var(--radius-sm);">
+                            <span style="color: var(--text-primary);">Giá trị TB/đơn hàng</span>
+                            <strong style="color: var(--primary-color);">85.000đ</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Cinema Detail Modal -->
+    <div id="cinemaDetailModal" class="modal">
+        <div class="modal-content" style="max-width: 1000px; margin: 5% auto;">
+            <div class="modal-header">
+                <h2>Chi tiết thống kê - Galaxy Nguyễn Du</h2>
+                <span class="close" onclick="closeCinemaDetailModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <!-- Cinema Info -->
+                <div style="background: var(--bg-primary); padding: 1.5rem; border-radius: var(--radius-sm); margin-bottom: 2rem;">
+                    <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem;">
+                        <div style="text-align: center;">
+                            <p style="margin: 0 0 0.5rem 0; color: var(--text-secondary); font-size: 0.85rem;">Tổng doanh thu</p>
+                            <h3 style="margin: 0; color: var(--primary-color); font-size: 1.3rem;">1.250M</h3>
+                        </div>
+                        <div style="text-align: center;">
+                            <p style="margin: 0 0 0.5rem 0; color: var(--text-secondary); font-size: 0.85rem;">Số vé bán</p>
+                            <h3 style="margin: 0; color: var(--primary-color); font-size: 1.3rem;">8.450</h3>
+                        </div>
+                        <div style="text-align: center;">
+                            <p style="margin: 0 0 0.5rem 0; color: var(--text-secondary); font-size: 0.85rem;">Tỷ lệ lấp đầy</p>
+                            <h3 style="margin: 0; color: var(--success-color); font-size: 1.3rem;">85%</h3>
+                        </div>
+                        <div style="text-align: center;">
+                            <p style="margin: 0 0 0.5rem 0; color: var(--text-secondary); font-size: 0.85rem;">Số suất chiếu</p>
+                            <h3 style="margin: 0; color: var(--primary-color); font-size: 1.3rem;">248</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Revenue by Room -->
+                <h4 style="color: var(--primary-color); margin: 0 0 1rem 0;">Doanh thu theo phòng chiếu</h4>
+                <div style="max-height: 300px; overflow-y: auto; margin-bottom: 2rem;">
+                    <table style="width: 100%; border-collapse: collapse;">
+                        <thead style="position: sticky; top: 0; background: var(--bg-secondary); z-index: 1;">
+                            <tr style="border-bottom: 2px solid var(--border-color);">
+                                <th style="padding: 0.75rem; text-align: left; font-weight: 600; color: var(--text-primary);">Phòng</th>
+                                <th style="padding: 0.75rem; text-align: left; font-weight: 600; color: var(--text-primary);">Loại</th>
+                                <th style="padding: 0.75rem; text-align: left; font-weight: 600; color: var(--text-primary);">Suất chiếu</th>
+                                <th style="padding: 0.75rem; text-align: left; font-weight: 600; color: var(--text-primary);">Vé bán</th>
+                                <th style="padding: 0.75rem; text-align: left; font-weight: 600; color: var(--text-primary);">Lấp đầy</th>
+                                <th style="padding: 0.75rem; text-align: left; font-weight: 600; color: var(--text-primary);">Doanh thu</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr style="border-bottom: 1px solid var(--border-color);">
+                                <td style="padding: 0.75rem;"><strong style="color: var(--text-primary);">Phòng 1</strong></td>
+                                <td style="padding: 0.75rem; color: var(--text-secondary);">Standard 2D</td>
+                                <td style="padding: 0.75rem; color: var(--text-secondary);">35 suất</td>
+                                <td style="padding: 0.75rem; color: var(--text-secondary);">1.180 vé</td>
+                                <td style="padding: 0.75rem;"><span class="badge badge-success">88%</span></td>
+                                <td style="padding: 0.75rem;"><strong style="color: var(--primary-color);">168M</strong></td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid var(--border-color);">
+                                <td style="padding: 0.75rem;"><strong style="color: var(--text-primary);">Phòng 2</strong></td>
+                                <td style="padding: 0.75rem; color: var(--text-secondary);">Standard 3D</td>
+                                <td style="padding: 0.75rem; color: var(--text-secondary);">32 suất</td>
+                                <td style="padding: 0.75rem; color: var(--text-secondary);">1.050 vé</td>
+                                <td style="padding: 0.75rem;"><span class="badge badge-success">85%</span></td>
+                                <td style="padding: 0.75rem;"><strong style="color: var(--primary-color);">160M</strong></td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid var(--border-color);">
+                                <td style="padding: 0.75rem;"><strong style="color: var(--text-primary);">Phòng 3</strong></td>
+                                <td style="padding: 0.75rem; color: var(--text-secondary);">IMAX</td>
+                                <td style="padding: 0.75rem; color: var(--text-secondary);">28 suất</td>
+                                <td style="padding: 0.75rem; color: var(--text-secondary);">980 vé</td>
+                                <td style="padding: 0.75rem;"><span class="badge badge-success">90%</span></td>
+                                <td style="padding: 0.75rem;"><strong style="color: var(--primary-color);">195M</strong></td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid var(--border-color);">
+                                <td style="padding: 0.75rem;"><strong style="color: var(--text-primary);">Phòng 4</strong></td>
+                                <td style="padding: 0.75rem; color: var(--text-secondary);">VIP</td>
+                                <td style="padding: 0.75rem; color: var(--text-secondary);">25 suất</td>
+                                <td style="padding: 0.75rem; color: var(--text-secondary);">720 vé</td>
+                                <td style="padding: 0.75rem;"><span class="badge badge-warning">78%</span></td>
+                                <td style="padding: 0.75rem;"><strong style="color: var(--primary-color);">145M</strong></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Top Movies in this Cinema -->
+                <h4 style="color: var(--primary-color); margin: 0 0 1rem 0;">Top phim có doanh thu cao nhất</h4>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                    <div style="background: var(--bg-primary); padding: 1rem; border-radius: var(--radius-sm);">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                            <strong style="color: var(--text-primary);">Mai</strong>
+                            <strong style="color: var(--primary-color);">420M</strong>
+                        </div>
+                        <p style="margin: 0; color: var(--text-secondary); font-size: 0.85rem;">2.850 vé | 42 suất</p>
+                    </div>
+                    <div style="background: var(--bg-primary); padding: 1rem; border-radius: var(--radius-sm);">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                            <strong style="color: var(--text-primary);">Godzilla x Kong</strong>
+                            <strong style="color: var(--primary-color);">350M</strong>
+                        </div>
+                        <p style="margin: 0; color: var(--text-secondary); font-size: 0.85rem;">2.180 vé | 38 suất</p>
+                    </div>
+                    <div style="background: var(--bg-primary); padding: 1rem; border-radius: var(--radius-sm);">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                            <strong style="color: var(--text-primary);">Kung Fu Panda 4</strong>
+                            <strong style="color: var(--primary-color);">280M</strong>
+                        </div>
+                        <p style="margin: 0; color: var(--text-secondary); font-size: 0.85rem;">1.920 vé | 35 suất</p>
+                    </div>
+                    <div style="background: var(--bg-primary); padding: 1rem; border-radius: var(--radius-sm);">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                            <strong style="color: var(--text-primary);">Lật Mặt 7</strong>
+                            <strong style="color: var(--primary-color);">200M</strong>
+                        </div>
+                        <p style="margin: 0; color: var(--text-secondary); font-size: 0.85rem;">1.500 vé | 28 suất</p>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" onclick="exportCinemaReport()">📥 Xuất báo cáo</button>
+                <button class="btn btn-secondary" onclick="closeCinemaDetailModal()">Đóng</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../../js/main.js"></script>
+    <script>
+        // Filter System Report
+        function filterSystemReport() {
+            const startDate = document.getElementById('startDate').value;
+            const endDate = document.getElementById('endDate').value;
+            const cinema = document.getElementById('cinemaFilter').value;
+            const reportType = document.getElementById('reportType').value;
+            
+            alert(`Đang lọc báo cáo hệ thống:\nTừ: ${startDate}\nĐến: ${endDate}\nRạp: ${cinema}\nLoại: ${reportType}`);
+            // Implement filter logic here
+        }
+
+        // Export System Report
+        function exportSystemReport() {
+            alert('Đang xuất báo cáo toàn hệ thống ra file Excel...');
+            // Implement export logic here
+        }
+
+        // Open Cinema Detail Modal
+        function openCinemaDetail(cinemaId) {
+            document.getElementById('cinemaDetailModal').style.display = 'block';
+        }
+
+        function closeCinemaDetailModal() {
+            document.getElementById('cinemaDetailModal').style.display = 'none';
+        }
+
+        // Export Cinema Report
+        function exportCinemaReport() {
+            alert('Đang xuất báo cáo chi tiết rạp...');
+            closeCinemaDetailModal();
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('cinemaDetailModal');
+            if (event.target == modal) {
+                closeCinemaDetailModal();
+            }
+        }
+    </script>
+</body>
+</html>

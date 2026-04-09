@@ -1,0 +1,358 @@
+
+Use case description:	4
+1. Đặt vé & thanh toán:	4
+1.1 Use case Đặt vé xem phim Online	4
+1.2 Use case Đặt vé xem phim trực tiếp tại quầy	4
+2. Quản trị hệ thống	6
+2.1 Use case Quản lý chuỗi rạp chiếu	6
+2.2 Use case Quản lý phim	7
+2.3 Use case Quản lý khuyến mãi	8
+2.4 Use case Quản lý khách hàng	9
+3. Quản lý rạp chiếu phim	10
+3.1 Use case Quản lý phòng chiếu	10
+3.2 Use case Quản lý suất chiếu	10
+3.3 Use case Quản lý nhân viên	11
+3.4 Use case Quản lý dịch vụ F&B (Food & Beverage)	11
+
+Use case description: 
+1. Đặt vé & thanh toán:
+1.1 Use case Đặt vé xem phim Online
+Use case
+Đặt vé xem phim online
+Actor
+Khách hàng
+Preconditions
+Khách hàng có tài khoản đăng nhập vào hệ thống
+Post conditions
+Khách hàng đặt vé xem phim thành công.
+Basic flow
+1. Khách hàng truy cập thành công vào hệ thống
+2. Hệ thống hiển thị giao diện chính của website.
+3. Khách hàng nhấn vào tên hoặc poster phim mà mình muốn đặt vé.
+4. Hệ thống hiển thị giao diện chọn rạp chiếu
+5. Khách hàng chọn rạp chiếu muốn xem
+6. Giao diện chọn suất chiếu hiện lên
+7. Khách hàng chọn suất chiếu mong muốn
+8. Hệ thống hiển thị giao diện chọn ghế ngồi trong rạp, những ghế VIP có màu đậm hơn những ghế thường, những ghế nào đã được đặt được làm mờ và không thể click chọn.
+9. Khách hàng chọn ghế ngồi mong muốn, có thể chọn được nhiều hơn một ghế ngồi.
+10. Hệ thống hiển thị giao diện của dịch vụ F&B.
+11. Khách hàng chọn mua bỏng và nước, ấn Next
+12. Hệ thống hiển thị tổng số tiền cần thanh toán và lựa chọn nhập /chọn voucher giảm giá.
+13. Khách hàng chọn mã giảm giá, ấn Next.
+14. Hệ thống hiển thị giao diện thanh toán cùng mã QR.
+15. Khách hàng thanh toán sử dụng QR.
+16. Hệ thống hiển thị thông báo đặt vé thành công
+Alternative flow
+11.a1 Khách hàng không mua bỏng và nước, ấn Next
+Use case tiếp tục bước 12.
+
+13.a1 Khách hàng không chọn mã giảm giá, nhấn Next
+Use case tiếp tục bước 14.
+Exception flow
+
+
+
+
+1.2 Use case Đặt vé xem phim trực tiếp tại quầy
+Use case
+Đặt vé xem phim trực tiếp tại quầy.
+Actor
+Khách hàng, nhân viên tại quầy.
+Preconditions
+Nhân viên có tài khoản đăng nhập vào hệ thống.
+Post conditions
+Khách hàng mua được vé xem phim thành công.
+Basic flow
+1. Nhân viên đăng nhập vào hệ thống
+2. Hệ thống hiển thị giao diện chính của nhân viên.
+3. Khách hàng yêu cầu đặt vé xem phim
+4. Nhân viên hỏi khách hàng muốn xem phim nào
+5. Khách hàng trả lời nhân viên phim mình muốn xem
+6. Nhân viên click vào chức năng đặt vé xem phim. Sau đó nhấn vào tên hoặc poster phim mà khách hàng muốn mua vé đang hiển thị trên giao diện.
+7. Giao diện chọn suất chiếu hiện lên
+8. Nhân viên yêu cầu khách hàng nhìn vào màn hình để xem những suất chiếu có thể xem được của phim. Yêu cầu khách hàng chọn
+9. Khách hàng nói cho nhân viên biết suất chiếu mong muốn của mình
+10. Nhân viên click chọn suất chiếu khách hàng yêu cầu trên giao diện chọn suất chiếu.
+11. Hệ thống hiển thị giao diện chọn ghế ngồi trong rạp, những ghế VIP có màu đậm hơn những ghế thường, những ghế nào đã được đặt được làm mờ và không thể click chọn được.
+12. Nhân viên yêu cầu khách hàng nhìn vào màn hình để xem những suất chiếu có thể xem được của phim. Yêu cầu khách hàng chọn
+13. Khách hàng chọn ghế ngồi trong những ghế ngồi còn trống.
+14. Nhân viên click chọn những ghế ngồi mà khách hàng đã chọn trên giao diện. Sau đó click Next
+15. Giao diện của dịch vụ F&B.
+16. Nhân viên hỏi khách hàng có muốn mua bỏng và nước không
+17. Khách hàng trả lời Không. 
+18. Nhân viên nhấn Next
+19. Hệ thống hiển thị số tiền cần thanh toán với lựa chọn nhập mã/chọn voucher giảm giá. 
+20. Nhân viên hỏi khách hàng liệu khách hàng có voucher giảm giá
+21. Khách hàng nói Không có voucher giảm giá
+22. Nhân viên nhấn nút Next.
+23. Giao diện hiển thị QR thanh toán
+24. Nhân viên yêu cầu khách hàng quét mã QR đang được hiển thị để thanh toán
+25. Khách hàng thanh toán
+26. Giao diện hiển thị thông báo thanh toán thành công. 
+27. Nhân viên thông báo khách hàng đã thanh toán thành công. 
+28. Hệ thống lưu thông tin vé của khách. In ra vé cho khách hàng.
+
+
+Alternative flow
+17.a1 Khách hàng trả lời Có
+17.a2 Nhân viên hỏi khách hàng muốn mua bao nhiêu cốc nước và bịch bỏng. 
+17.a3 Khách hàng trả lời muốn mua 2 nước và 2 bỏng.
+17.a4 Nhân viên click chọn số lượng nước và bỏng là 2, sau đó nhấn Next
+Use case tiếp tục bước 18.
+
+21.a1 Khách hàng nói có voucher giảm giá, sau đó đưa voucher cho nhân viên
+21.a2 Nhân viên nhập voucher của khách hàng, thông báo số tiền cần thanh toán cho khách hàng, nhấn nút Next
+Use case tiếp tục bước 22.
+Exception flow
+
+
+
+
+2. Quản trị hệ thống
+2.1 Use case Quản lý chuỗi rạp chiếu 
+Use case
+Quản lý rạp chiếu
+Actor
+Quản trị hệ thống
+Preconditions
+Phải đăng nhập tài khoản dành cho Quản trị hệ thống để sử dụng chức năng
+Post conditions
+Xem được đầy đủ thông tin của các rạp chiếu đang có trong chuỗi rạp.
+Basic flow
+1. Quản trị hệ thống đăng nhập vào hệ thống
+2. Hệ thống hiển thị giao diện chính của người quản lý.
+3. Người quản trị sẽ click vào chức năng quản lý rạp.
+4.  Hệ thống hiển thị danh sách các rạp (tên rạp, vị trí, số lượng phòng chiếu) và nút thêm, xóa rạp.
+5. Người quản trị click vào 1 rạp bất kì.
+6. Hệ thống sẽ hiển thị thông tin các phòng chiếu: lịch sử chiếu phim của phòng chiếu, vị trí & số lượng ghế, các ghế được đặt của một suất chiếu bất kỳ.
+Alternative flow
+5.1 Người quản trị click vào nút thêm rạp.
+6.1 Hệ thống hiển thị ra giao diện thêm rạp.
+7.1 Người quản trị nhập thông tin và click thêm rạp mới.
+8.1 Hệ thống sẽ lưu lại thông tin.
+
+5.2 Người quản lý click vào nút xóa phòng bên cạnh rạp bất kỳ trong danh sách.
+6.2 Hệ thống hiển thị cửa sổ nhỏ xác nhận bạn có muốn thực hiện thao tác này không.
+7.2 Người quản lý ấn xác nhận.
+8.2 Hệ thống sẽ xóa rạp đó.
+Exception flow
+
+
+
+
+2.2 Use case Quản lý phim
+Use case
+Quản lý phim
+Actor
+Quản trị hệ thống
+Preconditions
+Có tài khoản dành cho quản trị hệ thống
+Post conditions
+Quản trị hệ thống có thể xem, thêm, xóa, sửa thông tin phim chiếu.
+Basic flow
+1. Quản trị hệ thống đăng nhập vào hệ thống bằng tài khoản của mình.
+2. Hệ thống hiển thị giao diện chính của quản trị hệ thống, có chức năng quản lý phim.
+3. Quản trị chọn chức năng quản lý phim. 
+4. Hệ thống hiển thị giao diện bao gồm các phim đang được hiển thị trên hệ thống là danh sách các phim đang được quản lý trong hệ thống:
+Có chức năng thêm phim, tìm kiếm, lọc phim trên menu. Chức năng lọc phim có thể lọc các phim đang được quản lý trong hệ thống bằng các tiêu chí trạng thái(Đang chiếu, sắp chiếu và đã chiếu), quốc gia và năm phát hành.
+Mỗi phim được hiển thị trên một dòng
+5. Quản trị nhấn vào 1 phim đang được hiển thị
+6. Hệ thống hiển thị giao diện chỉnh sửa phim, các thông tin có thể được chỉnh sửa bao gồm:
+Tên phim, trạng thái, poster phim, mô tả phim, thể loại, đạo diễn, diễn viên, quốc gia, năm ra mắt.
+Và nút cập nhật, xóa phim ở cuối trang.
+7. Quản trị chỉnh sửa thông tin cho phim, sau đó nhấn nút lưu. 
+8. Hệ thống hiển thị thông báo chỉnh sửa thông tin phim thành công. 
+Alternative flow
+5.a1 Quản trị hệ thống nhấn vào chức năng thêm phim
+5.a2 Giao diện thêm phim hiển thị bao gồm các vùng thông tin có thể nhập thông tin, bao gồm:
+Tên phim, trạng thái, poster phim, mô tả phim, thể loại, đạo diễn, diễn viên, quốc gia, năm ra mắt.
+Nút thêm phim ở cuối trang
+5.a3 Quản trị hệ thống nhập thông tin, sau đó nhấn nút thêm phim.
+5.a4  Hệ thống hiển thị thông báo thêm phim thành công.
+
+5.b1 Quản trị hệ thống nhấn vào chức năng lọc phim, chọn tiêu chí Đang chiếu
+5.b2 Hệ thống hiển thị danh sách các phim đang được chiếu.
+
+5.c1 Quản trị hệ thống nhấn vào chức năng tìm phim
+5.c2 Hệ thống hiển thị thanh tìm kiếm. Có thể tìm kiếm phim theo tên phim, diễn viên, đạo diễn.
+5.c3 Quản trị hệ thống nhập một phần keyword thông tin cần tìm vào thanh tìm kiếm.
+5.c4 Hệ thống hiển thị danh sách các phim có thông tin trùng với từ khóa.
+5.c5 Quản trị chọn 1 phim trong danh sách tìm kiếm
+5.c6 Giao diện chỉnh sửa phim hiển thị, có thể chỉnh sửa thông tin của phim để cập nhật hoặc xóa phim.
+5.c7 Quản trị hệ thống nhấn nút X để thoát khỏi giao diện thông tin phim, nhấn nút X tiếp để thoát khỏi giao diện tìm kiếm phim.
+Exception flow
+
+
+
+
+2.3 Use case Quản lý khuyến mãi
+Use case
+Quản lý khuyến mãi
+Actor
+Quản trị hệ thống
+Preconditions
+Có tài khoản dành cho quản trị hệ thống
+Post conditions
+Quản trị hệ thống có thể xem, thêm, xóa, sửa voucher khuyến mãi của hệ thống 
+Basic flow
+1. Quản trị hệ thống đăng nhập vào hệ thống bằng tài khoản của mình.
+2. Hệ thống hiển thị giao diện chính của quản trị hệ thống, có chức năng quản lý khuyến mãi.
+3. Quản trị chọn chức năng quản lý khuyến mãi.
+4. Hệ thống hiển thị giao diện quản lý khuyến mãi, bao gồm: 
+1 bảng gồm các cột: Tên khuyến mãi, mã khuyến mãi, mô tả, thời hạn sử dụng, tình trạng. 
+Bên trên là 1 nút thêm voucher khuyến mãi
+5. Quản trị nhấn vào 1 voucher khuyến mãi đang được hiển thị trong bảng.
+6. Hệ thống hiển thị giao diện chỉnh sửa voucher, các thông tin có thể được chỉnh sửa bao gồm:
+Tên khuyến mãi, mã khuyến mãi, mô tả, thời hạn sử dụng, tình trạng.
+Và nút cập nhật, xóa voucher khuyến mãi ở cuối trang.
+7. Quản trị chỉnh sửa thông tin cho voucher, sau đó nhấn nút lưu. 
+8. Hệ thống hiển thị thông báo chỉnh sửa thông tin phim.
+
+
+Alternative flow
+5.a1 Quản trị hệ thống nhấn vào nút thêm voucher
+5.a2 Giao diện thêm voucher hiển thị bao gồm các vùng thông tin có thể nhập thông tin, bao gồm:
+Tên khuyến mãi, mã khuyến mãi, mô tả, thời hạn sử dụng, tình trạng.
+Nút thêm voucher ở cuối trang
+5.a3 Quản trị hệ thống nhập thông tin, sau đó nhấn nút thêm voucher.
+5.a4 Hệ thống hiển thị thông báo thêm voucher thành công.
+Exception flow
+
+
+
+
+2.4 Use case Quản lý khách hàng
+Use case
+Quản lý khách hàng.
+Actor
+Quản trị hệ thống
+Preconditions
+Có tài khoản dành cho quản trị hệ thống
+Post conditions
+Quản trị hệ thống có thể xem, thêm, xóa, sửa thông tin khách hàng 
+Basic flow
+1. Quản trị hệ thống đăng nhập vào hệ thống bằng tài khoản dành riêng cho quản trị.
+2. Giao diện hiện dành cho quản trị viên hiện ra với 5 nút: Quản lý rạp phim, quản lý phim, Quản lý khách hàng, quản lý khuyến mãi, thống kê.
+3. Người quản trị nhấn vào nút Quản lý khách hàng.
+4. Giao diện quản lý khách hàng hiện ra gồm: ô tìm kiếm gồm các trường: tên khách hàng, số điện thoại, email. Bảng hiển thị thông tin khách hàng gồm các cột: id, tên khách hàng, tài khoản, mật khẩu, địa chỉ, email, số điện thoại và nút xóa. Và Nút Thêm khách hàng ở đầu trang.
+5. Quản trị click vào nút Thêm khách hàng.
+6. Giao diện Thêm khách hàng hiện ra gồm các trường để nhập thông tin khách hàng: id, tên khách hàng, tài khoản, mật khẩu, địa chỉ, email, số điện thoại. Có nút Thêm ở cuối trang.
+7. Quản trị nhập thông tin cho khách hàng cần thêm. Nhấn nút Thêm.
+8. Hệ thống hiển thị thông báo thêm khách hàng thành công.
+Alternative flow
+5.a1 Quản trị nhấn vào 1 dòng trong danh sách khách hàng.
+5.a2 Hệ thống hiển thị giao diện chỉnh sửa thông tin khách hàng, các trường có thể chỉnh sửa là: Tên khách hàng, mã khách hàng, địa chỉ, email và số điện thoại. Nút Cập nhật ở cuối trang.
+5.a3 Quản trị thay đổi thông tin của khách hàng, nhấn nút Cập nhật.
+5.a4 Hệ thống hiển thị thông báo Cập nhật thông tin khách hàng thành công.
+
+5.b1 Quản trị nhấn vào nút xóa ở 1 hàng trong danh sách.
+5.b2 Hệ thống hiển thị bảng xác thực Có muốn xóa khách hàng này? 5.b3 Quản trị nhấn nút Có
+5.b4 Hệ thống hiển thị thông báo Xóa khách hàng thành công.
+Exception flow
+
+
+
+
+3. Quản lý rạp chiếu phim
+3.1 Use case Quản lý phòng chiếu 
+Use case
+Quản lý phòng chiếu
+Actor
+Người quản lý rạp và quản trị hệ thống
+Preconditions
+Quản lý rạp và quản trị hệ thống có tài khoản đăng nhập vào hệ thống
+Post conditions
+Xem được đầy đủ thông tin phòng chiếu của rạp mình.
+Basic flow
+1. Quản lý rạp đăng nhập vào hệ thống
+2. Hệ thống hiển thị giao diện chính của Quản lý rạp (QLR)
+3. QLR click vào chức năng quản lý phòng.
+4. Hệ thống sẽ hiển thị ra giao diện bảng gồm danh sách các phòng của rạp, nút xóa phòng chiếu ở cột cuối cùng của mỗi dòng. Nút thêm phòng ở đầu trang.
+5. QLR click vào một phòng bất kỳ trong danh sách.
+6. Hệ thống hiển thị bảng thông tin các phòng chiếu: ID, Tên, Lịch sử chiếu phim của phòng chiếu, vị trí & số lượng ghế, các ghế được đặt của một suất chiếu bất kỳ. Nút cập nhật ở cuối trang
+7. QLR chỉnh sửa thông tin của phòng đó. Nhấn nút Cập nhật.
+8. Hệ thống hiển thị thông báo Cập nhật thông tin thành công.
+Alternative flow
+5.a1 Người quản lý click vào nút thêm phòng.
+5.a2 Hệ thống hiển thị ra giao diện thêm phòng. Gồm các trường có thể nhập thông tin: Tên phòng chiếu, số lượng ghế, sơ đồ ghế ngồi để click chọn hiển thị trong phòng. Nút Thêm ở cuối trang.
+5.a3 Người quản lý nhập thông tin và click Thêm.
+5.a4 Hệ thống sẽ lưu lại, thông báo Thêm phòng thành công.
+
+5.b1 Người quản lý click vào nút xóa phòng bên cạnh phòng bất kỳ trong danh sách.
+5.b2 Hệ thống hiển thị bảng xác thực có muốn xóa phòng này không thao tác này không.
+5.b3 Người quản lý ấn Có.
+5.b4 Hệ thống thực hiện xóa phòng, thông báo Xóa phòng thành công.
+Exception flow
+
+
+
+
+3.2 Use case Quản lý suất chiếu
+Use case
+Quản lý phòng chiếu
+Actor
+Người quản lý rạp 
+Preconditions
+Quản lý rạp có tài khoản đăng nhập vào hệ thống
+Post conditions
+Quản lý rạp quản lý được các suất chiếu phim của rạp mình.
+Basic flow
+1. Quản lý đăng nhập thành công vào hệ thống. 
+2. Hệ thống hiển thị giao diện màn hình chính của quản lý rạp. Gồm chức năng quản lý suất chiếu phim. 
+Alternative flow
+
+
+Exception flow
+
+
+
+
+3.3 Use case Quản lý nhân viên 
+Use case
+Quản lý nhân viên
+Actor
+Quản lý rạp
+Preconditions
+Quản lý rạp có tài khoản đăng nhập vào hệ thống
+Post conditions
+Quản lý rạp có thể quản lý được thông tin của nhân viên trong rạp mình quản lý.
+Basic flow
+
+
+Alternative flow
+
+
+Exception flow
+
+
+
+
+3.4 Use case Quản lý dịch vụ F&B (Food & Beverage)
+Use case
+Quản lý dịch vụ F&B
+Actor
+Quản trị hệ thống
+Preconditions
+Có tài khoản dành cho quản trị hệ thống
+Post conditions
+Quản trị hệ thống có thể xem, thêm, xóa, sửa dịch vụ F&B trong hệ thống
+Basic flow
+1. Quản trị hệ thống đăng nhập vào hệ thống bằng tài khoản của mình.
+2. Hệ thống hiển thị giao diện chính của quản trị hệ thống, có chức năng quản lý F&B (bỏng-nước, combo)
+3. Quản trị chọn chức năng quản lý F&B.
+4. Hệ thống hiển thị giao diện chức năng quản lý F&B, có nút thêm loại bỏng, nước, combo phía đầu trang và hiển thị danh sách những loại bỏng, nước và combo đang có trong hệ thống. Bảng gồm các trường: Số thứ tự, tên, số lượng, mô tả và ảnh minh họa.
+5. Quản trị nhấn vào một dòng trong danh sách.
+6. Hệ thống hiển thị giao diện chỉnh sửa thông tin của loại bỏng nước này, có thể chỉnh sửa tất cả các thông tin của loại thức ăn này ngoài số thứ tự. Nút xóa và cập nhật ở cuối trang.
+7. Quản trị chỉnh sửa thông tin và nhấn nút cập nhật.
+8. Hệ thống hiển thị thông báo cập nhật thông tin thành công.
+Alternative flow
+5.1 Quản trị nhấn vào nút Thêm
+7.1 Hệ thống hiển thị giao diện thêm loại bỏng nước combo. Gồm lựa chọn trước là thêm bỏng, nước hoặc thêm combo. Và các trường để nhập thông tin của các đối tượng cần thêm này. Nút Thêm ở cuối trang.
+8.1 Quản trị nhập thông tin vào các trường. Nhấn nút Thêm.
+9.1 Hệ thống hiển thị thông báo thêm thành công.
+
+
+Exception flow
+
+
+

@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý phim</title>
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+    <div class="admin-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo" style="margin-bottom: 2rem; text-align: center;">🎬 CINEMA ADMIN</div>
+            <ul class="sidebar-menu">
+                <li class="sidebar-item">
+                    <a href="admin-dashboard.html" class="sidebar-link">
+                        📊 Dashboard
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="admin-movies.html" class="sidebar-link active">
+                        🎬 Quản lý phim
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="admin-cinemas.html" class="sidebar-link">
+                        🏢 Quản lý rạp
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="admin-promotions.html" class="sidebar-link">
+                        🎁 Quản lý khuyến mãi
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="admin-customers.html" class="sidebar-link">
+                        👥 Quản lý khách hàng
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="admin-fnb.html" class="sidebar-link">
+                        🍿 Quản lý F&B
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="admin-reports.html" class="sidebar-link">
+                        📈 Thống kê
+                    </a>
+                </li>
+                <li class="sidebar-item" style="margin-top: 2rem;">
+                    <a href="../../index.html" class="sidebar-link">
+                        🏠 Về trang chủ
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="#" class="sidebar-link">
+                        🚪 Đăng xuất
+                    </a>
+                </li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <div class="flex-between mb-lg">
+                <div>
+                    <h1 style="font-size: 2rem; margin-bottom: 0.5rem;">Quản lý phim</h1>
+                    <p style="color: var(--text-secondary);">Quản lý danh sách phim trong hệ thống</p>
+                </div>
+                <button class="btn btn-primary" onclick="openAddMovieModal()">
+                    + Thêm phim mới
+                </button>
+            </div>
+
+            <!-- Filter & Search -->
+            <div class="card mb-lg">
+                <div class="card-body">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr 1fr 1fr auto; gap: 1rem; align-items: end;">
+                        <div class="form-group" style="margin: 0;">
+                            <label class="form-label">Tìm kiếm</label>
+                            <input type="text" class="form-input" placeholder="Tên phim, đạo diễn, diễn viên...">
+                        </div>
+                        <div class="form-group" style="margin: 0;">
+                            <label class="form-label">Trạng thái</label>
+                            <select class="form-select">
+                                <option value="">Tất cả</option>
+                                <option value="showing">Đang chiếu</option>
+                                <option value="upcoming">Sắp chiếu</option>
+                                <option value="ended">Đã chiếu</option>
+                            </select>
+                        </div>
+                        <div class="form-group" style="margin: 0;">
+                            <label class="form-label">Quốc gia</label>
+                            <select class="form-select">
+                                <option value="">Tất cả</option>
+                                <option value="us">Mỹ</option>
+                                <option value="kr">Hàn Quốc</option>
+                                <option value="jp">Nhật Bản</option>
+                                <option value="vn">Việt Nam</option>
+                            </select>
+                        </div>
+                        <div class="form-group" style="margin: 0;">
+                            <label class="form-label">Năm</label>
+                            <select class="form-select">
+                                <option value="">Tất cả</option>
+                                <option value="2025">2025</option>
+                                <option value="2024">2024</option>
+                                <option value="2023">2023</option>
+                            </select>
+                        </div>
+                        <button class="btn btn-secondary">Lọc</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Movies Table -->
+            <div class="card">
+                <div class="card-body">
+                    <div class="table-container">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Poster</th>
+                                    <th>Tên phim</th>
+                                    <th>Thể loại</th>
+                                    <th>Đạo diễn</th>
+                                    <th>Thời lượng</th>
+                                    <th>Trạng thái</th>
+                                    <th>Hành động</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr onclick="openEditMovieModal(1)">
+                                    <td>#001</td>
+                                    <td><img src="../../images/film1.jpg" alt="Poster" style="border-radius: var(--radius-sm); width: 40px; height: 60px; object-fit: cover;"></td>
+                                    <td>Avengers: Endgame</td>
+                                    <td>Hành động, Khoa học viễn tưởng</td>
+                                    <td>Anthony & Joe Russo</td>
+                                    <td>181 phút</td>
+                                    <td><span class="badge badge-success">Đang chiếu</span></td>
+                                    <td>
+                                        <button class="btn btn-sm btn-secondary" onclick="event.stopPropagation(); openEditMovieModal(1)">✏️</button>
+                                        <button class="btn btn-sm btn-danger" onclick="event.stopPropagation(); deleteMovie(1)">🗑️</button>
+                                    </td>
+                                </tr>
+                                <tr onclick="openEditMovieModal(2)">
+                                    <td>#002</td>
+                                    <td><img src="../../images/film2.jpg" alt="Poster" style="border-radius: var(--radius-sm); width: 40px; height: 60px; object-fit: cover;"></td>
+                                    <td>The Dark Knight</td>
+                                    <td>Hành động, Tâm lý</td>
+                                    <td>Christopher Nolan</td>
+                                    <td>152 phút</td>
+                                    <td><span class="badge badge-success">Đang chiếu</span></td>
+                                    <td>
+                                        <button class="btn btn-sm btn-secondary" onclick="event.stopPropagation(); openEditMovieModal(2)">✏️</button>
+                                        <button class="btn btn-sm btn-danger" onclick="event.stopPropagation(); deleteMovie(2)">🗑️</button>
+                                    </td>
+                                </tr>
+                                <tr onclick="openEditMovieModal(3)">
+                                    <td>#003</td>
+                                    <td><img src="../../images/film3.jpg" alt="Poster" style="border-radius: var(--radius-sm); width: 40px; height: 60px; object-fit: cover;"></td>
+                                    <td>Inception</td>
+                                    <td>Khoa học viễn tưởng</td>
+                                    <td>Christopher Nolan</td>
+                                    <td>148 phút</td>
+                                    <td><span class="badge badge-success">Đang chiếu</span></td>
+                                    <td>
+                                        <button class="btn btn-sm btn-secondary" onclick="event.stopPropagation(); openEditMovieModal(3)">✏️</button>
+                                        <button class="btn btn-sm btn-danger" onclick="event.stopPropagation(); deleteMovie(3)">🗑️</button>
+                                    </td>
+                                </tr>
+                                <tr onclick="openEditMovieModal(4)">
+                                    <td>#004</td>
+                                    <td><img src="../../images/film4.jpg" alt="Poster" style="border-radius: var(--radius-sm); width: 40px; height: 60px; object-fit: cover;"></td>
+                                    <td>Parasite</td>
+                                    <td>Tâm lý, Kinh dị</td>
+                                    <td>Bong Joon-ho</td>
+                                    <td>132 phút</td>
+                                    <td><span class="badge badge-success">Đang chiếu</span></td>
+                                    <td>
+                                        <button class="btn btn-sm btn-secondary" onclick="event.stopPropagation(); openEditMovieModal(4)">✏️</button>
+                                        <button class="btn btn-sm btn-danger" onclick="event.stopPropagation(); deleteMovie(4)">🗑️</button>
+                                    </td>
+                                </tr>
+                                <tr onclick="openEditMovieModal(5)">
+                                    <td>#005</td>
+                                    <td><img src="../../images/film5.jpg" alt="Poster" style="border-radius: var(--radius-sm); width: 40px; height: 60px; object-fit: cover;"></td>
+                                    <td>Interstellar</td>
+                                    <td>Khoa học viễn tưởng</td>
+                                    <td>Christopher Nolan</td>
+                                    <td>169 phút</td>
+                                    <td><span class="badge badge-success">Đang chiếu</span></td>
+                                    <td>
+                                        <button class="btn btn-sm btn-secondary" onclick="event.stopPropagation(); openEditMovieModal(5)">✏️</button>
+                                        <button class="btn btn-sm btn-danger" onclick="event.stopPropagation(); deleteMovie(5)">🗑️</button>
+                                    </td>
+                                </tr>
+                                <tr onclick="openEditMovieModal(6)">
+                                    <td>#006</td>
+                                    <td><img src="../../images/film6.jpg" alt="Poster" style="border-radius: var(--radius-sm); width: 40px; height: 60px; object-fit: cover;"></td>
+                                    <td>Toy Story 4</td>
+                                    <td>Hoạt hình, Gia đình</td>
+                                    <td>Josh Cooley</td>
+                                    <td>100 phút</td>
+                                    <td><span class="badge badge-success">Đang chiếu</span></td>
+                                    <td>
+                                        <button class="btn btn-sm btn-secondary" onclick="event.stopPropagation(); openEditMovieModal(6)">✏️</button>
+                                        <button class="btn btn-sm btn-danger" onclick="event.stopPropagation(); deleteMovie(6)">🗑️</button>
+                                    </td>
+                                </tr>
+                                <tr onclick="openEditMovieModal(7)">
+                                    <td>#007</td>
+                                    <td><img src="../../images/film7.jpg" alt="Poster" style="border-radius: var(--radius-sm); width: 40px; height: 60px; object-fit: cover;"></td>
+                                    <td>Spider-Man: No Way Home</td>
+                                    <td>Hành động, Siêu anh hùng</td>
+                                    <td>Jon Watts</td>
+                                    <td>148 phút</td>
+                                    <td><span class="badge badge-primary">Sắp chiếu</span></td>
+                                    <td>
+                                        <button class="btn btn-sm btn-secondary" onclick="event.stopPropagation(); openEditMovieModal(7)">✏️</button>
+                                        <button class="btn btn-sm btn-danger" onclick="event.stopPropagation(); deleteMovie(7)">🗑️</button>
+                                    </td>
+                                </tr>
+                                <tr onclick="openEditMovieModal(8)">
+                                    <td>#008</td>
+                                    <td><img src="../../images/film8.jpg" alt="Poster" style="border-radius: var(--radius-sm); width: 40px; height: 60px; object-fit: cover;"></td>
+                                    <td>Dune: Part Two</td>
+                                    <td>Khoa học viễn tưởng</td>
+                                    <td>Denis Villeneuve</td>
+                                    <td>166 phút</td>
+                                    <td><span class="badge badge-primary">Sắp chiếu</span></td>
+                                    <td>
+                                        <button class="btn btn-sm btn-secondary" onclick="event.stopPropagation(); openEditMovieModal(8)">✏️</button>
+                                        <button class="btn btn-sm btn-danger" onclick="event.stopPropagation(); deleteMovie(8)">🗑️</button>
+                                    </td>
+                                </tr>
+                                <tr onclick="openEditMovieModal(9)">
+                                    <td>#009</td>
+                                    <td><img src="../../images/film9.jpg" alt="Poster" style="border-radius: var(--radius-sm); width: 40px; height: 60px; object-fit: cover;"></td>
+                                    <td>Avatar 3</td>
+                                    <td>Khoa học viễn tưởng, Phiêu lưu</td>
+                                    <td>James Cameron</td>
+                                    <td>190 phút</td>
+                                    <td><span class="badge badge-primary">Sắp chiếu</span></td>
+                                    <td>
+                                        <button class="btn btn-sm btn-secondary" onclick="event.stopPropagation(); openEditMovieModal(9)">✏️</button>
+                                        <button class="btn btn-sm btn-danger" onclick="event.stopPropagation(); deleteMovie(9)">🗑️</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Add/Edit Movie Modal -->
+    <div id="movieModal" class="modal">
+        <div class="modal-content" style="max-width: 800px;">
+            <div class="modal-header">
+                <h3 id="modalTitle">Thêm phim mới</h3>
+                <button class="modal-close" onclick="closeMovieModal()">×</button>
+            </div>
+            <div style="padding: 1.5rem;">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                    <div class="form-group">
+                        <label class="form-label">Tên phim *</label>
+                        <input type="text" class="form-input" placeholder="Nhập tên phim">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Trạng thái *</label>
+                        <select class="form-select">
+                            <option value="showing">Đang chiếu</option>
+                            <option value="upcoming">Sắp chiếu</option>
+                            <option value="ended">Đã chiếu</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Đạo diễn *</label>
+                        <input type="text" class="form-input" placeholder="Nhập tên đạo diễn">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Thể loại *</label>
+                        <input type="text" class="form-input" placeholder="Hành động, Khoa học viễn tưởng">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Diễn viên *</label>
+                        <input type="text" class="form-input" placeholder="Nhập tên diễn viên">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Thời lượng (phút) *</label>
+                        <input type="number" class="form-input" placeholder="120">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Quốc gia *</label>
+                        <select class="form-select">
+                            <option value="">Chọn quốc gia</option>
+                            <option value="us">Mỹ</option>
+                            <option value="kr">Hàn Quốc</option>
+                            <option value="jp">Nhật Bản</option>
+                            <option value="vn">Việt Nam</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Năm ra mắt *</label>
+                        <input type="number" class="form-input" placeholder="2025">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Poster URL</label>
+                    <input type="text" class="form-input" placeholder="https://example.com/poster.jpg">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Mô tả phim</label>
+                    <textarea class="form-textarea" placeholder="Nhập mô tả phim..."></textarea>
+                </div>
+                <div style="display: flex; gap: 1rem; justify-content: flex-end;">
+                    <button class="btn btn-secondary" onclick="closeMovieModal()">Hủy</button>
+                    <button class="btn btn-primary" onclick="saveMovie()">Lưu</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openAddMovieModal() {
+            document.getElementById('modalTitle').textContent = 'Thêm phim mới';
+            document.getElementById('movieModal').classList.add('active');
+        }
+
+        function openEditMovieModal(id) {
+            document.getElementById('modalTitle').textContent = 'Chỉnh sửa phim';
+            document.getElementById('movieModal').classList.add('active');
+        }
+
+        function closeMovieModal() {
+            document.getElementById('movieModal').classList.remove('active');
+        }
+
+        function saveMovie() {
+            alert('Lưu phim thành công!');
+            closeMovieModal();
+        }
+
+        function deleteMovie(id) {
+            if (confirm('Bạn có chắc chắn muốn xóa phim này?')) {
+                alert('Đã xóa phim!');
+            }
+        }
+
+        // Close modal when clicking outside
+        document.getElementById('movieModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeMovieModal();
+            }
+        });
+    </script>
+</body>
+</html>
+
+
+
+

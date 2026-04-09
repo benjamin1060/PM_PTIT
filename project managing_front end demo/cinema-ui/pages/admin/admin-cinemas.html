@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý rạp chiếu</title>
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+    <div class="admin-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo" style="margin-bottom: 2rem; text-align: center;">🎬 CINEMA ADMIN</div>
+            <ul class="sidebar-menu">
+                <li class="sidebar-item">
+                    <a href="admin-dashboard.html" class="sidebar-link">
+                        📊 Dashboard
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="admin-movies.html" class="sidebar-link">
+                        🎬 Quản lý phim
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="admin-cinemas.html" class="sidebar-link active">
+                        🏢 Quản lý rạp
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="admin-promotions.html" class="sidebar-link">
+                        🎁 Quản lý khuyến mãi
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="admin-customers.html" class="sidebar-link">
+                        👥 Quản lý khách hàng
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="admin-fnb.html" class="sidebar-link">
+                        🍿 Quản lý F&B
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="admin-reports.html" class="sidebar-link">
+                        📈 Thống kê
+                    </a>
+                </li>
+                <li class="sidebar-item" style="margin-top: 2rem;">
+                    <a href="../../index.html" class="sidebar-link">
+                        🏠 Về trang chủ
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="#" class="sidebar-link">
+                        🚪 Đăng xuất
+                    </a>
+                </li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <div class="flex-between mb-lg">
+                <div>
+                    <h1 style="font-size: 2rem; margin-bottom: 0.5rem;">Quản lý rạp</h1>
+                    <p style="color: var(--text-secondary);">Quản lý danh sách rạp trong hệ thống</p>
+                </div>
+                <button class="btn btn-primary" onclick="openAddCinemaModal()">+ Thêm rạp mới</button>
+            </div>
+
+            <!-- Filter Section -->
+            <div class="card mb-lg">
+                <div style="display: grid; grid-template-columns: 2fr 1fr 1fr auto; gap: 1rem; align-items: end;">
+                    <div class="form-group" style="margin: 0;">
+                        <label style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Tìm kiếm</label>
+                        <input type="text" placeholder="Tên rạp, địa chỉ..." style="width: 100%; padding: 0.75rem; background: var(--bg-primary); border: 1px solid var(--border-color); border-radius: var(--radius-sm); color: var(--text-primary);">
+                    </div>
+                    <div class="form-group" style="margin: 0;">
+                        <label style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Trạng thái</label>
+                        <select style="width: 100%; padding: 0.75rem; background: var(--bg-primary); border: 1px solid var(--border-color); border-radius: var(--radius-sm); color: var(--text-primary);">
+                            <option>Tất cả</option>
+                            <option>Đang hoạt động</option>
+                            <option>Bảo trì</option>
+                            <option>Ngừng hoạt động</option>
+                        </select>
+                    </div>
+                    <div class="form-group" style="margin: 0;">
+                        <label style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Khu vực</label>
+                        <select style="width: 100%; padding: 0.75rem; background: var(--bg-primary); border: 1px solid var(--border-color); border-radius: var(--radius-sm); color: var(--text-primary);">
+                            <option>Tất cả</option>
+                            <option>TP.HCM</option>
+                            <option>Hà Nội</option>
+                            <option>Đà Nẵng</option>
+                        </select>
+                    </div>
+                    <button class="btn btn-secondary" style="padding: 0.75rem 1.5rem;">Lọc</button>
+                </div>
+            </div>
+
+            <!-- Cinemas/Rooms Table -->
+            <div>
+                <!-- Header with Back Button -->
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                    <div style="display: flex; align-items: center; gap: 1rem;">
+                        <button id="backToCinemasBtn" class="btn btn-secondary" onclick="showCinemasList()" style="display: none;">
+                            ← Quay lại
+                        </button>
+                        <h3 id="tableTitle" style="color: var(--primary-color); margin: 0; font-size: 1.5rem;">Danh sách Rạp</h3>
+                    </div>
+                    <button id="addRoomBtn" class="btn btn-primary" onclick="openAddRoomModal()" style="display: none;">
+                        + Thêm Phòng
+                    </button>
+                </div>
+                
+                <div style="background: var(--bg-secondary); border-radius: var(--radius-md); overflow: hidden;">
+                    <!-- Cinemas Table -->
+                    <table id="cinemasTable" style="width: 100%; border-collapse: collapse;">
+                        <thead>
+                            <tr style="background: var(--bg-primary); border-bottom: 2px solid var(--border-color);">
+                                <th style="padding: 1rem; text-align: left; font-weight: 600; color: var(--text-primary);">Mã Rạp</th>
+                                <th style="padding: 1rem; text-align: left; font-weight: 600; color: var(--text-primary);">Tên Rạp</th>
+                                <th style="padding: 1rem; text-align: left; font-weight: 600; color: var(--text-primary);">Địa chỉ</th>
+                                <th style="padding: 1rem; text-align: left; font-weight: 600; color: var(--text-primary);">Số Phòng</th>
+                                <th style="padding: 1rem; text-align: left; font-weight: 600; color: var(--text-primary);">Trạng thái</th>
+                                <th style="padding: 1rem; text-align: left; font-weight: 600; color: var(--text-primary);">Thao tác</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr onclick="openCinemaDetail(1)" style="cursor: pointer; border-bottom: 1px solid var(--border-color);" 
+                                onmouseover="this.style.background='var(--bg-primary)'" 
+                                onmouseout="this.style.background='transparent'">
+                                <td style="padding: 1rem; color: var(--text-primary);">#RAP001</td>
+                                <td style="padding: 1rem;"><strong style="color: var(--text-primary);">Cinema Galaxy Nguyễn Du</strong></td>
+                                <td style="padding: 1rem; color: var(--text-secondary);">116 Nguyễn Du, Q.1, TP.HCM</td>
+                                <td style="padding: 1rem; color: var(--text-primary);">8 phòng</td>
+                                <td style="padding: 1rem;">
+                                    <span style="background: #22c55e; color: white; padding: 0.375rem 0.75rem; border-radius: var(--radius-sm); font-size: 0.875rem; font-weight: 500;">Đang hoạt động</span>
+                                </td>
+                                <td style="padding: 1rem;">
+                                    <button class="btn btn-sm btn-secondary" onclick="event.stopPropagation(); openEditCinemaModal(1)" style="margin-right: 0.5rem;">✏️</button>
+                                    <button class="btn btn-sm btn-danger" onclick="event.stopPropagation(); deleteCinema(1)">🗑️</button>
+                                </td>
+                            </tr>
+                            <tr onclick="openCinemaDetail(2)" style="cursor: pointer; border-bottom: 1px solid var(--border-color);" 
+                                onmouseover="this.style.background='var(--bg-primary)'" 
+                                onmouseout="this.style.background='transparent'">
+                                <td style="padding: 1rem; color: var(--text-primary);">#RAP002</td>
+                                <td style="padding: 1rem;"><strong style="color: var(--text-primary);">Cinema Galaxy Tân Bình</strong></td>
+                                <td style="padding: 1rem; color: var(--text-secondary);">246 Nguyễn Hồng Đào, Tân Bình, TP.HCM</td>
+                                <td style="padding: 1rem; color: var(--text-primary);">6 phòng</td>
+                                <td style="padding: 1rem;">
+                                    <span style="background: #22c55e; color: white; padding: 0.375rem 0.75rem; border-radius: var(--radius-sm); font-size: 0.875rem; font-weight: 500;">Đang hoạt động</span>
+                                </td>
+                                <td style="padding: 1rem;">
+                                    <button class="btn btn-sm btn-secondary" onclick="event.stopPropagation(); openEditCinemaModal(2)" style="margin-right: 0.5rem;">✏️</button>
+                                    <button class="btn btn-sm btn-danger" onclick="event.stopPropagation(); deleteCinema(2)">🗑️</button>
+                                </td>
+                            </tr>
+                            <tr onclick="openCinemaDetail(3)" style="cursor: pointer; border-bottom: 1px solid var(--border-color);" 
+                                onmouseover="this.style.background='var(--bg-primary)'" 
+                                onmouseout="this.style.background='transparent'">
+                                <td style="padding: 1rem; color: var(--text-primary);">#RAP003</td>
+                                <td style="padding: 1rem;"><strong style="color: var(--text-primary);">Cinema Galaxy Kinh Dương Vương</strong></td>
+                                <td style="padding: 1rem; color: var(--text-secondary);">718 Kinh Dương Vương, Q.6, TP.HCM</td>
+                                <td style="padding: 1rem; color: var(--text-primary);">5 phòng</td>
+                                <td style="padding: 1rem;">
+                                    <span style="background: #22c55e; color: white; padding: 0.375rem 0.75rem; border-radius: var(--radius-sm); font-size: 0.875rem; font-weight: 500;">Đang hoạt động</span>
+                                </td>
+                                <td style="padding: 1rem;">
+                                    <button class="btn btn-sm btn-secondary" onclick="event.stopPropagation(); openEditCinemaModal(3)" style="margin-right: 0.5rem;">✏️</button>
+                                    <button class="btn btn-sm btn-danger" onclick="event.stopPropagation(); deleteCinema(3)">🗑️</button>
+                                </td>
+                            </tr>
+                            <tr onclick="openCinemaDetail(4)" style="cursor: pointer; border-bottom: 1px solid var(--border-color);" 
+                                onmouseover="this.style.background='var(--bg-primary)'" 
+                                onmouseout="this.style.background='transparent'">
+                                <td style="padding: 1rem; color: var(--text-primary);">#RAP004</td>
+                                <td style="padding: 1rem;"><strong style="color: var(--text-primary);">Cinema Galaxy Linh Trung</strong></td>
+                                <td style="padding: 1rem; color: var(--text-secondary);">284 Lê Văn Việt, Thủ Đức, TP.HCM</td>
+                                <td style="padding: 1rem; color: var(--text-primary);">7 phòng</td>
+                                <td style="padding: 1rem;">
+                                    <span style="background: #22c55e; color: white; padding: 0.375rem 0.75rem; border-radius: var(--radius-sm); font-size: 0.875rem; font-weight: 500;">Đang hoạt động</span>
+                                </td>
+                                <td style="padding: 1rem;">
+                                    <button class="btn btn-sm btn-secondary" onclick="event.stopPropagation(); openEditCinemaModal(4)" style="margin-right: 0.5rem;">✏️</button>
+                                    <button class="btn btn-sm btn-danger" onclick="event.stopPropagation(); deleteCinema(4)">🗑️</button>
+                                </td>
+                            </tr>
+                            <tr onclick="openCinemaDetail(5)" style="cursor: pointer;" 
+                                onmouseover="this.style.background='var(--bg-primary)'" 
+                                onmouseout="this.style.background='transparent'">
+                                <td style="padding: 1rem; color: var(--text-primary);">#RAP005</td>
+                                <td style="padding: 1rem;"><strong style="color: var(--text-primary);">Cinema Galaxy Quang Trung</strong></td>
+                                <td style="padding: 1rem; color: var(--text-secondary);">304A Quang Trung, Gò Vấp, TP.HCM</td>
+                                <td style="padding: 1rem; color: var(--text-primary);">4 phòng</td>
+                                <td style="padding: 1rem;">
+                                    <span style="background: #eab308; color: white; padding: 0.375rem 0.75rem; border-radius: var(--radius-sm); font-size: 0.875rem; font-weight: 500;">Bảo trì</span>
+                                </td>
+                                <td style="padding: 1rem;">
+                                    <button class="btn btn-sm btn-secondary" onclick="event.stopPropagation(); openEditCinemaModal(5)" style="margin-right: 0.5rem;">✏️</button>
+                                    <button class="btn btn-sm btn-danger" onclick="event.stopPropagation(); deleteCinema(5)">🗑️</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <!-- Rooms Table (hidden by default) -->
+                    <table id="roomsTable" style="width: 100%; border-collapse: collapse; display: none;">
+                        <thead>
+                            <tr style="background: var(--bg-primary); border-bottom: 2px solid var(--border-color);">
+                                <th style="padding: 1rem; text-align: left; font-weight: 600; color: var(--text-primary);">Tên Phòng</th>
+                                <th style="padding: 1rem; text-align: left; font-weight: 600; color: var(--text-primary);">Loại Phòng</th>
+                                <th style="padding: 1rem; text-align: left; font-weight: 600; color: var(--text-primary);">Sức chứa</th>
+                                <th style="padding: 1rem; text-align: left; font-weight: 600; color: var(--text-primary);">Ghế thường</th>
+                                <th style="padding: 1rem; text-align: left; font-weight: 600; color: var(--text-primary);">Ghế VIP</th>
+                                <th style="padding: 1rem; text-align: left; font-weight: 600; color: var(--text-primary);">Trạng thái</th>
+                                <th style="padding: 1rem; text-align: left; font-weight: 600; color: var(--text-primary);">Thao tác</th>
+                            </tr>
+                        </thead>
+                        <tbody id="roomsTableBody">
+                            <!-- Rooms will be loaded here dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Add Cinema Modal -->
+    <div id="addCinemaModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Thêm Rạp Mới</h2>
+                <span class="close" onclick="closeAddCinemaModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="addCinemaForm">
+                    <div class="form-group">
+                        <label for="cinemaName">Tên rạp *</label>
+                        <input type="text" id="cinemaName" placeholder="VD: Cinema Galaxy Thủ Đức" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="cinemaAddress">Địa chỉ *</label>
+                        <input type="text" id="cinemaAddress" placeholder="VD: 123 Đường ABC, Quận XYZ, TP.HCM" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="cinemaPhone">Số điện thoại</label>
+                        <input type="tel" id="cinemaPhone" placeholder="VD: 028 1234 5678">
+                    </div>
+                    <div class="form-group">
+                        <label for="cinemaRooms">Số phòng chiếu *</label>
+                        <input type="number" id="cinemaRooms" min="1" max="20" value="5" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="cinemaStatus">Trạng thái *</label>
+                        <select id="cinemaStatus" required>
+                            <option value="active">Đang hoạt động</option>
+                            <option value="maintenance">Bảo trì</option>
+                            <option value="closed">Ngừng hoạt động</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeAddCinemaModal()">Hủy</button>
+                <button class="btn btn-primary" onclick="submitAddCinema()">Thêm Rạp</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Cinema Modal -->
+    <div id="editCinemaModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Chỉnh sửa Thông tin Rạp</h2>
+                <span class="close" onclick="closeEditCinemaModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="editCinemaForm">
+                    <div class="form-group">
+                        <label for="editCinemaName">Tên rạp *</label>
+                        <input type="text" id="editCinemaName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="editCinemaAddress">Địa chỉ *</label>
+                        <input type="text" id="editCinemaAddress" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="editCinemaPhone">Số điện thoại</label>
+                        <input type="tel" id="editCinemaPhone">
+                    </div>
+                    <div class="form-group">
+                        <label for="editCinemaRooms">Số phòng chiếu *</label>
+                        <input type="number" id="editCinemaRooms" min="1" max="20" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="editCinemaStatus">Trạng thái *</label>
+                        <select id="editCinemaStatus" required>
+                            <option value="active">Đang hoạt động</option>
+                            <option value="maintenance">Bảo trì</option>
+                            <option value="closed">Ngừng hoạt động</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-danger" onclick="deleteCurrentCinema()">Xóa Rạp</button>
+                <button class="btn btn-secondary" onclick="closeEditCinemaModal()">Hủy</button>
+                <button class="btn btn-primary" onclick="submitEditCinema()">Cập nhật</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cinema Detail Modal -->
+    <div id="cinemaDetailModal" class="modal">
+        <div class="modal-content" style="max-width: 900px;">
+            <div class="modal-header">
+                <h2>Chi tiết Rạp Chiếu</h2>
+                <span class="close" onclick="closeCinemaDetailModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div style="margin-bottom: 2rem;">
+                    <h3 id="detailCinemaName" style="color: var(--primary-color); margin-bottom: 0.5rem;">Cinema Galaxy Nguyễn Du</h3>
+                    <p id="detailCinemaAddress" style="margin: 0.25rem 0; color: var(--text-secondary);">📍 116 Nguyễn Du, Q.1, TP.HCM</p>
+                    <p id="detailCinemaPhone" style="margin: 0.25rem 0; color: var(--text-secondary);">📞 028 3822 5555</p>
+                </div>
+
+                <hr style="border: none; border-top: 1px solid var(--border-color); margin: 1.5rem 0;">
+
+                <!-- Rooms List -->
+                <div>
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                        <h3>Danh sách Phòng Chiếu</h3>
+                        <button class="btn btn-sm btn-primary" onclick="openAddRoomModal()">+ Thêm Phòng</button>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1rem;">
+                        <div class="card" onclick="openRoomDetail(1)" style="cursor: pointer; transition: all 0.3s ease;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
+                                <h4 style="margin: 0;">Phòng 1</h4>
+                                <span class="badge badge-success">Hoạt động</span>
+                            </div>
+                            <p style="margin: 0.5rem 0; font-size: 0.9rem;">🪑 Sức chứa: 120 ghế</p>
+                            <p style="margin: 0.5rem 0; font-size: 0.9rem;">📊 Loại: Standard 2D</p>
+                            <p style="margin: 0.5rem 0; color: var(--text-secondary); font-size: 0.85rem;">Ghế thường: 100 | Ghế VIP: 20</p>
+                        </div>
+
+                        <div class="card" onclick="openRoomDetail(2)" style="cursor: pointer; transition: all 0.3s ease;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
+                                <h4 style="margin: 0;">Phòng 2</h4>
+                                <span class="badge badge-success">Hoạt động</span>
+                            </div>
+                            <p style="margin: 0.5rem 0; font-size: 0.9rem;">🪑 Sức chứa: 150 ghế</p>
+                            <p style="margin: 0.5rem 0; font-size: 0.9rem;">📊 Loại: Standard 3D</p>
+                            <p style="margin: 0.5rem 0; color: var(--text-secondary); font-size: 0.85rem;">Ghế thường: 120 | Ghế VIP: 30</p>
+                        </div>
+
+                        <div class="card" onclick="openRoomDetail(3)" style="cursor: pointer; transition: all 0.3s ease;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
+                                <h4 style="margin: 0;">Phòng 3</h4>
+                                <span class="badge badge-success">Hoạt động</span>
+                            </div>
+                            <p style="margin: 0.5rem 0; font-size: 0.9rem;">🪑 Sức chứa: 80 ghế</p>
+                            <p style="margin: 0.5rem 0; font-size: 0.9rem;">📊 Loại: VIP Hall</p>
+                            <p style="margin: 0.5rem 0; color: var(--text-secondary); font-size: 0.85rem;">Ghế thường: 40 | Ghế VIP: 40</p>
+                        </div>
+
+                        <div class="card" onclick="openRoomDetail(4)" style="cursor: pointer; transition: all 0.3s ease;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
+                                <h4 style="margin: 0;">Phòng 4</h4>
+                                <span class="badge badge-success">Hoạt động</span>
+                            </div>
+                            <p style="margin: 0.5rem 0; font-size: 0.9rem;">🪑 Sức chứa: 100 ghế</p>
+                            <p style="margin: 0.5rem 0; font-size: 0.9rem;">📊 Loại: Standard 2D</p>
+                            <p style="margin: 0.5rem 0; color: var(--text-secondary); font-size: 0.85rem;">Ghế thường: 80 | Ghế VIP: 20</p>
+                        </div>
+
+                        <div class="card" onclick="openRoomDetail(5)" style="cursor: pointer; transition: all 0.3s ease;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
+                                <h4 style="margin: 0;">Phòng 5</h4>
+                                <span class="badge badge-warning">Bảo trì</span>
+                            </div>
+                            <p style="margin: 0.5rem 0; font-size: 0.9rem;">🪑 Sức chứa: 200 ghế</p>
+                            <p style="margin: 0.5rem 0; font-size: 0.9rem;">📊 Loại: IMAX</p>
+                            <p style="margin: 0.5rem 0; color: var(--text-secondary); font-size: 0.85rem;">Ghế thường: 150 | Ghế VIP: 50</p>
+                        </div>
+
+                        <div class="card" onclick="openRoomDetail(6)" style="cursor: pointer; transition: all 0.3s ease;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
+                                <h4 style="margin: 0;">Phòng 6</h4>
+                                <span class="badge badge-success">Hoạt động</span>
+                            </div>
+                            <p style="margin: 0.5rem 0; font-size: 0.9rem;">🪑 Sức chứa: 120 ghế</p>
+                            <p style="margin: 0.5rem 0; font-size: 0.9rem;">📊 Loại: 4DX</p>
+                            <p style="margin: 0.5rem 0; color: var(--text-secondary); font-size: 0.85rem;">Ghế thường: 90 | Ghế VIP: 30</p>
+                        </div>
+
+                        <div class="card" onclick="openRoomDetail(7)" style="cursor: pointer; transition: all 0.3s ease;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
+                                <h4 style="margin: 0;">Phòng 7</h4>
+                                <span class="badge badge-success">Hoạt động</span>
+                            </div>
+                            <p style="margin: 0.5rem 0; font-size: 0.9rem;">🪑 Sức chứa: 140 ghế</p>
+                            <p style="margin: 0.5rem 0; font-size: 0.9rem;">📊 Loại: Standard 3D</p>
+                            <p style="margin: 0.5rem 0; color: var(--text-secondary); font-size: 0.85rem;">Ghế thường: 110 | Ghế VIP: 30</p>
+                        </div>
+
+                        <div class="card" onclick="openRoomDetail(8)" style="cursor: pointer; transition: all 0.3s ease;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
+                                <h4 style="margin: 0;">Phòng 8</h4>
+                                <span class="badge badge-success">Hoạt động</span>
+                            </div>
+                            <p style="margin: 0.5rem 0; font-size: 0.9rem;">🪑 Sức chứa: 90 ghế</p>
+                            <p style="margin: 0.5rem 0; font-size: 0.9rem;">📊 Loại: Private Cinema</p>
+                            <p style="margin: 0.5rem 0; color: var(--text-secondary); font-size: 0.85rem;">Ghế thường: 0 | Ghế VIP: 90</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add/Edit Room Modal -->
+    <div id="roomModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="roomModalTitle">Thêm Phòng Chiếu</h2>
+                <span class="close" onclick="closeRoomModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="roomForm">
+                    <div class="form-group">
+                        <label for="roomName">Tên phòng *</label>
+                        <input type="text" id="roomName" placeholder="VD: Phòng 1" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="roomType">Loại phòng *</label>
+                        <select id="roomType" required>
+                            <option value="standard-2d">Standard 2D</option>
+                            <option value="standard-3d">Standard 3D</option>
+                            <option value="vip">VIP Hall</option>
+                            <option value="imax">IMAX</option>
+                            <option value="4dx">4DX</option>
+                            <option value="private">Private Cinema</option>
+                        </select>
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div class="form-group">
+                            <label for="regularSeats">Ghế thường *</label>
+                            <input type="number" id="regularSeats" min="0" value="80" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="vipSeats">Ghế VIP *</label>
+                            <input type="number" id="vipSeats" min="0" value="20" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="roomStatus">Trạng thái *</label>
+                        <select id="roomStatus" required>
+                            <option value="active">Hoạt động</option>
+                            <option value="maintenance">Bảo trì</option>
+                            <option value="closed">Ngừng hoạt động</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeRoomModal()">Hủy</button>
+                <button class="btn btn-primary" onclick="submitRoom()">Lưu</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Room Detail Modal -->
+    <div id="roomDetailModal" class="modal">
+        <div class="modal-content" style="max-width: 900px;">
+            <div class="modal-header">
+                <h2>Chi tiết Phòng Chiếu</h2>
+                <span class="close" onclick="closeRoomDetailModal()">&times;</span>
+            </div>
+            <div class="modal-body" style="max-height: 80vh; overflow-y: auto;">
+                <!-- Room Basic Info -->
+                <div style="margin-bottom: 2rem;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                        <div>
+                            <h3 id="detailRoomName" style="color: var(--primary-color); margin: 0 0 0.5rem 0;">Phòng 1</h3>
+                            <p id="detailRoomId" style="margin: 0; color: var(--text-secondary); font-size: 0.9rem;">ID: ROOM001</p>
+                        </div>
+                        <span id="detailRoomStatus" class="badge badge-success">Hoạt động</span>
+                    </div>
+                    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-top: 1rem;">
+                        <div style="background: var(--bg-primary); padding: 1rem; border-radius: var(--radius-sm);">
+                            <p style="margin: 0; color: var(--text-secondary); font-size: 0.85rem;">Loại phòng</p>
+                            <p id="detailRoomType" style="margin: 0.25rem 0 0 0; color: var(--text-primary); font-size: 1.1rem; font-weight: 600;">Standard 2D</p>
+                        </div>
+                        <div style="background: var(--bg-primary); padding: 1rem; border-radius: var(--radius-sm);">
+                            <p style="margin: 0; color: var(--text-secondary); font-size: 0.85rem;">Tổng sức chứa</p>
+                            <p id="detailRoomCapacity" style="margin: 0.25rem 0 0 0; color: var(--text-primary); font-size: 1.1rem; font-weight: 600;">120 ghế</p>
+                        </div>
+                        <div style="background: var(--bg-primary); padding: 1rem; border-radius: var(--radius-sm);">
+                            <p style="margin: 0; color: var(--text-secondary); font-size: 0.85rem;">Ghế thường</p>
+                            <p id="detailRoomRegular" style="margin: 0.25rem 0 0 0; color: var(--text-primary); font-size: 1.1rem; font-weight: 600;">100 ghế</p>
+                        </div>
+                        <div style="background: var(--bg-primary); padding: 1rem; border-radius: var(--radius-sm);">
+                            <p style="margin: 0; color: var(--text-secondary); font-size: 0.85rem;">Ghế VIP</p>
+                            <p id="detailRoomVip" style="margin: 0.25rem 0 0 0; color: #eab308; font-size: 1.1rem; font-weight: 600;">20 ghế</p>
+                        </div>
+                    </div>
+                </div>
+
+                <hr style="border: none; border-top: 1px solid var(--border-color); margin: 1.5rem 0;">
+
+                <!-- Screening History -->
+                <div style="margin-bottom: 2rem;">
+                    <h4 style="margin-bottom: 1rem; color: var(--text-primary);">📽️ Lịch sử chiếu phim</h4>
+                    <div style="background: var(--bg-primary); border-radius: var(--radius-md); overflow: hidden;">
+                        <table style="width: 100%; border-collapse: collapse;">
+                            <thead>
+                                <tr style="background: var(--bg-secondary); border-bottom: 1px solid var(--border-color);">
+                                    <th style="padding: 0.75rem; text-align: left; font-size: 0.85rem; color: var(--text-secondary);">Ngày chiếu</th>
+                                    <th style="padding: 0.75rem; text-align: left; font-size: 0.85rem; color: var(--text-secondary);">Tên phim</th>
+                                    <th style="padding: 0.75rem; text-align: left; font-size: 0.85rem; color: var(--text-secondary);">Suất chiếu</th>
+                                    <th style="padding: 0.75rem; text-align: left; font-size: 0.85rem; color: var(--text-secondary);">Ghế đã đặt</th>
+                                </tr>
+                            </thead>
+                            <tbody id="screeningHistoryBody">
+                                <tr style="border-bottom: 1px solid var(--border-color);">
+                                    <td style="padding: 0.75rem; color: var(--text-primary);">25/12/2024</td>
+                                    <td style="padding: 0.75rem; color: var(--text-primary);">Avengers: Endgame</td>
+                                    <td style="padding: 0.75rem; color: var(--text-secondary);">19:30 - 22:00</td>
+                                    <td style="padding: 0.75rem; color: var(--text-primary);">95/120</td>
+                                </tr>
+                                <tr style="border-bottom: 1px solid var(--border-color);">
+                                    <td style="padding: 0.75rem; color: var(--text-primary);">24/12/2024</td>
+                                    <td style="padding: 0.75rem; color: var(--text-primary);">Spider-Man: No Way Home</td>
+                                    <td style="padding: 0.75rem; color: var(--text-secondary);">15:00 - 17:30</td>
+                                    <td style="padding: 0.75rem; color: var(--text-primary);">108/120</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 0.75rem; color: var(--text-primary);">23/12/2024</td>
+                                    <td style="padding: 0.75rem; color: var(--text-primary);">The Batman</td>
+                                    <td style="padding: 0.75rem; color: var(--text-secondary);">20:00 - 22:45</td>
+                                    <td style="padding: 0.75rem; color: var(--text-primary);">87/120</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <hr style="border: none; border-top: 1px solid var(--border-color); margin: 1.5rem 0;">
+
+                <!-- Seat Map -->
+                <div>
+                    <h4 style="margin-bottom: 1rem; color: var(--text-primary);">🪑 Sơ đồ ghế ngồi & Vị trí ghế</h4>
+                    <div style="background: var(--bg-primary); padding: 2rem 1rem; border-radius: var(--radius-md);">
+                        <!-- Screen -->
+                        <div style="text-align: center; margin-bottom: 2rem;">
+                            <div style="background: linear-gradient(to bottom, #333, #1a1a1a); padding: 0.75rem; border-radius: 0.5rem 0.5rem 0 0; box-shadow: 0 4px 12px rgba(229, 9, 20, 0.3);">
+                                <span style="color: var(--primary-color); font-weight: 600; font-size: 0.9rem;">🎬 MÀN HÌNH</span>
+                            </div>
+                        </div>
+
+                        <!-- Seat Grid -->
+                        <div id="seatMapGrid" style="display: flex; flex-direction: column; gap: 0.5rem; align-items: center; margin-bottom: 1.5rem;">
+                            <!-- Seats will be generated here -->
+                        </div>
+
+                        <!-- Legend -->
+                        <div style="display: flex; justify-content: center; gap: 2rem; margin-top: 2rem; flex-wrap: wrap;">
+                            <div style="display: flex; align-items: center; gap: 0.5rem;">
+                                <div style="width: 30px; height: 30px; background: var(--bg-secondary); border: 2px solid #4ade80; border-radius: 4px;"></div>
+                                <span style="color: var(--text-secondary); font-size: 0.85rem;">Ghế trống</span>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 0.5rem;">
+                                <div style="width: 30px; height: 30px; background: #eab308; border: 2px solid #ca8a04; border-radius: 4px;"></div>
+                                <span style="color: var(--text-secondary); font-size: 0.85rem;">Ghế VIP</span>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 0.5rem;">
+                                <div style="width: 30px; height: 30px; background: #ef4444; border: 2px solid #dc2626; border-radius: 4px;"></div>
+                                <span style="color: var(--text-secondary); font-size: 0.85rem;">Ghế đã đặt (suất 19:30)</span>
+                            </div>
+                        </div>
+
+                        <!-- Current Showtime Info -->
+                        <div style="margin-top: 1.5rem; padding: 1rem; background: var(--bg-secondary); border-radius: var(--radius-sm); border-left: 3px solid var(--primary-color);">
+                            <p style="margin: 0; color: var(--text-secondary); font-size: 0.85rem;">Hiển thị ghế đã đặt cho suất chiếu:</p>
+                            <p style="margin: 0.5rem 0 0 0; color: var(--text-primary); font-weight: 600;">Avengers: Endgame - 19:30 hôm nay</p>
+                            <p style="margin: 0.25rem 0 0 0; color: var(--text-secondary); font-size: 0.9rem;">Đã đặt: 95/120 ghế (79%)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-danger" onclick="deleteRoom()">Xóa Phòng</button>
+                <button class="btn btn-secondary" onclick="closeRoomDetailModal()">Đóng</button>
+                <button class="btn btn-primary" onclick="openEditRoomModal()">Cập nhật</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../../js/main.js"></script>
+    <script>
+        // Global state
+        window.currentCinemaId = null;
+        window.currentRoomId = null;
+
+        // Cinema data
+        const cinemaData = {
+            1: { id: 1, code: 'RAP001', name: 'Cinema Galaxy Nguyễn Du', address: '116 Nguyễn Du, Q.1, TP.HCM', phone: '028 3822 5555', rooms: 8 },
+            2: { id: 2, code: 'RAP002', name: 'Cinema Galaxy Tân Bình', address: '246 Nguyễn Hồng Đào, Tân Bình, TP.HCM', phone: '028 3844 6688', rooms: 6 },
+            3: { id: 3, code: 'RAP003', name: 'Cinema Galaxy Kinh Dương Vương', address: '718 Kinh Dương Vương, Q.6, TP.HCM', phone: '028 3878 6969', rooms: 5 },
+            4: { id: 4, code: 'RAP004', name: 'Cinema Galaxy Linh Trung', address: '284 Lê Văn Việt, Thủ Đức, TP.HCM', phone: '028 3736 6862', rooms: 7 },
+            5: { id: 5, code: 'RAP005', name: 'Cinema Galaxy Quang Trung', address: '304A Quang Trung, Gò Vấp, TP.HCM', phone: '028 3894 2233', rooms: 4 }
+        };
+
+        // Room data for each cinema
+        const roomsByCinema = {
+            1: [
+                { id: 1, name: 'Phòng 1', type: 'standard-2d', typeName: 'Standard 2D', regular: 100, vip: 20, status: 'active' },
+                { id: 2, name: 'Phòng 2', type: 'standard-3d', typeName: 'Standard 3D', regular: 120, vip: 30, status: 'active' },
+                { id: 3, name: 'Phòng 3', type: 'vip', typeName: 'VIP Hall', regular: 40, vip: 40, status: 'active' },
+                { id: 4, name: 'Phòng 4', type: 'standard-2d', typeName: 'Standard 2D', regular: 80, vip: 20, status: 'active' },
+                { id: 5, name: 'Phòng 5', type: 'imax', typeName: 'IMAX', regular: 150, vip: 50, status: 'maintenance' },
+                { id: 6, name: 'Phòng 6', type: '4dx', typeName: '4DX', regular: 90, vip: 30, status: 'active' },
+                { id: 7, name: 'Phòng 7', type: 'standard-3d', typeName: 'Standard 3D', regular: 110, vip: 30, status: 'active' },
+                { id: 8, name: 'Phòng 8', type: 'private', typeName: 'Private Cinema', regular: 0, vip: 90, status: 'active' }
+            ],
+            2: [
+                { id: 1, name: 'Phòng 1', type: 'standard-2d', typeName: 'Standard 2D', regular: 90, vip: 20, status: 'active' },
+                { id: 2, name: 'Phòng 2', type: 'standard-3d', typeName: 'Standard 3D', regular: 100, vip: 25, status: 'active' },
+                { id: 3, name: 'Phòng 3', type: 'vip', typeName: 'VIP Hall', regular: 30, vip: 30, status: 'active' },
+                { id: 4, name: 'Phòng 4', type: 'standard-2d', typeName: 'Standard 2D', regular: 80, vip: 20, status: 'active' },
+                { id: 5, name: 'Phòng 5', type: 'imax', typeName: 'IMAX', regular: 140, vip: 40, status: 'active' },
+                { id: 6, name: 'Phòng 6', type: '4dx', typeName: '4DX', regular: 85, vip: 25, status: 'maintenance' }
+            ],
+            3: [
+                { id: 1, name: 'Phòng 1', type: 'standard-2d', typeName: 'Standard 2D', regular: 85, vip: 15, status: 'active' },
+                { id: 2, name: 'Phòng 2', type: 'standard-3d', typeName: 'Standard 3D', regular: 95, vip: 25, status: 'active' },
+                { id: 3, name: 'Phòng 3', type: 'vip', typeName: 'VIP Hall', regular: 35, vip: 35, status: 'active' },
+                { id: 4, name: 'Phòng 4', type: 'imax', typeName: 'IMAX', regular: 130, vip: 45, status: 'active' },
+                { id: 5, name: 'Phòng 5', type: 'standard-2d', typeName: 'Standard 2D', regular: 75, vip: 20, status: 'active' }
+            ],
+            4: [
+                { id: 1, name: 'Phòng 1', type: 'standard-2d', typeName: 'Standard 2D', regular: 90, vip: 20, status: 'active' },
+                { id: 2, name: 'Phòng 2', type: 'standard-3d', typeName: 'Standard 3D', regular: 105, vip: 28, status: 'active' },
+                { id: 3, name: 'Phòng 3', type: 'vip', typeName: 'VIP Hall', regular: 38, vip: 38, status: 'active' },
+                { id: 4, name: 'Phòng 4', type: 'standard-2d', typeName: 'Standard 2D', regular: 82, vip: 18, status: 'active' },
+                { id: 5, name: 'Phòng 5', type: 'imax', typeName: 'IMAX', regular: 145, vip: 48, status: 'active' },
+                { id: 6, name: 'Phòng 6', type: '4dx', typeName: '4DX', regular: 88, vip: 27, status: 'active' },
+                { id: 7, name: 'Phòng 7', type: 'private', typeName: 'Private Cinema', regular: 0, vip: 80, status: 'maintenance' }
+            ],
+            5: [
+                { id: 1, name: 'Phòng 1', type: 'standard-2d', typeName: 'Standard 2D', regular: 80, vip: 18, status: 'active' },
+                { id: 2, name: 'Phòng 2', type: 'standard-3d', typeName: 'Standard 3D', regular: 92, vip: 23, status: 'active' },
+                { id: 3, name: 'Phòng 3', type: 'vip', typeName: 'VIP Hall', regular: 32, vip: 32, status: 'maintenance' },
+                { id: 4, name: 'Phòng 4', type: 'standard-2d', typeName: 'Standard 2D', regular: 75, vip: 20, status: 'active' }
+            ]
+        };
+
+        // Show cinemas list
+        function showCinemasList() {
+            window.currentCinemaId = null;
+            
+            document.getElementById('tableTitle').textContent = 'Danh sách Rạp';
+            document.getElementById('backToCinemasBtn').style.display = 'none';
+            document.getElementById('addRoomBtn').style.display = 'none';
+            document.getElementById('cinemasTable').style.display = 'table';
+            document.getElementById('roomsTable').style.display = 'none';
+        }
+
+        // Show rooms list for a cinema
+        function showRoomsList(cinemaId) {
+            window.currentCinemaId = cinemaId;
+            const cinema = cinemaData[cinemaId];
+            const rooms = roomsByCinema[cinemaId] || [];
+
+            document.getElementById('tableTitle').textContent = `Danh sách Phòng - ${cinema.name}`;
+            document.getElementById('backToCinemasBtn').style.display = 'inline-block';
+            document.getElementById('addRoomBtn').style.display = 'inline-block';
+            document.getElementById('cinemasTable').style.display = 'none';
+            document.getElementById('roomsTable').style.display = 'table';
+
+            // Build rooms table HTML
+            const tbody = document.getElementById('roomsTableBody');
+            tbody.innerHTML = rooms.map((room, index) => {
+                const total = room.regular + room.vip;
+                const statusBadge = room.status === 'active' 
+                    ? '<span style="background: #22c55e; color: white; padding: 0.375rem 0.75rem; border-radius: var(--radius-sm); font-size: 0.875rem; font-weight: 500;">Hoạt động</span>'
+                    : '<span style="background: #eab308; color: white; padding: 0.375rem 0.75rem; border-radius: var(--radius-sm); font-size: 0.875rem; font-weight: 500;">Bảo trì</span>';
+                
+                const borderStyle = index < rooms.length - 1 ? 'border-bottom: 1px solid var(--border-color);' : '';
+
+                return `
+                    <tr onclick="openRoomDetail(${room.id})" style="cursor: pointer; ${borderStyle}" 
+                        onmouseover="this.style.background='var(--bg-primary)'" 
+                        onmouseout="this.style.background='transparent'">
+                        <td style="padding: 1rem;"><strong style="color: var(--text-primary);">${room.name}</strong></td>
+                        <td style="padding: 1rem; color: var(--text-secondary);">${room.typeName}</td>
+                        <td style="padding: 1rem; color: var(--text-primary);">${total} ghế</td>
+                        <td style="padding: 1rem; color: var(--text-secondary);">${room.regular} ghế</td>
+                        <td style="padding: 1rem; color: var(--text-secondary);">${room.vip} ghế</td>
+                        <td style="padding: 1rem;">${statusBadge}</td>
+                        <td style="padding: 1rem;">
+                            <button class="btn btn-sm btn-secondary" onclick="event.stopPropagation(); openEditRoomModalFromTable(${room.id})" style="margin-right: 0.5rem;">✏️</button>
+                            <button class="btn btn-sm btn-danger" onclick="event.stopPropagation(); deleteRoomFromTable(${room.id})">🗑️</button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        // Cinema Management Functions
+        function openAddCinemaModal() {
+            document.getElementById('addCinemaModal').style.display = 'block';
+        }
+
+        function closeAddCinemaModal() {
+            document.getElementById('addCinemaModal').style.display = 'none';
+            document.getElementById('addCinemaForm').reset();
+        }
+
+        function submitAddCinema() {
+            const name = document.getElementById('cinemaName').value;
+            const address = document.getElementById('cinemaAddress').value;
+            const phone = document.getElementById('cinemaPhone').value;
+            const rooms = document.getElementById('cinemaRooms').value;
+            const status = document.getElementById('cinemaStatus').value;
+
+            if (!name || !address || !rooms) {
+                alert('Vui lòng điền đầy đủ thông tin bắt buộc!');
+                return;
+            }
+
+            alert(`Thêm rạp thành công!\n\nTên: ${name}\nĐịa chỉ: ${address}\nSố phòng: ${rooms}`);
+            closeAddCinemaModal();
+        }
+
+        function openEditCinemaModal(id) {
+            // Simulate loading data
+            document.getElementById('editCinemaName').value = 'Cinema Galaxy Nguyễn Du';
+            document.getElementById('editCinemaAddress').value = '116 Nguyễn Du, Q.1, TP.HCM';
+            document.getElementById('editCinemaPhone').value = '028 3822 5555';
+            document.getElementById('editCinemaRooms').value = '8';
+            document.getElementById('editCinemaStatus').value = 'active';
+            
+            document.getElementById('editCinemaModal').style.display = 'block';
+        }
+
+        function closeEditCinemaModal() {
+            document.getElementById('editCinemaModal').style.display = 'none';
+        }
+
+        function submitEditCinema() {
+            const name = document.getElementById('editCinemaName').value;
+            
+            if (!name) {
+                alert('Vui lòng điền đầy đủ thông tin!');
+                return;
+            }
+
+            alert('Cập nhật thông tin rạp thành công!');
+            closeEditCinemaModal();
+        }
+
+        function deleteCinema(id) {
+            if (confirm('Bạn có chắc chắn muốn xóa rạp này? Thao tác này không thể hoàn tác!')) {
+                alert('Đã xóa rạp thành công!');
+            }
+        }
+
+        function deleteCurrentCinema() {
+            if (confirm('Bạn có chắc chắn muốn xóa rạp này? Thao tác này không thể hoàn tác!')) {
+                alert('Đã xóa rạp thành công!');
+                closeEditCinemaModal();
+            }
+        }
+
+        function openCinemaDetail(id) {
+            // Show rooms list instead of modal
+            showRoomsList(id);
+        }
+
+        // Room Management Functions
+        function openAddRoomModal() {
+            if (!window.currentCinemaId) {
+                alert('Vui lòng chọn rạp trước!');
+                return;
+            }
+            document.getElementById('roomModalTitle').textContent = 'Thêm Phòng Chiếu';
+            document.getElementById('roomForm').reset();
+            document.getElementById('roomModal').style.display = 'block';
+        }
+
+        function openEditRoomModalFromTable(roomId) {
+            if (!window.currentCinemaId) return;
+            
+            const rooms = roomsByCinema[window.currentCinemaId];
+            const room = rooms.find(r => r.id === roomId);
+            if (!room) return;
+
+            // Load data to edit form
+            document.getElementById('roomName').value = room.name;
+            document.getElementById('roomType').value = room.type;
+            document.getElementById('regularSeats').value = room.regular;
+            document.getElementById('vipSeats').value = room.vip;
+            document.getElementById('roomStatus').value = room.status;
+            
+            document.getElementById('roomModalTitle').textContent = 'Chỉnh sửa Phòng Chiếu';
+            window.currentRoomId = roomId;
+            
+            document.getElementById('roomModal').style.display = 'block';
+        }
+
+        function deleteRoomFromTable(roomId) {
+            if (confirm('Bạn có chắc chắn muốn xóa phòng chiếu này? Thao tác này không thể hoàn tác!')) {
+                alert('Đã xóa phòng chiếu thành công!');
+                // Reload rooms list
+                if (window.currentCinemaId) {
+                    showRoomsList(window.currentCinemaId);
+                }
+            }
+        }
+
+        function openRoomDetail(id) {
+            if (!window.currentCinemaId) return;
+            
+            const rooms = roomsByCinema[window.currentCinemaId];
+            const room = rooms.find(r => r.id === id);
+            if (!room) return;
+
+            const total = room.regular + room.vip;
+            const roomId = `ROOM${String(id).padStart(3, '0')}`;
+
+            // Update room basic info
+            document.getElementById('detailRoomId').textContent = `ID: ${roomId}`;
+            document.getElementById('detailRoomName').textContent = room.name;
+            document.getElementById('detailRoomType').textContent = room.typeName;
+            document.getElementById('detailRoomCapacity').textContent = `${total} ghế`;
+            document.getElementById('detailRoomRegular').textContent = `${room.regular} ghế`;
+            document.getElementById('detailRoomVip').textContent = `${room.vip} ghế`;
+            
+            const statusBadge = document.getElementById('detailRoomStatus');
+            if (room.status === 'active') {
+                statusBadge.className = 'badge badge-success';
+                statusBadge.textContent = 'Hoạt động';
+            } else if (room.status === 'maintenance') {
+                statusBadge.className = 'badge badge-warning';
+                statusBadge.textContent = 'Bảo trì';
+            } else {
+                statusBadge.className = 'badge badge-danger';
+                statusBadge.textContent = 'Ngừng hoạt động';
+            }
+
+            // Generate seat map
+            generateSeatMap(room.regular, room.vip);
+
+            // Store current room id for edit/delete
+            window.currentRoomId = id;
+
+            document.getElementById('roomDetailModal').style.display = 'block';
+        }
+
+        function generateSeatMap(regularSeats, vipSeats) {
+            const seatMapGrid = document.getElementById('seatMapGrid');
+            const totalSeats = regularSeats + vipSeats;
+            
+            // Calculate layout: aim for ~10 seats per row
+            const seatsPerRow = 10;
+            const totalRows = Math.ceil(totalSeats / seatsPerRow);
+            const vipRows = Math.ceil(vipSeats / seatsPerRow);
+            const regularRows = totalRows - vipRows;
+
+            // Simulate booked seats (random for demo)
+            const bookedSeats = new Set();
+            const numBooked = Math.floor(totalSeats * 0.79); // 79% booked
+            while (bookedSeats.size < numBooked) {
+                bookedSeats.add(Math.floor(Math.random() * totalSeats));
+            }
+
+            let seatHTML = '';
+            let seatIndex = 0;
+
+            // Generate regular seats rows
+            for (let row = 0; row < regularRows; row++) {
+                const rowLabel = String.fromCharCode(65 + row); // A, B, C...
+                seatHTML += '<div style="display: flex; align-items: center; gap: 0.5rem;">';
+                seatHTML += `<span style="width: 25px; text-align: center; color: var(--text-secondary); font-size: 0.85rem; font-weight: 600;">${rowLabel}</span>`;
+                
+                for (let col = 0; col < seatsPerRow && seatIndex < regularSeats; col++) {
+                    const isBooked = bookedSeats.has(seatIndex);
+                    const seatColor = isBooked ? '#ef4444' : 'var(--bg-secondary)';
+                    const borderColor = isBooked ? '#dc2626' : '#4ade80';
+                    seatHTML += `<div style="width: 30px; height: 30px; background: ${seatColor}; border: 2px solid ${borderColor}; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 0.7rem; color: var(--text-secondary);">${col + 1}</div>`;
+                    seatIndex++;
+                }
+                seatHTML += '</div>';
+            }
+
+            // Generate VIP seats rows
+            for (let row = 0; row < vipRows; row++) {
+                const rowLabel = String.fromCharCode(65 + regularRows + row);
+                seatHTML += '<div style="display: flex; align-items: center; gap: 0.5rem;">';
+                seatHTML += `<span style="width: 25px; text-align: center; color: #eab308; font-size: 0.85rem; font-weight: 600;">${rowLabel}</span>`;
+                
+                for (let col = 0; col < seatsPerRow && seatIndex < totalSeats; col++) {
+                    const isBooked = bookedSeats.has(seatIndex);
+                    const seatColor = isBooked ? '#ef4444' : '#eab308';
+                    const borderColor = isBooked ? '#dc2626' : '#ca8a04';
+                    seatHTML += `<div style="width: 30px; height: 30px; background: ${seatColor}; border: 2px solid ${borderColor}; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 0.7rem; color: #fff; font-weight: 600;">${col + 1}</div>`;
+                    seatIndex++;
+                }
+                seatHTML += '</div>';
+            }
+
+            seatMapGrid.innerHTML = seatHTML;
+        }
+
+        function closeRoomDetailModal() {
+            document.getElementById('roomDetailModal').style.display = 'none';
+            window.currentRoomId = null;
+        }
+
+        function openEditRoomModal() {
+            if (!window.currentCinemaId || !window.currentRoomId) return;
+            
+            const rooms = roomsByCinema[window.currentCinemaId];
+            const room = rooms.find(r => r.id === window.currentRoomId);
+            if (!room) return;
+            
+            // Load data to edit form
+            document.getElementById('roomName').value = room.name;
+            document.getElementById('roomType').value = room.type;
+            document.getElementById('regularSeats').value = room.regular;
+            document.getElementById('vipSeats').value = room.vip;
+            document.getElementById('roomStatus').value = room.status;
+            
+            document.getElementById('roomModalTitle').textContent = 'Chỉnh sửa Phòng Chiếu';
+            
+            // Close detail modal and open edit modal
+            closeRoomDetailModal();
+            document.getElementById('roomModal').style.display = 'block';
+        }
+
+        function deleteRoom() {
+            if (confirm('Bạn có chắc chắn muốn xóa phòng chiếu này? Thao tác này không thể hoàn tác!')) {
+                alert('Đã xóa phòng chiếu thành công!');
+                closeRoomDetailModal();
+                // Reload rooms list
+                if (window.currentCinemaId) {
+                    showRoomsList(window.currentCinemaId);
+                }
+            }
+        }
+
+        function closeRoomModal() {
+            document.getElementById('roomModal').style.display = 'none';
+            document.getElementById('roomForm').reset();
+            window.currentRoomId = null;
+        }
+
+        function closeRoomDetailModal() {
+            document.getElementById('roomDetailModal').style.display = 'none';
+            window.currentRoomId = null;
+        }
+
+        function submitRoom() {
+            const name = document.getElementById('roomName').value;
+            const type = document.getElementById('roomType').value;
+            const regular = document.getElementById('regularSeats').value;
+            const vip = document.getElementById('vipSeats').value;
+
+            if (!name || !type || !regular || !vip) {
+                alert('Vui lòng điền đầy đủ thông tin!');
+                return;
+            }
+
+            const total = parseInt(regular) + parseInt(vip);
+            const action = document.getElementById('roomModalTitle').textContent.includes('Thêm') ? 'Thêm' : 'Cập nhật';
+            alert(`${action} phòng chiếu thành công!\n\nTên: ${name}\nTổng ghế: ${total} (Thường: ${regular}, VIP: ${vip})`);
+            closeRoomModal();
+            
+            // Reload rooms list
+            if (window.currentCinemaId) {
+                showRoomsList(window.currentCinemaId);
+            }
+        }
+
+        // Close modals when clicking outside
+        window.onclick = function(event) {
+            const modals = ['addCinemaModal', 'editCinemaModal', 'cinemaDetailModal', 'roomModal'];
+            modals.forEach(modalId => {
+                const modal = document.getElementById(modalId);
+                if (event.target === modal) {
+                    modal.style.display = 'none';
+                }
+            });
+        }
+    </script>
+
+    <style>
+        .card:hover {
+            border-color: var(--primary-color);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(229, 9, 20, 0.2);
+        }
+
+        .data-table tbody tr {
+            cursor: pointer;
+        }
+
+        .data-table tbody tr:hover {
+            background: var(--bg-secondary);
+        }
+
+        /* Modal Cinema Detail - Center on screen */
+        #cinemaDetailModal .modal-content {
+            margin: 5% auto !important;
+            max-height: 85vh;
+            overflow-y: auto;
+        }
+
+        /* Modal Room Detail - Center on screen */
+        #roomDetailModal .modal-content {
+            margin: 5% auto !important;
+            max-height: 85vh;
+            overflow-y: auto;
+        }
+
+        /* Modal Room Add/Edit - Center on screen */
+        #roomModal .modal-content {
+            margin: 5% auto !important;
+            max-height: 85vh;
+            overflow-y: auto;
+        }
+    </style>
+</body>
+</html>
+
+
+
+

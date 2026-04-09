@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý phòng chiếu - Quản lý rạp</title>
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+    <div class="admin-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo" style="margin-bottom: 2rem; text-align: center;">🎬 QUẢN LÝ RẠP</div>
+            <ul class="sidebar-menu">
+                <li class="sidebar-item">
+                    <a href="manager-dashboard.html" class="sidebar-link">
+                        📊 Dashboard
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="manager-employees.html" class="sidebar-link">
+                        👥 Quản lý nhân viên
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="manager-showtimes.html" class="sidebar-link">
+                        🎞️ Quản lý suất chiếu
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="manager-rooms.html" class="sidebar-link active">
+                        🚪 Quản lý phòng chiếu
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="manager-reports.html" class="sidebar-link">
+                        📊 Báo cáo doanh thu
+                    </a>
+                </li>
+                <li class="sidebar-item" style="margin-top: 2rem;">
+                    <a href="../../index.html" class="sidebar-link">
+                        🏠 Về trang chủ
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="#" class="sidebar-link">
+                        🚪 Đăng xuất
+                    </a>
+                </li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <div class="flex-between mb-lg">
+                <div>
+                    <h1 style="font-size: 2rem; margin-bottom: 0.5rem;">Quản lý Phòng chiếu</h1>
+                    <p style="color: var(--text-secondary);">Rạp: <strong style="color: var(--primary-color);">Galaxy Nguyễn Du</strong></p>
+                </div>
+                <div>
+                    <button class="btn btn-primary" onclick="openAddRoomModal()">+ Thêm phòng chiếu</button>
+                </div>
+            </div>
+
+            <!-- Rooms Table -->
+            <div>
+                <h3 style="color: var(--primary-color); margin-bottom: 1.5rem; font-size: 1.3rem;">
+                    Danh sách phòng chiếu - <span id="roomCount">4 phòng</span>
+                </h3>
+                
+                <div style="background: var(--bg-secondary); border-radius: var(--radius-md); overflow: hidden;">
+                    <table style="width: 100%; border-collapse: collapse;">
+                        <thead>
+                            <tr style="background: var(--bg-primary); border-bottom: 2px solid var(--border-color);">
+                                <th style="padding: 1rem; text-align: left; font-weight: 600; color: var(--text-primary);">Mã phòng</th>
+                                <th style="padding: 1rem; text-align: left; font-weight: 600; color: var(--text-primary);">Tên phòng</th>
+                                <th style="padding: 1rem; text-align: left; font-weight: 600; color: var(--text-primary);">Loại phòng</th>
+                                <th style="padding: 1rem; text-align: left; font-weight: 600; color: var(--text-primary);">Số ghế</th>
+                                <th style="padding: 1rem; text-align: left; font-weight: 600; color: var(--text-primary);">Trạng thái</th>
+                                <th style="padding: 1rem; text-align: left; font-weight: 600; color: var(--text-primary);">Thao tác</th>
+                            </tr>
+                        </thead>
+                        <tbody id="roomsTableBody">
+                            <tr onclick="openRoomDetail('R001')" style="cursor: pointer; border-bottom: 1px solid var(--border-color);" 
+                                onmouseover="this.style.background='var(--bg-primary)'" 
+                                onmouseout="this.style.background='transparent'">
+                                <td style="padding: 1rem; color: var(--text-secondary);">R001</td>
+                                <td style="padding: 1rem;">
+                                    <strong style="color: var(--text-primary);">Phòng 1</strong>
+                                </td>
+                                <td style="padding: 1rem; color: var(--text-primary);">Standard 2D</td>
+                                <td style="padding: 1rem; color: var(--text-primary);">150 ghế</td>
+                                <td style="padding: 1rem;"><span class="badge badge-success">Sẵn sàng</span></td>
+                                <td style="padding: 1rem;">
+                                    <button class="btn btn-sm btn-secondary" onclick="event.stopPropagation(); openEditRoomModal('R001')" style="margin-right: 0.5rem;">✏️</button>
+                                    <button class="btn btn-sm btn-danger" onclick="event.stopPropagation(); deleteRoom('R001')">🗑️</button>
+                                </td>
+                            </tr>
+                            <tr onclick="openRoomDetail('R002')" style="cursor: pointer; border-bottom: 1px solid var(--border-color);" 
+                                onmouseover="this.style.background='var(--bg-primary)'" 
+                                onmouseout="this.style.background='transparent'">
+                                <td style="padding: 1rem; color: var(--text-secondary);">R002</td>
+                                <td style="padding: 1rem;">
+                                    <strong style="color: var(--text-primary);">Phòng 2</strong>
+                                </td>
+                                <td style="padding: 1rem; color: var(--text-primary);">Standard 3D</td>
+                                <td style="padding: 1rem; color: var(--text-primary);">120 ghế</td>
+                                <td style="padding: 1rem;"><span class="badge badge-danger">Đang chiếu</span></td>
+                                <td style="padding: 1rem;">
+                                    <button class="btn btn-sm btn-secondary" onclick="event.stopPropagation(); openEditRoomModal('R002')" style="margin-right: 0.5rem;">✏️</button>
+                                    <button class="btn btn-sm btn-danger" onclick="event.stopPropagation(); deleteRoom('R002')">🗑️</button>
+                                </td>
+                            </tr>
+                            <tr onclick="openRoomDetail('R003')" style="cursor: pointer; border-bottom: 1px solid var(--border-color);" 
+                                onmouseover="this.style.background='var(--bg-primary)'" 
+                                onmouseout="this.style.background='transparent'">
+                                <td style="padding: 1rem; color: var(--text-secondary);">R003</td>
+                                <td style="padding: 1rem;">
+                                    <strong style="color: var(--text-primary);">Phòng 3</strong>
+                                </td>
+                                <td style="padding: 1rem; color: var(--text-primary);">IMAX</td>
+                                <td style="padding: 1rem; color: var(--text-primary);">200 ghế</td>
+                                <td style="padding: 1rem;"><span class="badge badge-success">Sẵn sàng</span></td>
+                                <td style="padding: 1rem;">
+                                    <button class="btn btn-sm btn-secondary" onclick="event.stopPropagation(); openEditRoomModal('R003')" style="margin-right: 0.5rem;">✏️</button>
+                                    <button class="btn btn-sm btn-danger" onclick="event.stopPropagation(); deleteRoom('R003')">🗑️</button>
+                                </td>
+                            </tr>
+                            <tr onclick="openRoomDetail('R004')" style="cursor: pointer;" 
+                                onmouseover="this.style.background='var(--bg-primary)'" 
+                                onmouseout="this.style.background='transparent'">
+                                <td style="padding: 1rem; color: var(--text-secondary);">R004</td>
+                                <td style="padding: 1rem;">
+                                    <strong style="color: var(--text-primary);">Phòng 4</strong>
+                                </td>
+                                <td style="padding: 1rem; color: var(--text-primary);">VIP</td>
+                                <td style="padding: 1rem; color: var(--text-primary);">80 ghế</td>
+                                <td style="padding: 1rem;"><span class="badge badge-warning">Bảo trì</span></td>
+                                <td style="padding: 1rem;">
+                                    <button class="btn btn-sm btn-secondary" onclick="event.stopPropagation(); openEditRoomModal('R004')" style="margin-right: 0.5rem;">✏️</button>
+                                    <button class="btn btn-sm btn-danger" onclick="event.stopPropagation(); deleteRoom('R004')">🗑️</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Add Room Modal -->
+    <div id="addRoomModal" class="modal">
+        <div class="modal-content" style="margin: 5% auto;">
+            <div class="modal-header">
+                <h2>Thêm Phòng chiếu</h2>
+                <span class="close" onclick="closeAddRoomModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="addRoomForm">
+                    <div class="form-group">
+                        <label for="roomId">Mã phòng *</label>
+                        <input type="text" id="roomId" placeholder="VD: R005" required style="text-transform: uppercase;">
+                    </div>
+                    <div class="form-group">
+                        <label for="roomName">Tên phòng *</label>
+                        <input type="text" id="roomName" placeholder="VD: Phòng 5" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="roomType">Loại phòng *</label>
+                        <select id="roomType" required style="width: 100%; padding: 0.75rem; background: var(--bg-primary); border: 1px solid var(--border-color); border-radius: var(--radius-sm); color: var(--text-primary);">
+                            <option value="">-- Chọn loại phòng --</option>
+                            <option value="standard-2d">Standard 2D</option>
+                            <option value="standard-3d">Standard 3D</option>
+                            <option value="imax">IMAX</option>
+                            <option value="vip">VIP</option>
+                            <option value="4dx">4DX</option>
+                        </select>
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div class="form-group">
+                            <label for="roomRows">Số hàng ghế *</label>
+                            <input type="number" id="roomRows" placeholder="VD: 10" min="1" max="20" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="roomColumns">Số ghế mỗi hàng *</label>
+                            <input type="number" id="roomColumns" placeholder="VD: 15" min="1" max="30" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="roomTotalSeats">Tổng số ghế *</label>
+                        <input type="number" id="roomTotalSeats" placeholder="Tự động tính: Hàng x Cột" readonly style="background: var(--bg-primary); cursor: not-allowed;">
+                    </div>
+                    <div class="form-group">
+                        <label>Sơ đồ ghế (Preview)</label>
+                        <div style="background: var(--bg-primary); padding: 1.5rem; border-radius: var(--radius-sm); text-align: center;">
+                            <div style="margin-bottom: 1rem; color: var(--text-secondary);">🖥️ MÀN HÌNH</div>
+                            <div id="seatMapPreview" style="display: inline-block; text-align: center;">
+                                <p style="color: var(--text-secondary);">Nhập số hàng và số cột để xem sơ đồ</p>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeAddRoomModal()">Hủy</button>
+                <button class="btn btn-primary" onclick="submitAddRoom()">Thêm</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Room Modal -->
+    <div id="editRoomModal" class="modal">
+        <div class="modal-content" style="margin: 5% auto;">
+            <div class="modal-header">
+                <h2>Chỉnh sửa Phòng chiếu</h2>
+                <span class="close" onclick="closeEditRoomModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="editRoomForm">
+                    <div class="form-group">
+                        <label>Mã phòng</label>
+                        <input type="text" id="editRoomId" readonly style="background: var(--bg-primary); cursor: not-allowed;">
+                    </div>
+                    <div class="form-group">
+                        <label for="editRoomName">Tên phòng *</label>
+                        <input type="text" id="editRoomName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="editRoomType">Loại phòng *</label>
+                        <select id="editRoomType" required style="width: 100%; padding: 0.75rem; background: var(--bg-primary); border: 1px solid var(--border-color); border-radius: var(--radius-sm); color: var(--text-primary);">
+                            <option value="standard-2d">Standard 2D</option>
+                            <option value="standard-3d">Standard 3D</option>
+                            <option value="imax">IMAX</option>
+                            <option value="vip">VIP</option>
+                            <option value="4dx">4DX</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="editRoomSeats">Số ghế *</label>
+                        <input type="number" id="editRoomSeats" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="editRoomStatus">Trạng thái *</label>
+                        <select id="editRoomStatus" required style="width: 100%; padding: 0.75rem; background: var(--bg-primary); border: 1px solid var(--border-color); border-radius: var(--radius-sm); color: var(--text-primary);">
+                            <option value="ready">Sẵn sàng</option>
+                            <option value="showing">Đang chiếu</option>
+                            <option value="maintenance">Bảo trì</option>
+                            <option value="closed">Đóng cửa</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-danger" onclick="deleteCurrentRoom()">Xóa phòng</button>
+                <button class="btn btn-secondary" onclick="closeEditRoomModal()">Hủy</button>
+                <button class="btn btn-primary" onclick="submitEditRoom()">Cập nhật</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Room Detail Modal -->
+    <div id="roomDetailModal" class="modal">
+        <div class="modal-content" style="max-width: 1000px; margin: 5% auto;">
+            <div class="modal-header">
+                <h2>Chi tiết Phòng chiếu</h2>
+                <span class="close" onclick="closeRoomDetailModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <!-- Room Info -->
+                <div style="margin-bottom: 2rem;">
+                    <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 1.5rem;">
+                        <div>
+                            <h3 style="color: var(--primary-color); margin: 0 0 0.5rem 0; font-size: 1.5rem;">Phòng 1 - Standard 2D</h3>
+                            <p style="margin: 0; color: var(--text-secondary);">Mã: R001 | Rạp: Galaxy Nguyễn Du</p>
+                        </div>
+                        <span class="badge badge-success">Sẵn sàng</span>
+                    </div>
+
+                    <div style="background: var(--bg-primary); padding: 1.5rem; border-radius: var(--radius-md); margin-bottom: 1.5rem;">
+                        <h4 style="margin: 0 0 1rem 0; color: var(--text-primary); font-size: 1.1rem;">🚪 Thông tin phòng</h4>
+                        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem;">
+                            <div>
+                                <p style="margin: 0; color: var(--text-secondary); font-size: 0.85rem;">Loại phòng</p>
+                                <p style="margin: 0.25rem 0 0 0; color: var(--text-primary); font-weight: 500;">Standard 2D</p>
+                            </div>
+                            <div>
+                                <p style="margin: 0; color: var(--text-secondary); font-size: 0.85rem;">Tổng số ghế</p>
+                                <p style="margin: 0.25rem 0 0 0; color: var(--text-primary); font-weight: 500;">150 ghế</p>
+                            </div>
+                            <div>
+                                <p style="margin: 0; color: var(--text-secondary); font-size: 0.85rem;">Sắp xếp</p>
+                                <p style="margin: 0.25rem 0 0 0; color: var(--text-primary); font-weight: 500;">10 hàng x 15 ghế</p>
+                            </div>
+                            <div>
+                                <p style="margin: 0; color: var(--text-secondary); font-size: 0.85rem;">Ghế VIP</p>
+                                <p style="margin: 0.25rem 0 0 0; color: var(--text-primary); font-weight: 500;">30 ghế (hàng F, G)</p>
+                            </div>
+                            <div>
+                                <p style="margin: 0; color: var(--text-secondary); font-size: 0.85rem;">Ghế thường</p>
+                                <p style="margin: 0.25rem 0 0 0; color: var(--text-primary); font-weight: 500;">120 ghế</p>
+                            </div>
+                            <div>
+                                <p style="margin: 0; color: var(--text-secondary); font-size: 0.85rem;">Trạng thái</p>
+                                <p style="margin: 0.25rem 0 0 0; color: #22c55e; font-weight: 600;">Sẵn sàng</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <hr style="border: none; border-top: 1px solid var(--border-color); margin: 1.5rem 0;">
+
+                <!-- Screening History -->
+                <div style="margin-bottom: 2rem;">
+                    <h4 style="margin-bottom: 1rem; color: var(--text-primary);">📋 Lịch sử chiếu phim (7 ngày gần nhất)</h4>
+                    <div style="background: var(--bg-secondary); border-radius: var(--radius-md); overflow: hidden;">
+                        <table style="width: 100%; border-collapse: collapse;">
+                            <thead>
+                                <tr style="background: var(--bg-primary); border-bottom: 2px solid var(--border-color);">
+                                    <th style="padding: 0.75rem; text-align: left; font-weight: 600; color: var(--text-primary); font-size: 0.9rem;">Ngày</th>
+                                    <th style="padding: 0.75rem; text-align: left; font-weight: 600; color: var(--text-primary); font-size: 0.9rem;">Giờ</th>
+                                    <th style="padding: 0.75rem; text-align: left; font-weight: 600; color: var(--text-primary); font-size: 0.9rem;">Phim</th>
+                                    <th style="padding: 0.75rem; text-align: left; font-weight: 600; color: var(--text-primary); font-size: 0.9rem;">Vé bán</th>
+                                    <th style="padding: 0.75rem; text-align: left; font-weight: 600; color: var(--text-primary); font-size: 0.9rem;">Doanh thu</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr style="border-bottom: 1px solid var(--border-color);">
+                                    <td style="padding: 0.75rem; color: var(--text-primary);">17/10/2024</td>
+                                    <td style="padding: 0.75rem; color: var(--text-primary);">09:00</td>
+                                    <td style="padding: 0.75rem; color: var(--text-primary);">Avengers: Endgame</td>
+                                    <td style="padding: 0.75rem; color: var(--text-primary);">128/150</td>
+                                    <td style="padding: 0.75rem; color: #22c55e; font-weight: 600;">10.24M</td>
+                                </tr>
+                                <tr style="border-bottom: 1px solid var(--border-color);">
+                                    <td style="padding: 0.75rem; color: var(--text-primary);">17/10/2024</td>
+                                    <td style="padding: 0.75rem; color: var(--text-primary);">14:00</td>
+                                    <td style="padding: 0.75rem; color: var(--text-primary);">Dune: Part Two</td>
+                                    <td style="padding: 0.75rem; color: var(--text-primary);">57/150</td>
+                                    <td style="padding: 0.75rem; color: #22c55e; font-weight: 600;">4.56M</td>
+                                </tr>
+                                <tr style="border-bottom: 1px solid var(--border-color);">
+                                    <td style="padding: 0.75rem; color: var(--text-primary);">16/10/2024</td>
+                                    <td style="padding: 0.75rem; color: var(--text-primary);">10:30</td>
+                                    <td style="padding: 0.75rem; color: var(--text-primary);">Spider-Man: No Way Home</td>
+                                    <td style="padding: 0.75rem; color: var(--text-primary);">142/150</td>
+                                    <td style="padding: 0.75rem; color: #22c55e; font-weight: 600;">14.2M</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <hr style="border: none; border-top: 1px solid var(--border-color); margin: 1.5rem 0;">
+
+                <!-- Seat Map -->
+                <div>
+                    <h4 style="margin-bottom: 1rem; color: var(--text-primary);">💺 Sơ đồ ghế ngồi</h4>
+                    <div style="background: var(--bg-primary); padding: 2rem; border-radius: var(--radius-md);">
+                        <div style="text-align: center; margin-bottom: 2rem;">
+                            <div style="background: var(--bg-secondary); padding: 0.75rem; border-radius: var(--radius-sm); display: inline-block; margin-bottom: 1rem;">
+                                🖥️ MÀN HÌNH
+                            </div>
+                        </div>
+                        
+                        <!-- Legend -->
+                        <div style="display: flex; gap: 2rem; justify-content: center; margin-bottom: 1.5rem; flex-wrap: wrap;">
+                            <div style="display: flex; align-items: center; gap: 0.5rem;">
+                                <div style="width: 30px; height: 30px; background: #4b5563; border-radius: 4px;"></div>
+                                <span style="color: var(--text-secondary);">Ghế thường</span>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 0.5rem;">
+                                <div style="width: 30px; height: 30px; background: #eab308; border-radius: 4px;"></div>
+                                <span style="color: var(--text-secondary);">Ghế VIP</span>
+                            </div>
+                        </div>
+
+                        <!-- Seat Grid -->
+                        <div style="display: flex; flex-direction: column; gap: 0.5rem; max-width: 600px; margin: 0 auto;">
+                            <div style="display: flex; gap: 0.5rem; justify-content: center; align-items: center;">
+                                <span style="width: 20px; color: var(--text-secondary); font-weight: 600;">A</span>
+                                <div style="display: flex; gap: 0.25rem;">
+                                    <div style="width: 25px; height: 25px; background: #4b5563; border-radius: 3px; font-size: 0.7rem; display: flex; align-items: center; justify-content: center; color: white;">1</div>
+                                    <div style="width: 25px; height: 25px; background: #4b5563; border-radius: 3px; font-size: 0.7rem; display: flex; align-items: center; justify-content: center; color: white;">2</div>
+                                    <div style="width: 25px; height: 25px; background: #4b5563; border-radius: 3px; font-size: 0.7rem; display: flex; align-items: center; justify-content: center; color: white;">3</div>
+                                    <div style="width: 10px;"></div>
+                                    <div style="width: 25px; height: 25px; background: #4b5563; border-radius: 3px; font-size: 0.7rem; display: flex; align-items: center; justify-content: center; color: white;">4</div>
+                                    <div style="width: 25px; height: 25px; background: #4b5563; border-radius: 3px; font-size: 0.7rem; display: flex; align-items: center; justify-content: center; color: white;">5</div>
+                                    <div style="width: 25px; height: 25px; background: #4b5563; border-radius: 3px; font-size: 0.7rem; display: flex; align-items: center; justify-content: center; color: white;">6</div>
+                                    <div style="width: 25px; height: 25px; background: #4b5563; border-radius: 3px; font-size: 0.7rem; display: flex; align-items: center; justify-content: center; color: white;">7</div>
+                                    <div style="width: 25px; height: 25px; background: #4b5563; border-radius: 3px; font-size: 0.7rem; display: flex; align-items: center; justify-content: center; color: white;">8</div>
+                                    <div style="width: 10px;"></div>
+                                    <div style="width: 25px; height: 25px; background: #4b5563; border-radius: 3px; font-size: 0.7rem; display: flex; align-items: center; justify-content: center; color: white;">9</div>
+                                    <div style="width: 25px; height: 25px; background: #4b5563; border-radius: 3px; font-size: 0.7rem; display: flex; align-items: center; justify-content: center; color: white;">10</div>
+                                </div>
+                            </div>
+                            <div style="display: flex; gap: 0.5rem; justify-content: center; align-items: center;">
+                                <span style="width: 20px; color: var(--text-secondary); font-weight: 600;">F</span>
+                                <div style="display: flex; gap: 0.25rem;">
+                                    <div style="width: 25px; height: 25px; background: #eab308; border-radius: 3px; font-size: 0.7rem; display: flex; align-items: center; justify-content: center; color: white;">1</div>
+                                    <div style="width: 25px; height: 25px; background: #eab308; border-radius: 3px; font-size: 0.7rem; display: flex; align-items: center; justify-content: center; color: white;">2</div>
+                                    <div style="width: 25px; height: 25px; background: #eab308; border-radius: 3px; font-size: 0.7rem; display: flex; align-items: center; justify-content: center; color: white;">3</div>
+                                    <div style="width: 10px;"></div>
+                                    <div style="width: 25px; height: 25px; background: #eab308; border-radius: 3px; font-size: 0.7rem; display: flex; align-items: center; justify-content: center; color: white;">4</div>
+                                    <div style="width: 25px; height: 25px; background: #eab308; border-radius: 3px; font-size: 0.7rem; display: flex; align-items: center; justify-content: center; color: white;">5</div>
+                                    <div style="width: 25px; height: 25px; background: #eab308; border-radius: 3px; font-size: 0.7rem; display: flex; align-items: center; justify-content: center; color: white;">6</div>
+                                    <div style="width: 25px; height: 25px; background: #eab308; border-radius: 3px; font-size: 0.7rem; display: flex; align-items: center; justify-content: center; color: white;">7</div>
+                                    <div style="width: 25px; height: 25px; background: #eab308; border-radius: 3px; font-size: 0.7rem; display: flex; align-items: center; justify-content: center; color: white;">8</div>
+                                    <div style="width: 10px;"></div>
+                                    <div style="width: 25px; height: 25px; background: #eab308; border-radius: 3px; font-size: 0.7rem; display: flex; align-items: center; justify-content: center; color: white;">9</div>
+                                    <div style="width: 25px; height: 25px; background: #eab308; border-radius: 3px; font-size: 0.7rem; display: flex; align-items: center; justify-content: center; color: white;">10</div>
+                                </div>
+                            </div>
+                            <div style="text-align: center; margin-top: 0.5rem; color: var(--text-secondary); font-size: 0.85rem;">
+                                ... (hiển thị 2/10 hàng)
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-danger" onclick="deleteRoomFromDetail()">Xóa phòng</button>
+                <button class="btn btn-secondary" onclick="closeRoomDetailModal()">Đóng</button>
+                <button class="btn btn-primary" onclick="openEditRoomFromDetail()">Chỉnh sửa</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../../js/main.js"></script>
+    <script>
+        window.currentRoomId = null;
+
+        // Rooms data for Galaxy Nguyễn Du
+        const rooms = [
+            { id: 'R001', name: 'Phòng 1', type: 'standard-2d', typeName: 'Standard 2D', seats: 150, rows: 10, columns: 15, status: 'ready' },
+            { id: 'R002', name: 'Phòng 2', type: 'standard-3d', typeName: 'Standard 3D', seats: 120, rows: 8, columns: 15, status: 'showing' },
+            { id: 'R003', name: 'Phòng 3', type: 'imax', typeName: 'IMAX', seats: 200, rows: 10, columns: 20, status: 'ready' },
+            { id: 'R004', name: 'Phòng 4', type: 'vip', typeName: 'VIP', seats: 80, rows: 8, columns: 10, status: 'maintenance' }
+        ];
+
+        // Auto calculate total seats
+        document.getElementById('roomRows')?.addEventListener('input', updateSeatPreview);
+        document.getElementById('roomColumns')?.addEventListener('input', updateSeatPreview);
+
+        function updateSeatPreview() {
+            const rows = parseInt(document.getElementById('roomRows').value) || 0;
+            const columns = parseInt(document.getElementById('roomColumns').value) || 0;
+            const total = rows * columns;
+            
+            document.getElementById('roomTotalSeats').value = total > 0 ? total : '';
+            
+            const preview = document.getElementById('seatMapPreview');
+            if (rows > 0 && columns > 0) {
+                preview.innerHTML = `
+                    <p style="color: var(--text-primary); font-weight: 600; margin-bottom: 0.5rem;">
+                        ${rows} hàng × ${columns} cột = ${total} ghế
+                    </p>
+                    <div style="display: flex; flex-direction: column; gap: 0.25rem; margin-top: 1rem;">
+                        ${Array.from({length: Math.min(rows, 3)}, (_, i) => `
+                            <div style="display: flex; gap: 0.25rem; justify-content: center;">
+                                ${Array.from({length: Math.min(columns, 10)}, (_, j) => 
+                                    `<div style="width: 20px; height: 20px; background: #4b5563; border-radius: 2px;"></div>`
+                                ).join('')}
+                                ${columns > 10 ? '<span style="color: var(--text-secondary);">...</span>' : ''}
+                            </div>
+                        `).join('')}
+                        ${rows > 3 ? '<p style="color: var(--text-secondary); font-size: 0.85rem; margin-top: 0.5rem;">...</p>' : ''}
+                    </div>
+                `;
+            } else {
+                preview.innerHTML = '<p style="color: var(--text-secondary);">Nhập số hàng và số cột để xem sơ đồ</p>';
+            }
+        }
+
+        // Add Room Modal
+        function openAddRoomModal() {
+            document.getElementById('addRoomModal').style.display = 'block';
+        }
+
+        function closeAddRoomModal() {
+            document.getElementById('addRoomModal').style.display = 'none';
+            document.getElementById('addRoomForm').reset();
+            document.getElementById('seatMapPreview').innerHTML = '<p style="color: var(--text-secondary);">Nhập số hàng và số cột để xem sơ đồ</p>';
+        }
+
+        function submitAddRoom() {
+            const id = document.getElementById('roomId').value;
+            const name = document.getElementById('roomName').value;
+            const type = document.getElementById('roomType').options[document.getElementById('roomType').selectedIndex].text;
+            const rows = document.getElementById('roomRows').value;
+            const columns = document.getElementById('roomColumns').value;
+            const total = document.getElementById('roomTotalSeats').value;
+            
+            if (!id || !name || !type || !rows || !columns) {
+                alert('Vui lòng điền đầy đủ thông tin bắt buộc!');
+                return;
+            }
+            
+            alert(`Thêm phòng chiếu thành công!\n\nMã: ${id}\nTên: ${name}\nLoại: ${type}\nSố ghế: ${total} (${rows}×${columns})\nRạp: Galaxy Nguyễn Du`);
+            closeAddRoomModal();
+        }
+
+        // Edit Room Modal
+        function openEditRoomModal(roomId) {
+            const room = rooms.find(r => r.id === roomId);
+            if (!room) return;
+            
+            document.getElementById('editRoomId').value = room.id;
+            document.getElementById('editRoomName').value = room.name;
+            document.getElementById('editRoomType').value = room.type;
+            document.getElementById('editRoomSeats').value = room.seats;
+            document.getElementById('editRoomStatus').value = room.status;
+            
+            window.currentRoomId = roomId;
+            document.getElementById('editRoomModal').style.display = 'block';
+        }
+
+        function closeEditRoomModal() {
+            document.getElementById('editRoomModal').style.display = 'none';
+            window.currentRoomId = null;
+        }
+
+        function submitEditRoom() {
+            alert('Cập nhật thông tin phòng chiếu thành công!');
+            closeEditRoomModal();
+        }
+
+        function deleteCurrentRoom() {
+            if (confirm('Bạn có chắc chắn muốn xóa phòng chiếu này? Thao tác này không thể hoàn tác!')) {
+                alert('Đã xóa phòng chiếu thành công!');
+                closeEditRoomModal();
+            }
+        }
+
+        // Room Detail Modal
+        function openRoomDetail(roomId) {
+            window.currentRoomId = roomId;
+            document.getElementById('roomDetailModal').style.display = 'block';
+        }
+
+        function closeRoomDetailModal() {
+            document.getElementById('roomDetailModal').style.display = 'none';
+            window.currentRoomId = null;
+        }
+
+        function openEditRoomFromDetail() {
+            closeRoomDetailModal();
+            if (window.currentRoomId) {
+                openEditRoomModal(window.currentRoomId);
+            }
+        }
+
+        function deleteRoomFromDetail() {
+            if (confirm('Bạn có chắc chắn muốn xóa phòng chiếu này? Thao tác này không thể hoàn tác!')) {
+                alert('Đã xóa phòng chiếu thành công!');
+                closeRoomDetailModal();
+            }
+        }
+
+        function deleteRoom(roomId) {
+            if (confirm('Bạn có chắc chắn muốn xóa phòng chiếu này? Thao tác này không thể hoàn tác!')) {
+                alert('Đã xóa phòng chiếu thành công!');
+            }
+        }
+
+        // Close modals when clicking outside
+        window.onclick = function(event) {
+            const modals = ['addRoomModal', 'editRoomModal', 'roomDetailModal'];
+            modals.forEach(modalId => {
+                const modal = document.getElementById(modalId);
+                if (event.target === modal) {
+                    modal.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</body>
+</html>

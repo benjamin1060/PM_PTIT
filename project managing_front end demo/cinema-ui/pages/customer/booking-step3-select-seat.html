@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đặt vé - Bước 3: Chọn ghế ngồi</title>
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">🎬 CINEMA</div>
+                <ul class="nav-menu">
+                    <li><a href="../../index.html" class="nav-link">Trang chủ</a></li>
+                    <li><a href="#" class="nav-link">Phim đang chiếu</a></li>
+                    <li><a href="#" class="nav-link">Rạp chiếu</a></li>
+                </ul>
+                <div class="user-info">
+                    <span>Xin chào, Nguyễn Văn A</span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main style="padding: 2rem 0; min-height: 80vh;">
+        <div class="container">
+            <!-- Breadcrumb -->
+            <div class="card mb-lg" style="background-color: var(--bg-secondary);">
+                <div style="display: flex; justify-content: space-around; padding: 1rem;">
+                    <div style="text-align: center;">
+                        <div style="width: 40px; height: 40px; background-color: var(--success-color); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 0.5rem;">✓</div>
+                        <span style="color: var(--success-color);">Chọn rạp</span>
+                    </div>
+                    <div style="text-align: center;">
+                        <div style="width: 40px; height: 40px; background-color: var(--success-color); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 0.5rem;">✓</div>
+                        <span style="color: var(--success-color);">Chọn suất chiếu</span>
+                    </div>
+                    <div style="text-align: center;">
+                        <div style="width: 40px; height: 40px; background-color: var(--primary-color); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 0.5rem;">3</div>
+                        <span style="font-weight: bold; color: var(--primary-color);">Chọn ghế</span>
+                    </div>
+                    <div style="text-align: center; opacity: 0.5;">
+                        <div style="width: 40px; height: 40px; background-color: var(--border-color); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 0.5rem;">4</div>
+                        <span>Dịch vụ F&B</span>
+                    </div>
+                    <div style="text-align: center; opacity: 0.5;">
+                        <div style="width: 40px; height: 40px; background-color: var(--border-color); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 0.5rem;">5</div>
+                        <span>Thanh toán</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Booking Info -->
+            <div class="card mb-lg">
+                <div style="display: flex; gap: 1rem; align-items: center; flex-wrap: wrap;">
+                    <div><strong>Phim:</strong> Avengers: Endgame</div>
+                    <div>|</div>
+                    <div><strong>Rạp:</strong> Cinema Hà Nội - Phòng 1</div>
+                    <div>|</div>
+                    <div><strong>Suất chiếu:</strong> 19:00 - 16/10/2025</div>
+                </div>
+            </div>
+
+            <!-- Seat Selection -->
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title text-center">Chọn ghế ngồi</h3>
+                </div>
+                <div class="card-body">
+                    <!-- Screen -->
+                    <div style="text-align: center; margin-bottom: 2rem;">
+                        <div class="screen"></div>
+                        <p style="color: var(--text-secondary); font-size: 0.875rem;">Màn hình</p>
+                    </div>
+
+                    <!-- Seat Grid -->
+                    <div class="seat-grid">
+                        <!-- Row A -->
+                        <div class="seat-row">
+                            <span style="width: 40px; text-align: center; font-weight: bold;">A</span>
+                            <div class="seat available" data-seat="A1" onclick="toggleSeat(this)">1</div>
+                            <div class="seat available" data-seat="A2" onclick="toggleSeat(this)">2</div>
+                            <div class="seat available" data-seat="A3" onclick="toggleSeat(this)">3</div>
+                            <div class="seat available" data-seat="A4" onclick="toggleSeat(this)">4</div>
+                            <div class="seat available" data-seat="A5" onclick="toggleSeat(this)">5</div>
+                            <div class="seat available" data-seat="A6" onclick="toggleSeat(this)">6</div>
+                            <div class="seat available" data-seat="A7" onclick="toggleSeat(this)">7</div>
+                            <div class="seat available" data-seat="A8" onclick="toggleSeat(this)">8</div>
+                            <div class="seat available" data-seat="A9" onclick="toggleSeat(this)">9</div>
+                            <div class="seat available" data-seat="A10" onclick="toggleSeat(this)">10</div>
+                        </div>
+
+                        <!-- Row B -->
+                        <div class="seat-row">
+                            <span style="width: 40px; text-align: center; font-weight: bold;">B</span>
+                            <div class="seat available" data-seat="B1" onclick="toggleSeat(this)">1</div>
+                            <div class="seat available" data-seat="B2" onclick="toggleSeat(this)">2</div>
+                            <div class="seat booked" data-seat="B3">3</div>
+                            <div class="seat booked" data-seat="B4">4</div>
+                            <div class="seat available" data-seat="B5" onclick="toggleSeat(this)">5</div>
+                            <div class="seat available" data-seat="B6" onclick="toggleSeat(this)">6</div>
+                            <div class="seat available" data-seat="B7" onclick="toggleSeat(this)">7</div>
+                            <div class="seat available" data-seat="B8" onclick="toggleSeat(this)">8</div>
+                            <div class="seat booked" data-seat="B9">9</div>
+                            <div class="seat available" data-seat="B10" onclick="toggleSeat(this)">10</div>
+                        </div>
+
+                        <!-- Row C -->
+                        <div class="seat-row">
+                            <span style="width: 40px; text-align: center; font-weight: bold;">C</span>
+                            <div class="seat available" data-seat="C1" onclick="toggleSeat(this)">1</div>
+                            <div class="seat available" data-seat="C2" onclick="toggleSeat(this)">2</div>
+                            <div class="seat available" data-seat="C3" onclick="toggleSeat(this)">3</div>
+                            <div class="seat vip" data-seat="C4" onclick="toggleSeat(this)">4</div>
+                            <div class="seat vip" data-seat="C5" onclick="toggleSeat(this)">5</div>
+                            <div class="seat vip" data-seat="C6" onclick="toggleSeat(this)">6</div>
+                            <div class="seat vip" data-seat="C7" onclick="toggleSeat(this)">7</div>
+                            <div class="seat available" data-seat="C8" onclick="toggleSeat(this)">8</div>
+                            <div class="seat available" data-seat="C9" onclick="toggleSeat(this)">9</div>
+                            <div class="seat available" data-seat="C10" onclick="toggleSeat(this)">10</div>
+                        </div>
+
+                        <!-- Row D -->
+                        <div class="seat-row">
+                            <span style="width: 40px; text-align: center; font-weight: bold;">D</span>
+                            <div class="seat available" data-seat="D1" onclick="toggleSeat(this)">1</div>
+                            <div class="seat available" data-seat="D2" onclick="toggleSeat(this)">2</div>
+                            <div class="seat booked" data-seat="D3">3</div>
+                            <div class="seat vip" data-seat="D4" onclick="toggleSeat(this)">4</div>
+                            <div class="seat vip" data-seat="D5" onclick="toggleSeat(this)">5</div>
+                            <div class="seat vip" data-seat="D6" onclick="toggleSeat(this)">6</div>
+                            <div class="seat vip" data-seat="D7" onclick="toggleSeat(this)">7</div>
+                            <div class="seat available" data-seat="D8" onclick="toggleSeat(this)">8</div>
+                            <div class="seat available" data-seat="D9" onclick="toggleSeat(this)">9</div>
+                            <div class="seat booked" data-seat="D10">10</div>
+                        </div>
+
+                        <!-- Row E -->
+                        <div class="seat-row">
+                            <span style="width: 40px; text-align: center; font-weight: bold;">E</span>
+                            <div class="seat available" data-seat="E1" onclick="toggleSeat(this)">1</div>
+                            <div class="seat available" data-seat="E2" onclick="toggleSeat(this)">2</div>
+                            <div class="seat available" data-seat="E3" onclick="toggleSeat(this)">3</div>
+                            <div class="seat vip" data-seat="E4" onclick="toggleSeat(this)">4</div>
+                            <div class="seat vip" data-seat="E5" onclick="toggleSeat(this)">5</div>
+                            <div class="seat vip" data-seat="E6" onclick="toggleSeat(this)">6</div>
+                            <div class="seat vip" data-seat="E7" onclick="toggleSeat(this)">7</div>
+                            <div class="seat booked" data-seat="E8">8</div>
+                            <div class="seat available" data-seat="E9" onclick="toggleSeat(this)">9</div>
+                            <div class="seat available" data-seat="E10" onclick="toggleSeat(this)">10</div>
+                        </div>
+
+                        <!-- Row F -->
+                        <div class="seat-row">
+                            <span style="width: 40px; text-align: center; font-weight: bold;">F</span>
+                            <div class="seat available" data-seat="F1" onclick="toggleSeat(this)">1</div>
+                            <div class="seat available" data-seat="F2" onclick="toggleSeat(this)">2</div>
+                            <div class="seat available" data-seat="F3" onclick="toggleSeat(this)">3</div>
+                            <div class="seat available" data-seat="F4" onclick="toggleSeat(this)">4</div>
+                            <div class="seat available" data-seat="F5" onclick="toggleSeat(this)">5</div>
+                            <div class="seat available" data-seat="F6" onclick="toggleSeat(this)">6</div>
+                            <div class="seat available" data-seat="F7" onclick="toggleSeat(this)">7</div>
+                            <div class="seat available" data-seat="F8" onclick="toggleSeat(this)">8</div>
+                            <div class="seat available" data-seat="F9" onclick="toggleSeat(this)">9</div>
+                            <div class="seat available" data-seat="F10" onclick="toggleSeat(this)">10</div>
+                        </div>
+
+                        <!-- Row G -->
+                        <div class="seat-row">
+                            <span style="width: 40px; text-align: center; font-weight: bold;">G</span>
+                            <div class="seat available" data-seat="G1" onclick="toggleSeat(this)">1</div>
+                            <div class="seat booked" data-seat="G2">2</div>
+                            <div class="seat booked" data-seat="G3">3</div>
+                            <div class="seat available" data-seat="G4" onclick="toggleSeat(this)">4</div>
+                            <div class="seat available" data-seat="G5" onclick="toggleSeat(this)">5</div>
+                            <div class="seat available" data-seat="G6" onclick="toggleSeat(this)">6</div>
+                            <div class="seat available" data-seat="G7" onclick="toggleSeat(this)">7</div>
+                            <div class="seat available" data-seat="G8" onclick="toggleSeat(this)">8</div>
+                            <div class="seat available" data-seat="G9" onclick="toggleSeat(this)">9</div>
+                            <div class="seat available" data-seat="G10" onclick="toggleSeat(this)">10</div>
+                        </div>
+
+                        <!-- Row H -->
+                        <div class="seat-row">
+                            <span style="width: 40px; text-align: center; font-weight: bold;">H</span>
+                            <div class="seat available" data-seat="H1" onclick="toggleSeat(this)">1</div>
+                            <div class="seat available" data-seat="H2" onclick="toggleSeat(this)">2</div>
+                            <div class="seat available" data-seat="H3" onclick="toggleSeat(this)">3</div>
+                            <div class="seat available" data-seat="H4" onclick="toggleSeat(this)">4</div>
+                            <div class="seat available" data-seat="H5" onclick="toggleSeat(this)">5</div>
+                            <div class="seat available" data-seat="H6" onclick="toggleSeat(this)">6</div>
+                            <div class="seat available" data-seat="H7" onclick="toggleSeat(this)">7</div>
+                            <div class="seat available" data-seat="H8" onclick="toggleSeat(this)">8</div>
+                            <div class="seat available" data-seat="H9" onclick="toggleSeat(this)">9</div>
+                            <div class="seat available" data-seat="H10" onclick="toggleSeat(this)">10</div>
+                        </div>
+                    </div>
+
+                    <!-- Legend -->
+                    <div class="seat-legend">
+                        <div class="legend-item">
+                            <div class="seat available" style="cursor: default;">1</div>
+                            <span>Còn trống</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="seat selected" style="cursor: default;">1</div>
+                            <span>Đang chọn</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="seat vip" style="cursor: default;">1</div>
+                            <span>Ghế VIP</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="seat booked" style="cursor: default;">1</div>
+                            <span>Đã đặt</span>
+                        </div>
+                    </div>
+
+                    <!-- Selected Seats Info -->
+                    <div style="margin-top: 2rem; padding: 1rem; background-color: var(--secondary-light); border-radius: var(--radius-md);">
+                        <div class="flex-between">
+                            <div>
+                                <strong>Ghế đã chọn:</strong>
+                                <span id="selectedSeats" style="color: var(--primary-color); margin-left: 0.5rem;">Chưa chọn ghế</span>
+                            </div>
+                            <div>
+                                <strong>Tổng tiền:</strong>
+                                <span id="totalPrice" style="color: var(--primary-color); margin-left: 0.5rem; font-size: 1.25rem; font-weight: bold;">0 VNĐ</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <div class="flex-between">
+                        <a href="booking-step2-select-showtime.html" class="btn btn-secondary">← Quay lại</a>
+                        <button id="nextBtn" class="btn btn-primary" disabled onclick="window.location.href='booking-step4-select-fnb.html'">Tiếp tục →</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer style="background-color: var(--secondary-color); padding: 2rem 0; margin-top: 3rem;">
+        <div class="container text-center">
+            <p style="color: var(--text-secondary);">&copy; 2025 Cinema. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        const selectedSeats = new Set();
+        const NORMAL_PRICE = 80000;
+        const VIP_PRICE = 120000;
+
+        function toggleSeat(element) {
+            if (element.classList.contains('booked')) return;
+
+            const seatNumber = element.getAttribute('data-seat');
+            
+            if (element.classList.contains('selected')) {
+                element.classList.remove('selected');
+                selectedSeats.delete(seatNumber);
+            } else {
+                element.classList.add('selected');
+                selectedSeats.add(seatNumber);
+            }
+
+            updateSeatInfo();
+        }
+
+        function updateSeatInfo() {
+            const seatsArray = Array.from(selectedSeats);
+            const selectedSeatsEl = document.getElementById('selectedSeats');
+            const totalPriceEl = document.getElementById('totalPrice');
+            const nextBtn = document.getElementById('nextBtn');
+
+            if (seatsArray.length === 0) {
+                selectedSeatsEl.textContent = 'Chưa chọn ghế';
+                totalPriceEl.textContent = '0 VNĐ';
+                nextBtn.disabled = true;
+            } else {
+                selectedSeatsEl.textContent = seatsArray.join(', ');
+                
+                let total = 0;
+                seatsArray.forEach(seat => {
+                    const seatEl = document.querySelector(`[data-seat="${seat}"]`);
+                    if (seatEl.classList.contains('vip')) {
+                        total += VIP_PRICE;
+                    } else {
+                        total += NORMAL_PRICE;
+                    }
+                });
+                
+                totalPriceEl.textContent = total.toLocaleString('vi-VN') + ' VNĐ';
+                nextBtn.disabled = false;
+            }
+        }
+    </script>
+</body>
+</html>
+
+
+

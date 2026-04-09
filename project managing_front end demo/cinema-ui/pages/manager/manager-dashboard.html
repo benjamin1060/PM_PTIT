@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Quản lý rạp</title>
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+    <div class="admin-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo" style="margin-bottom: 2rem; text-align: center;">🎬 QUẢN LÝ RẠP</div>
+            <ul class="sidebar-menu">
+                <li class="sidebar-item">
+                    <a href="manager-dashboard.html" class="sidebar-link active">
+                        📊 Dashboard
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="manager-employees.html" class="sidebar-link">
+                        👥 Quản lý nhân viên
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="#" class="sidebar-link">
+                        🎬 Quản lý suất chiếu
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="manager-rooms.html" class="sidebar-link">
+                        🚪 Quản lý phòng chiếu
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="manager-reports.html" class="sidebar-link">
+                        📊 Báo cáo doanh thu
+                    </a>
+                </li>
+                <li class="sidebar-item" style="margin-top: 2rem;">
+                    <a href="../index.html" class="sidebar-link">
+                        🏠 Về trang chủ
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="#" class="sidebar-link">
+                        🚪 Đăng xuất
+                    </a>
+                </li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <div class="mb-lg">
+                <h1 style="font-size: 2rem; margin-bottom: 0.5rem;">Dashboard - Quản lý rạp</h1>
+                <p style="color: var(--text-secondary);">Chào mừng bạn đến với hệ thống quản lý rạp chiếu phim</p>
+            </div>
+
+            <!-- Cinema Selection -->
+            <div class="card mb-lg">
+                <h3 style="color: var(--primary-color); margin-bottom: 1rem;">🏢 Rạp của bạn</h3>
+                <div style="display: flex; align-items: center; justify-content: space-between; padding: 1rem; background: var(--bg-primary); border-radius: var(--radius-md); border-left: 4px solid var(--primary-color);">
+                    <div>
+                        <h2 style="margin: 0 0 0.5rem 0; color: var(--text-primary); font-size: 1.5rem;">Galaxy Nguyễn Du</h2>
+                        <p style="margin: 0; color: var(--text-secondary);">📍 116 Nguyễn Du, Quận 1, TP.HCM</p>
+                    </div>
+                    <span class="badge badge-success" style="font-size: 1rem; padding: 0.5rem 1rem;">Đang hoạt động</span>
+                </div>
+            </div>
+
+            <!-- Stats Overview -->
+            <div class="stats-grid mb-lg">
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                        👥
+                    </div>
+                    <div class="stat-info">
+                        <div class="stat-label">Nhân viên</div>
+                        <div class="stat-value">24</div>
+                        <div class="stat-change positive">+2 tháng này</div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                        🎬
+                    </div>
+                    <div class="stat-info">
+                        <div class="stat-label">Suất chiếu hôm nay</div>
+                        <div class="stat-value">48</div>
+                        <div class="stat-change positive">+5 so với hôm qua</div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                        🎫
+                    </div>
+                    <div class="stat-info">
+                        <div class="stat-label">Vé đã bán hôm nay</div>
+                        <div class="stat-value">432</div>
+                        <div class="stat-change positive">+12.5%</div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">
+                        💰
+                    </div>
+                    <div class="stat-info">
+                        <div class="stat-label">Doanh thu hôm nay</div>
+                        <div class="stat-value">48.5M</div>
+                        <div class="stat-change positive">+8.3%</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Today's Schedule & Employee Status -->
+            <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 2rem; margin-bottom: 2rem;">
+                <!-- Today's Schedule -->
+                <div class="card">
+                    <h3 style="color: var(--primary-color); margin-bottom: 1.5rem;">🎬 Lịch chiếu hôm nay</h3>
+                    <div style="background: var(--bg-primary); border-radius: var(--radius-md); overflow: hidden;">
+                        <table style="width: 100%; border-collapse: collapse;">
+                            <thead>
+                                <tr style="background: var(--bg-secondary); border-bottom: 1px solid var(--border-color);">
+                                    <th style="padding: 0.75rem; text-align: left; font-size: 0.9rem; color: var(--text-secondary);">Thời gian</th>
+                                    <th style="padding: 0.75rem; text-align: left; font-size: 0.9rem; color: var(--text-secondary);">Phim</th>
+                                    <th style="padding: 0.75rem; text-align: left; font-size: 0.9rem; color: var(--text-secondary);">Phòng</th>
+                                    <th style="padding: 0.75rem; text-align: left; font-size: 0.9rem; color: var(--text-secondary);">Trạng thái</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr style="border-bottom: 1px solid var(--border-color);">
+                                    <td style="padding: 0.75rem; color: var(--text-primary); font-weight: 600;">09:00</td>
+                                    <td style="padding: 0.75rem; color: var(--text-primary);">Avengers: Endgame</td>
+                                    <td style="padding: 0.75rem; color: var(--text-secondary);">Phòng 1</td>
+                                    <td style="padding: 0.75rem;"><span class="badge badge-success">Đã bán 85%</span></td>
+                                </tr>
+                                <tr style="border-bottom: 1px solid var(--border-color);">
+                                    <td style="padding: 0.75rem; color: var(--text-primary); font-weight: 600;">10:30</td>
+                                    <td style="padding: 0.75rem; color: var(--text-primary);">Spider-Man: No Way Home</td>
+                                    <td style="padding: 0.75rem; color: var(--text-secondary);">Phòng 2</td>
+                                    <td style="padding: 0.75rem;"><span class="badge badge-warning">Đã bán 45%</span></td>
+                                </tr>
+                                <tr style="border-bottom: 1px solid var(--border-color);">
+                                    <td style="padding: 0.75rem; color: var(--text-primary); font-weight: 600;">12:00</td>
+                                    <td style="padding: 0.75rem; color: var(--text-primary);">The Batman</td>
+                                    <td style="padding: 0.75rem; color: var(--text-secondary);">Phòng 3</td>
+                                    <td style="padding: 0.75rem;"><span class="badge badge-success">Đã bán 92%</span></td>
+                                </tr>
+                                <tr style="border-bottom: 1px solid var(--border-color);">
+                                    <td style="padding: 0.75rem; color: var(--text-primary); font-weight: 600;">14:00</td>
+                                    <td style="padding: 0.75rem; color: var(--text-primary);">Dune: Part Two</td>
+                                    <td style="padding: 0.75rem; color: var(--text-secondary);">Phòng 1</td>
+                                    <td style="padding: 0.75rem;"><span class="badge badge-warning">Đã bán 38%</span></td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 0.75rem; color: var(--text-primary); font-weight: 600;">16:30</td>
+                                    <td style="padding: 0.75rem; color: var(--text-primary);">Oppenheimer</td>
+                                    <td style="padding: 0.75rem; color: var(--text-secondary);">Phòng 4</td>
+                                    <td style="padding: 0.75rem;"><span class="badge badge-success">Đã bán 78%</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Employee Status -->
+                <div class="card">
+                    <h3 style="color: var(--primary-color); margin-bottom: 1.5rem;">👥 Nhân viên hôm nay</h3>
+                    
+                    <div style="margin-bottom: 1rem;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                            <span style="color: var(--text-secondary); font-size: 0.9rem;">Đang làm việc</span>
+                            <span style="color: var(--text-primary); font-weight: 600;">18/24</span>
+                        </div>
+                        <div style="background: var(--bg-primary); height: 8px; border-radius: 4px; overflow: hidden;">
+                            <div style="background: linear-gradient(90deg, #22c55e, #16a34a); height: 100%; width: 75%;"></div>
+                        </div>
+                    </div>
+
+                    <div style="display: grid; gap: 0.75rem; margin-top: 1.5rem;">
+                        <div style="display: flex; justify-content: space-between; padding: 0.75rem; background: var(--bg-primary); border-radius: var(--radius-sm);">
+                            <span style="color: var(--text-secondary);">💰 Thu ngân</span>
+                            <span style="color: #22c55e; font-weight: 600;">6/8</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; padding: 0.75rem; background: var(--bg-primary); border-radius: var(--radius-sm);">
+                            <span style="color: var(--text-secondary);">🔧 Kỹ thuật viên</span>
+                            <span style="color: #22c55e; font-weight: 600;">4/4</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; padding: 0.75rem; background: var(--bg-primary); border-radius: var(--radius-sm);">
+                            <span style="color: var(--text-secondary);">🛡️ Bảo vệ</span>
+                            <span style="color: #22c55e; font-weight: 600;">4/6</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; padding: 0.75rem; background: var(--bg-primary); border-radius: var(--radius-sm);">
+                            <span style="color: var(--text-secondary);">🧹 Vệ sinh</span>
+                            <span style="color: #22c55e; font-weight: 600;">4/6</span>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 1.5rem; padding: 1rem; background: linear-gradient(135deg, rgba(239, 68, 68, 0.1), rgba(220, 38, 38, 0.1)); border-left: 3px solid #ef4444; border-radius: var(--radius-sm);">
+                        <p style="margin: 0; color: #ef4444; font-weight: 600; font-size: 0.9rem;">⚠️ 6 nhân viên nghỉ phép hôm nay</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Room Status & Quick Actions -->
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+                <!-- Room Status -->
+                <div class="card">
+                    <h3 style="color: var(--primary-color); margin-bottom: 1.5rem;">🏢 Tình trạng phòng chiếu</h3>
+                    <div style="display: grid; gap: 1rem;">
+                        <div style="display: flex; align-items: center; justify-content: space-between; padding: 1rem; background: var(--bg-primary); border-radius: var(--radius-sm);">
+                            <div>
+                                <p style="margin: 0 0 0.25rem 0; color: var(--text-primary); font-weight: 600;">Phòng 1 - Standard 2D</p>
+                                <p style="margin: 0; color: var(--text-secondary); font-size: 0.85rem;">Đang chiếu: Avengers Endgame</p>
+                            </div>
+                            <span class="badge badge-danger">Đang chiếu</span>
+                        </div>
+                        <div style="display: flex; align-items: center; justify-content: space-between; padding: 1rem; background: var(--bg-primary); border-radius: var(--radius-sm);">
+                            <div>
+                                <p style="margin: 0 0 0.25rem 0; color: var(--text-primary); font-weight: 600;">Phòng 2 - Standard 2D</p>
+                                <p style="margin: 0; color: var(--text-secondary); font-size: 0.85rem;">Đang chiếu: Spider-Man</p>
+                            </div>
+                            <span class="badge badge-danger">Đang chiếu</span>
+                        </div>
+                        <div style="display: flex; align-items: center; justify-content: space-between; padding: 1rem; background: var(--bg-primary); border-radius: var(--radius-sm);">
+                            <div>
+                                <p style="margin: 0 0 0.25rem 0; color: var(--text-primary); font-weight: 600;">Phòng 3 - IMAX</p>
+                                <p style="margin: 0; color: var(--text-secondary); font-size: 0.85rem;">Suất chiếu tiếp: 14:00</p>
+                            </div>
+                            <span class="badge badge-success">Sẵn sàng</span>
+                        </div>
+                        <div style="display: flex; align-items: center; justify-content: space-between; padding: 1rem; background: var(--bg-primary); border-radius: var(--radius-sm);">
+                            <div>
+                                <p style="margin: 0 0 0.25rem 0; color: var(--text-primary); font-weight: 600;">Phòng 4 - VIP</p>
+                                <p style="margin: 0; color: var(--text-secondary); font-size: 0.85rem;">Suất chiếu tiếp: 16:30</p>
+                            </div>
+                            <span class="badge badge-success">Sẵn sàng</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="card">
+                    <h3 style="color: var(--primary-color); margin-bottom: 1.5rem;">⚡ Thao tác nhanh</h3>
+                    <div style="display: grid; gap: 1rem;">
+                        <a href="manager-employees.html" style="text-decoration: none;">
+                            <div style="padding: 1.5rem; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: var(--radius-md); cursor: pointer; transition: transform 0.2s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='translateY(0)'">
+                                <div style="display: flex; align-items: center; gap: 1rem;">
+                                    <div style="font-size: 2rem;">👥</div>
+                                    <div>
+                                        <p style="margin: 0 0 0.25rem 0; color: white; font-weight: 600; font-size: 1.1rem;">Quản lý nhân viên</p>
+                                        <p style="margin: 0; color: rgba(255,255,255,0.8); font-size: 0.85rem;">Xem và quản lý nhân viên rạp</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+
+                        <a href="#" style="text-decoration: none;">
+                            <div style="padding: 1.5rem; background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); border-radius: var(--radius-md); cursor: pointer; transition: transform 0.2s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='translateY(0)'">
+                                <div style="display: flex; align-items: center; gap: 1rem;">
+                                    <div style="font-size: 2rem;">🎬</div>
+                                    <div>
+                                        <p style="margin: 0 0 0.25rem 0; color: white; font-weight: 600; font-size: 1.1rem;">Quản lý suất chiếu</p>
+                                        <p style="margin: 0; color: rgba(255,255,255,0.8); font-size: 0.85rem;">Lên lịch và điều chỉnh suất chiếu</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+
+                        <a href="#" style="text-decoration: none;">
+                            <div style="padding: 1.5rem; background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); border-radius: var(--radius-md); cursor: pointer; transition: transform 0.2s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='translateY(0)'">
+                                <div style="display: flex; align-items: center; gap: 1rem;">
+                                    <div style="font-size: 2rem;">🏢</div>
+                                    <div>
+                                        <p style="margin: 0 0 0.25rem 0; color: white; font-weight: 600; font-size: 1.1rem;">Quản lý phòng chiếu</p>
+                                        <p style="margin: 0; color: rgba(255,255,255,0.8); font-size: 0.85rem;">Cấu hình và bảo trì phòng chiếu</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+
+                        <a href="#" style="text-decoration: none;">
+                            <div style="padding: 1.5rem; background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); border-radius: var(--radius-md); cursor: pointer; transition: transform 0.2s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='translateY(0)'">
+                                <div style="display: flex; align-items: center; gap: 1rem;">
+                                    <div style="font-size: 2rem;">📊</div>
+                                    <div>
+                                        <p style="margin: 0 0 0.25rem 0; color: white; font-weight: 600; font-size: 1.1rem;">Báo cáo doanh thu</p>
+                                        <p style="margin: 0; color: rgba(255,255,255,0.8); font-size: 0.85rem;">Xem báo cáo và thống kê rạp</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="../../js/main.js"></script>
+</body>
+</html>
+
+
+

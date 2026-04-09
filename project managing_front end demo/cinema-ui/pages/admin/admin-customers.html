@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý khách hàng</title>
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+    <div class="admin-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo" style="margin-bottom: 2rem; text-align: center;">🎬 CINEMA ADMIN</div>
+            <ul class="sidebar-menu">
+                <li class="sidebar-item">
+                    <a href="admin-dashboard.html" class="sidebar-link">
+                        📊 Dashboard
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="admin-movies.html" class="sidebar-link">
+                        🎬 Quản lý phim
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="admin-cinemas.html" class="sidebar-link">
+                        🏢 Quản lý rạp
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="admin-promotions.html" class="sidebar-link">
+                        🎁 Quản lý khuyến mãi
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="admin-customers.html" class="sidebar-link active">
+                        👥 Quản lý khách hàng
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="admin-fnb.html" class="sidebar-link">
+                        🍿 Quản lý F&B
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="admin-reports.html" class="sidebar-link">
+                        📈 Thống kê
+                    </a>
+                </li>
+                <li class="sidebar-item" style="margin-top: 2rem;">
+                    <a href="../../index.html" class="sidebar-link">
+                        🏠 Về trang chủ
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="#" class="sidebar-link">
+                        🚪 Đăng xuất
+                    </a>
+                </li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <div class="flex-between mb-lg">
+                <div>
+                    <h1 style="font-size: 2rem; margin-bottom: 0.5rem;">Quản lý khách hàng</h1>
+                    <p style="color: var(--text-secondary);">Quản lý thông tin khách hàng trong hệ thống</p>
+                </div>
+                <button class="btn btn-primary" onclick="openAddCustomerModal()">+ Thêm khách hàng</button>
+            </div>
+
+            <!-- Search Section -->
+            <div class="card mb-lg">
+                <div style="display: grid; grid-template-columns: 1fr 1fr 1fr auto; gap: 1rem; align-items: end;">
+                    <div class="form-group" style="margin: 0;">
+                        <label style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Tên khách hàng</label>
+                        <input type="text" id="searchName" placeholder="Nhập tên..." style="width: 100%; padding: 0.75rem; background: var(--bg-primary); border: 1px solid var(--border-color); border-radius: var(--radius-sm); color: var(--text-primary);">
+                    </div>
+                    <div class="form-group" style="margin: 0;">
+                        <label style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Số điện thoại</label>
+                        <input type="text" id="searchPhone" placeholder="Nhập SĐT..." style="width: 100%; padding: 0.75rem; background: var(--bg-primary); border: 1px solid var(--border-color); border-radius: var(--radius-sm); color: var(--text-primary);">
+                    </div>
+                    <div class="form-group" style="margin: 0;">
+                        <label style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Email</label>
+                        <input type="text" id="searchEmail" placeholder="Nhập email..." style="width: 100%; padding: 0.75rem; background: var(--bg-primary); border: 1px solid var(--border-color); border-radius: var(--radius-sm); color: var(--text-primary);">
+                    </div>
+                    <button class="btn btn-secondary" style="padding: 0.75rem 1.5rem;" onclick="searchCustomers()">🔍 Tìm kiếm</button>
+                </div>
+            </div>
+
+            <!-- Customers Table -->
+            <div>
+                <h3 style="color: var(--primary-color); margin-bottom: 1.5rem; font-size: 1.5rem;">Danh sách Khách hàng</h3>
+                
+                <div style="background: var(--bg-secondary); border-radius: var(--radius-md); overflow: hidden;">
+                    <table style="width: 100%; border-collapse: collapse;">
+                        <thead>
+                            <tr style="background: var(--bg-primary); border-bottom: 2px solid var(--border-color);">
+                                <th style="padding: 1rem; text-align: left; font-weight: 600; color: var(--text-primary);">ID</th>
+                                <th style="padding: 1rem; text-align: left; font-weight: 600; color: var(--text-primary);">Tên khách hàng</th>
+                                <th style="padding: 1rem; text-align: left; font-weight: 600; color: var(--text-primary);">Tài khoản</th>
+                                <th style="padding: 1rem; text-align: left; font-weight: 600; color: var(--text-primary);">Email</th>
+                                <th style="padding: 1rem; text-align: left; font-weight: 600; color: var(--text-primary);">Số điện thoại</th>
+                                <th style="padding: 1rem; text-align: left; font-weight: 600; color: var(--text-primary);">Địa chỉ</th>
+                                <th style="padding: 1rem; text-align: left; font-weight: 600; color: var(--text-primary);">Thao tác</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr onclick="openCustomerDetail(1)" style="cursor: pointer; border-bottom: 1px solid var(--border-color);" 
+                                onmouseover="this.style.background='var(--bg-primary)'" 
+                                onmouseout="this.style.background='transparent'">
+                                <td style="padding: 1rem; color: var(--text-secondary);">#KH001</td>
+                                <td style="padding: 1rem;"><strong style="color: var(--text-primary);">Nguyễn Văn An</strong></td>
+                                <td style="padding: 1rem; color: var(--text-secondary);">nguyenvanan</td>
+                                <td style="padding: 1rem; color: var(--text-secondary);">an.nguyen@email.com</td>
+                                <td style="padding: 1rem; color: var(--text-primary);">0901234567</td>
+                                <td style="padding: 1rem; color: var(--text-secondary);">123 Lê Lợi, Q.1, TP.HCM</td>
+                                <td style="padding: 1rem;">
+                                    <button class="btn btn-sm btn-secondary" onclick="event.stopPropagation(); openEditCustomerModal(1)" style="margin-right: 0.5rem;">✏️</button>
+                                    <button class="btn btn-sm btn-danger" onclick="event.stopPropagation(); deleteCustomer(1)">🗑️</button>
+                                </td>
+                            </tr>
+                            <tr onclick="openCustomerDetail(2)" style="cursor: pointer; border-bottom: 1px solid var(--border-color);" 
+                                onmouseover="this.style.background='var(--bg-primary)'" 
+                                onmouseout="this.style.background='transparent'">
+                                <td style="padding: 1rem; color: var(--text-secondary);">#KH002</td>
+                                <td style="padding: 1rem;"><strong style="color: var(--text-primary);">Trần Thị Bình</strong></td>
+                                <td style="padding: 1rem; color: var(--text-secondary);">tranbinhthi</td>
+                                <td style="padding: 1rem; color: var(--text-secondary);">binh.tran@email.com</td>
+                                <td style="padding: 1rem; color: var(--text-primary);">0912345678</td>
+                                <td style="padding: 1rem; color: var(--text-secondary);">456 Nguyễn Huệ, Q.1, TP.HCM</td>
+                                <td style="padding: 1rem;">
+                                    <button class="btn btn-sm btn-secondary" onclick="event.stopPropagation(); openEditCustomerModal(2)" style="margin-right: 0.5rem;">✏️</button>
+                                    <button class="btn btn-sm btn-danger" onclick="event.stopPropagation(); deleteCustomer(2)">🗑️</button>
+                                </td>
+                            </tr>
+                            <tr onclick="openCustomerDetail(3)" style="cursor: pointer; border-bottom: 1px solid var(--border-color);" 
+                                onmouseover="this.style.background='var(--bg-primary)'" 
+                                onmouseout="this.style.background='transparent'">
+                                <td style="padding: 1rem; color: var(--text-secondary);">#KH003</td>
+                                <td style="padding: 1rem;"><strong style="color: var(--text-primary);">Lê Minh Châu</strong></td>
+                                <td style="padding: 1rem; color: var(--text-secondary);">leminhchau</td>
+                                <td style="padding: 1rem; color: var(--text-secondary);">chau.le@email.com</td>
+                                <td style="padding: 1rem; color: var(--text-primary);">0923456789</td>
+                                <td style="padding: 1rem; color: var(--text-secondary);">789 Trần Hưng Đạo, Q.5, TP.HCM</td>
+                                <td style="padding: 1rem;">
+                                    <button class="btn btn-sm btn-secondary" onclick="event.stopPropagation(); openEditCustomerModal(3)" style="margin-right: 0.5rem;">✏️</button>
+                                    <button class="btn btn-sm btn-danger" onclick="event.stopPropagation(); deleteCustomer(3)">🗑️</button>
+                                </td>
+                            </tr>
+                            <tr onclick="openCustomerDetail(4)" style="cursor: pointer; border-bottom: 1px solid var(--border-color);" 
+                                onmouseover="this.style.background='var(--bg-primary)'" 
+                                onmouseout="this.style.background='transparent'">
+                                <td style="padding: 1rem; color: var(--text-secondary);">#KH004</td>
+                                <td style="padding: 1rem;"><strong style="color: var(--text-primary);">Phạm Hoàng Dũng</strong></td>
+                                <td style="padding: 1rem; color: var(--text-secondary);">phamdung</td>
+                                <td style="padding: 1rem; color: var(--text-secondary);">dung.pham@email.com</td>
+                                <td style="padding: 1rem; color: var(--text-primary);">0934567890</td>
+                                <td style="padding: 1rem; color: var(--text-secondary);">321 Lý Thường Kiệt, Q.10, TP.HCM</td>
+                                <td style="padding: 1rem;">
+                                    <button class="btn btn-sm btn-secondary" onclick="event.stopPropagation(); openEditCustomerModal(4)" style="margin-right: 0.5rem;">✏️</button>
+                                    <button class="btn btn-sm btn-danger" onclick="event.stopPropagation(); deleteCustomer(4)">🗑️</button>
+                                </td>
+                            </tr>
+                            <tr onclick="openCustomerDetail(5)" style="cursor: pointer;" 
+                                onmouseover="this.style.background='var(--bg-primary)'" 
+                                onmouseout="this.style.background='transparent'">
+                                <td style="padding: 1rem; color: var(--text-secondary);">#KH005</td>
+                                <td style="padding: 1rem;"><strong style="color: var(--text-primary);">Võ Thị Hằng</strong></td>
+                                <td style="padding: 1rem; color: var(--text-secondary);">vohangthithi</td>
+                                <td style="padding: 1rem; color: var(--text-secondary);">hang.vo@email.com</td>
+                                <td style="padding: 1rem; color: var(--text-primary);">0945678901</td>
+                                <td style="padding: 1rem; color: var(--text-secondary);">654 Võ Văn Tần, Q.3, TP.HCM</td>
+                                <td style="padding: 1rem;">
+                                    <button class="btn btn-sm btn-secondary" onclick="event.stopPropagation(); openEditCustomerModal(5)" style="margin-right: 0.5rem;">✏️</button>
+                                    <button class="btn btn-sm btn-danger" onclick="event.stopPropagation(); deleteCustomer(5)">🗑️</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Add Customer Modal -->
+    <div id="addCustomerModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Thêm Khách hàng</h2>
+                <span class="close" onclick="closeAddCustomerModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="addCustomerForm">
+                    <div class="form-group">
+                        <label for="customerId">ID khách hàng *</label>
+                        <input type="text" id="customerId" placeholder="VD: KH006" required style="text-transform: uppercase;">
+                    </div>
+                    <div class="form-group">
+                        <label for="customerName">Tên khách hàng *</label>
+                        <input type="text" id="customerName" placeholder="VD: Nguyễn Văn An" required>
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div class="form-group">
+                            <label for="customerUsername">Tài khoản *</label>
+                            <input type="text" id="customerUsername" placeholder="VD: nguyenvanan" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="customerPassword">Mật khẩu *</label>
+                            <input type="password" id="customerPassword" placeholder="Nhập mật khẩu" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="customerEmail">Email *</label>
+                        <input type="email" id="customerEmail" placeholder="VD: an.nguyen@email.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="customerPhone">Số điện thoại *</label>
+                        <input type="tel" id="customerPhone" placeholder="VD: 0901234567" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="customerAddress">Địa chỉ *</label>
+                        <textarea id="customerAddress" rows="2" placeholder="VD: 123 Lê Lợi, Q.1, TP.HCM" required></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeAddCustomerModal()">Hủy</button>
+                <button class="btn btn-primary" onclick="submitAddCustomer()">Thêm</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Customer Modal -->
+    <div id="editCustomerModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Chỉnh sửa Thông tin Khách hàng</h2>
+                <span class="close" onclick="closeEditCustomerModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="editCustomerForm">
+                    <div class="form-group">
+                        <label for="editCustomerId">ID khách hàng</label>
+                        <input type="text" id="editCustomerId" readonly style="background: var(--bg-primary); cursor: not-allowed;">
+                    </div>
+                    <div class="form-group">
+                        <label for="editCustomerName">Tên khách hàng *</label>
+                        <input type="text" id="editCustomerName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="editCustomerEmail">Email *</label>
+                        <input type="email" id="editCustomerEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="editCustomerPhone">Số điện thoại *</label>
+                        <input type="tel" id="editCustomerPhone" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="editCustomerAddress">Địa chỉ *</label>
+                        <textarea id="editCustomerAddress" rows="2" required></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-danger" onclick="deleteCurrentCustomer()">Xóa khách hàng</button>
+                <button class="btn btn-secondary" onclick="closeEditCustomerModal()">Hủy</button>
+                <button class="btn btn-primary" onclick="submitEditCustomer()">Cập nhật</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Customer Detail Modal -->
+    <div id="customerDetailModal" class="modal">
+        <div class="modal-content" style="max-width: 800px;">
+            <div class="modal-header">
+                <h2>Chi tiết Khách hàng</h2>
+                <span class="close" onclick="closeCustomerDetailModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <!-- Customer Info -->
+                <div style="margin-bottom: 2rem;">
+                    <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 1.5rem;">
+                        <div>
+                            <h3 id="detailCustomerName" style="color: var(--primary-color); margin: 0 0 0.5rem 0; font-size: 1.5rem;">Nguyễn Văn An</h3>
+                            <p id="detailCustomerId" style="margin: 0; color: var(--text-secondary);">ID: #KH001</p>
+                        </div>
+                        <span id="detailMemberBadge" class="badge badge-success">Thành viên</span>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-bottom: 1.5rem;">
+                        <div style="background: var(--bg-primary); padding: 1rem; border-radius: var(--radius-sm);">
+                            <p style="margin: 0; color: var(--text-secondary); font-size: 0.85rem;">👤 Tài khoản</p>
+                            <p id="detailCustomerUsername" style="margin: 0.25rem 0 0 0; color: var(--text-primary); font-weight: 500;">nguyenvanan</p>
+                        </div>
+                        <div style="background: var(--bg-primary); padding: 1rem; border-radius: var(--radius-sm);">
+                            <p style="margin: 0; color: var(--text-secondary); font-size: 0.85rem;">📧 Email</p>
+                            <p id="detailCustomerEmail" style="margin: 0.25rem 0 0 0; color: var(--text-primary); font-weight: 500;">an.nguyen@email.com</p>
+                        </div>
+                        <div style="background: var(--bg-primary); padding: 1rem; border-radius: var(--radius-sm);">
+                            <p style="margin: 0; color: var(--text-secondary); font-size: 0.85rem;">📱 Số điện thoại</p>
+                            <p id="detailCustomerPhone" style="margin: 0.25rem 0 0 0; color: var(--text-primary); font-weight: 500;">0901234567</p>
+                        </div>
+                        <div style="background: var(--bg-primary); padding: 1rem; border-radius: var(--radius-sm);">
+                            <p style="margin: 0; color: var(--text-secondary); font-size: 0.85rem;">📅 Ngày đăng ký</p>
+                            <p id="detailCustomerJoinDate" style="margin: 0.25rem 0 0 0; color: var(--text-primary); font-weight: 500;">15/03/2024</p>
+                        </div>
+                    </div>
+
+                    <div style="background: var(--bg-primary); padding: 1rem; border-radius: var(--radius-sm);">
+                        <p style="margin: 0; color: var(--text-secondary); font-size: 0.85rem;">📍 Địa chỉ</p>
+                        <p id="detailCustomerAddress" style="margin: 0.25rem 0 0 0; color: var(--text-primary); font-weight: 500;">123 Lê Lợi, Q.1, TP.HCM</p>
+                    </div>
+                </div>
+
+                <hr style="border: none; border-top: 1px solid var(--border-color); margin: 1.5rem 0;">
+
+                <!-- Customer Statistics -->
+                <div>
+                    <h4 style="margin-bottom: 1rem; color: var(--text-primary);">📊 Thống kê hoạt động</h4>
+                    <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem;">
+                        <div style="text-align: center; padding: 1rem; background: var(--bg-primary); border-radius: var(--radius-sm);">
+                            <p style="margin: 0; color: var(--text-secondary); font-size: 0.85rem;">Tổng vé</p>
+                            <p style="margin: 0.5rem 0 0 0; color: var(--primary-color); font-size: 1.5rem; font-weight: 600;">24</p>
+                        </div>
+                        <div style="text-align: center; padding: 1rem; background: var(--bg-primary); border-radius: var(--radius-sm);">
+                            <p style="margin: 0; color: var(--text-secondary); font-size: 0.85rem;">Tổng chi tiêu</p>
+                            <p style="margin: 0.5rem 0 0 0; color: #22c55e; font-size: 1.5rem; font-weight: 600;">2.4M</p>
+                        </div>
+                        <div style="text-align: center; padding: 1rem; background: var(--bg-primary); border-radius: var(--radius-sm);">
+                            <p style="margin: 0; color: var(--text-secondary); font-size: 0.85rem;">Voucher dùng</p>
+                            <p style="margin: 0.5rem 0 0 0; color: var(--text-primary); font-size: 1.5rem; font-weight: 600;">8</p>
+                        </div>
+                        <div style="text-align: center; padding: 1rem; background: var(--bg-primary); border-radius: var(--radius-sm);">
+                            <p style="margin: 0; color: var(--text-secondary); font-size: 0.85rem;">Điểm tích lũy</p>
+                            <p style="margin: 0.5rem 0 0 0; color: #eab308; font-size: 1.5rem; font-weight: 600;">1,250</p>
+                        </div>
+                    </div>
+                </div>
+
+                <hr style="border: none; border-top: 1px solid var(--border-color); margin: 1.5rem 0;">
+
+                <!-- Booking History -->
+                <div>
+                    <h4 style="margin-bottom: 1rem; color: var(--text-primary);">🎬 Lịch sử đặt vé gần đây</h4>
+                    <div style="background: var(--bg-primary); border-radius: var(--radius-md); overflow: hidden;">
+                        <table style="width: 100%; border-collapse: collapse;">
+                            <thead>
+                                <tr style="background: var(--bg-secondary); border-bottom: 1px solid var(--border-color);">
+                                    <th style="padding: 0.75rem; text-align: left; font-size: 0.85rem; color: var(--text-secondary);">Ngày</th>
+                                    <th style="padding: 0.75rem; text-align: left; font-size: 0.85rem; color: var(--text-secondary);">Phim</th>
+                                    <th style="padding: 0.75rem; text-align: left; font-size: 0.85rem; color: var(--text-secondary);">Rạp</th>
+                                    <th style="padding: 0.75rem; text-align: left; font-size: 0.85rem; color: var(--text-secondary);">Số tiền</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr style="border-bottom: 1px solid var(--border-color);">
+                                    <td style="padding: 0.75rem; color: var(--text-primary);">25/12/2024</td>
+                                    <td style="padding: 0.75rem; color: var(--text-primary);">Avengers: Endgame</td>
+                                    <td style="padding: 0.75rem; color: var(--text-secondary);">Galaxy Nguyễn Du</td>
+                                    <td style="padding: 0.75rem; color: #22c55e; font-weight: 600;">180.000đ</td>
+                                </tr>
+                                <tr style="border-bottom: 1px solid var(--border-color);">
+                                    <td style="padding: 0.75rem; color: var(--text-primary);">20/12/2024</td>
+                                    <td style="padding: 0.75rem; color: var(--text-primary);">Spider-Man: No Way Home</td>
+                                    <td style="padding: 0.75rem; color: var(--text-secondary);">Galaxy Tân Bình</td>
+                                    <td style="padding: 0.75rem; color: #22c55e; font-weight: 600;">150.000đ</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 0.75rem; color: var(--text-primary);">15/12/2024</td>
+                                    <td style="padding: 0.75rem; color: var(--text-primary);">The Batman</td>
+                                    <td style="padding: 0.75rem; color: var(--text-secondary);">Galaxy Nguyễn Du</td>
+                                    <td style="padding: 0.75rem; color: #22c55e; font-weight: 600;">160.000đ</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-danger" onclick="deleteCustomerFromDetail()">Xóa khách hàng</button>
+                <button class="btn btn-secondary" onclick="closeCustomerDetailModal()">Đóng</button>
+                <button class="btn btn-primary" onclick="openEditCustomerFromDetail()">Cập nhật</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../../js/main.js"></script>
+    <script>
+        // Global state
+        window.currentCustomerId = null;
+
+        // Customer data
+        const customerData = {
+            1: {
+                id: 'KH001',
+                name: 'Nguyễn Văn An',
+                username: 'nguyenvanan',
+                password: '********',
+                email: 'an.nguyen@email.com',
+                phone: '0901234567',
+                address: '123 Lê Lợi, Q.1, TP.HCM',
+                joinDate: '15/03/2024',
+                totalTickets: 24,
+                totalSpent: 2400000,
+                vouchersUsed: 8,
+                points: 1250
+            },
+            2: {
+                id: 'KH002',
+                name: 'Trần Thị Bình',
+                username: 'tranbinhthi',
+                password: '********',
+                email: 'binh.tran@email.com',
+                phone: '0912345678',
+                address: '456 Nguyễn Huệ, Q.1, TP.HCM',
+                joinDate: '20/04/2024',
+                totalTickets: 18,
+                totalSpent: 1950000,
+                vouchersUsed: 5,
+                points: 980
+            },
+            3: {
+                id: 'KH003',
+                name: 'Lê Minh Châu',
+                username: 'leminhchau',
+                password: '********',
+                email: 'chau.le@email.com',
+                phone: '0923456789',
+                address: '789 Trần Hưng Đạo, Q.5, TP.HCM',
+                joinDate: '10/05/2024',
+                totalTickets: 32,
+                totalSpent: 3200000,
+                vouchersUsed: 12,
+                points: 1600
+            },
+            4: {
+                id: 'KH004',
+                name: 'Phạm Hoàng Dũng',
+                username: 'phamdung',
+                password: '********',
+                email: 'dung.pham@email.com',
+                phone: '0934567890',
+                address: '321 Lý Thường Kiệt, Q.10, TP.HCM',
+                joinDate: '05/06/2024',
+                totalTickets: 15,
+                totalSpent: 1500000,
+                vouchersUsed: 4,
+                points: 750
+            },
+            5: {
+                id: 'KH005',
+                name: 'Võ Thị Hằng',
+                username: 'vohangthithi',
+                password: '********',
+                email: 'hang.vo@email.com',
+                phone: '0945678901',
+                address: '654 Võ Văn Tần, Q.3, TP.HCM',
+                joinDate: '12/07/2024',
+                totalTickets: 28,
+                totalSpent: 2800000,
+                vouchersUsed: 10,
+                points: 1400
+            }
+        };
+
+        // Search function
+        function searchCustomers() {
+            const name = document.getElementById('searchName').value;
+            const phone = document.getElementById('searchPhone').value;
+            const email = document.getElementById('searchEmail').value;
+
+            if (!name && !phone && !email) {
+                alert('Vui lòng nhập ít nhất một tiêu chí tìm kiếm!');
+                return;
+            }
+
+            alert(`Tìm kiếm khách hàng với:\nTên: ${name || 'Không'}\nSĐT: ${phone || 'Không'}\nEmail: ${email || 'Không'}`);
+        }
+
+        // Add Customer Modal Functions
+        function openAddCustomerModal() {
+            document.getElementById('addCustomerModal').style.display = 'block';
+        }
+
+        function closeAddCustomerModal() {
+            document.getElementById('addCustomerModal').style.display = 'none';
+            document.getElementById('addCustomerForm').reset();
+        }
+
+        function submitAddCustomer() {
+            const id = document.getElementById('customerId').value;
+            const name = document.getElementById('customerName').value;
+            const username = document.getElementById('customerUsername').value;
+            const password = document.getElementById('customerPassword').value;
+            const email = document.getElementById('customerEmail').value;
+            const phone = document.getElementById('customerPhone').value;
+            const address = document.getElementById('customerAddress').value;
+
+            if (!id || !name || !username || !password || !email || !phone || !address) {
+                alert('Vui lòng điền đầy đủ thông tin bắt buộc!');
+                return;
+            }
+
+            alert(`Thêm khách hàng thành công!\n\nID: ${id}\nTên: ${name}\nEmail: ${email}\nSĐT: ${phone}`);
+            closeAddCustomerModal();
+        }
+
+        // Edit Customer Modal Functions
+        function openEditCustomerModal(id) {
+            const customer = customerData[id];
+            if (!customer) return;
+
+            document.getElementById('editCustomerId').value = customer.id;
+            document.getElementById('editCustomerName').value = customer.name;
+            document.getElementById('editCustomerEmail').value = customer.email;
+            document.getElementById('editCustomerPhone').value = customer.phone;
+            document.getElementById('editCustomerAddress').value = customer.address;
+
+            window.currentCustomerId = id;
+            document.getElementById('editCustomerModal').style.display = 'block';
+        }
+
+        function closeEditCustomerModal() {
+            document.getElementById('editCustomerModal').style.display = 'none';
+            window.currentCustomerId = null;
+        }
+
+        function submitEditCustomer() {
+            const name = document.getElementById('editCustomerName').value;
+            
+            if (!name) {
+                alert('Vui lòng điền đầy đủ thông tin!');
+                return;
+            }
+
+            alert('Cập nhật thông tin khách hàng thành công!');
+            closeEditCustomerModal();
+        }
+
+        function deleteCurrentCustomer() {
+            if (confirm('Bạn có chắc chắn muốn xóa khách hàng này? Thao tác này không thể hoàn tác!')) {
+                alert('Đã xóa khách hàng thành công!');
+                closeEditCustomerModal();
+            }
+        }
+
+        // Customer Detail Modal Functions
+        function openCustomerDetail(id) {
+            const customer = customerData[id];
+            if (!customer) return;
+
+            // Update customer info
+            document.getElementById('detailCustomerId').textContent = `ID: #${customer.id}`;
+            document.getElementById('detailCustomerName').textContent = customer.name;
+            document.getElementById('detailCustomerUsername').textContent = customer.username;
+            document.getElementById('detailCustomerEmail').textContent = customer.email;
+            document.getElementById('detailCustomerPhone').textContent = customer.phone;
+            document.getElementById('detailCustomerAddress').textContent = customer.address;
+            document.getElementById('detailCustomerJoinDate').textContent = customer.joinDate;
+
+            // Update statistics
+            const statsHTML = `
+                <div style="text-align: center; padding: 1rem; background: var(--bg-primary); border-radius: var(--radius-sm);">
+                    <p style="margin: 0; color: var(--text-secondary); font-size: 0.85rem;">Tổng vé</p>
+                    <p style="margin: 0.5rem 0 0 0; color: var(--primary-color); font-size: 1.5rem; font-weight: 600;">${customer.totalTickets}</p>
+                </div>
+                <div style="text-align: center; padding: 1rem; background: var(--bg-primary); border-radius: var(--radius-sm);">
+                    <p style="margin: 0; color: var(--text-secondary); font-size: 0.85rem;">Tổng chi tiêu</p>
+                    <p style="margin: 0.5rem 0 0 0; color: #22c55e; font-size: 1.5rem; font-weight: 600;">${(customer.totalSpent / 1000000).toFixed(1)}M</p>
+                </div>
+                <div style="text-align: center; padding: 1rem; background: var(--bg-primary); border-radius: var(--radius-sm);">
+                    <p style="margin: 0; color: var(--text-secondary); font-size: 0.85rem;">Voucher dùng</p>
+                    <p style="margin: 0.5rem 0 0 0; color: var(--text-primary); font-size: 1.5rem; font-weight: 600;">${customer.vouchersUsed}</p>
+                </div>
+                <div style="text-align: center; padding: 1rem; background: var(--bg-primary); border-radius: var(--radius-sm);">
+                    <p style="margin: 0; color: var(--text-secondary); font-size: 0.85rem;">Điểm tích lũy</p>
+                    <p style="margin: 0.5rem 0 0 0; color: #eab308; font-size: 1.5rem; font-weight: 600;">${customer.points.toLocaleString('vi-VN')}</p>
+                </div>
+            `;
+
+            window.currentCustomerId = id;
+            document.getElementById('customerDetailModal').style.display = 'block';
+        }
+
+        function closeCustomerDetailModal() {
+            document.getElementById('customerDetailModal').style.display = 'none';
+            window.currentCustomerId = null;
+        }
+
+        function openEditCustomerFromDetail() {
+            closeCustomerDetailModal();
+            if (window.currentCustomerId) {
+                openEditCustomerModal(window.currentCustomerId);
+            }
+        }
+
+        function deleteCustomerFromDetail() {
+            if (confirm('Bạn có chắc chắn muốn xóa khách hàng này? Thao tác này không thể hoàn tác!')) {
+                alert('Đã xóa khách hàng thành công!');
+                closeCustomerDetailModal();
+            }
+        }
+
+        function deleteCustomer(id) {
+            if (confirm('Bạn có chắc chắn muốn xóa khách hàng này? Thao tác này không thể hoàn tác!')) {
+                alert('Đã xóa khách hàng thành công!');
+            }
+        }
+
+        // Close modals when clicking outside
+        window.onclick = function(event) {
+            const modals = ['addCustomerModal', 'editCustomerModal', 'customerDetailModal'];
+            modals.forEach(modalId => {
+                const modal = document.getElementById(modalId);
+                if (event.target === modal) {
+                    modal.style.display = 'none';
+                }
+            });
+        }
+    </script>
+
+    <style>
+        /* Modal center on screen */
+        .modal .modal-content {
+            margin: 5% auto !important;
+            max-height: 85vh;
+            overflow-y: auto;
+        }
+    </style>
+</body>
+</html>
+
+
+
+

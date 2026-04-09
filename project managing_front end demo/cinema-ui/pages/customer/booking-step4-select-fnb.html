@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đặt vé - Bước 4: Chọn dịch vụ F&B</title>
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">🎬 CINEMA</div>
+                <ul class="nav-menu">
+                    <li><a href="../../index.html" class="nav-link">Trang chủ</a></li>
+                    <li><a href="#" class="nav-link">Phim đang chiếu</a></li>
+                    <li><a href="#" class="nav-link">Rạp chiếu</a></li>
+                </ul>
+                <div class="user-info">
+                    <span>Xin chào, Nguyễn Văn A</span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main style="padding: 2rem 0; min-height: 80vh;">
+        <div class="container">
+            <!-- Breadcrumb -->
+            <div class="card mb-lg" style="background-color: var(--bg-secondary);">
+                <div style="display: flex; justify-content: space-around; padding: 1rem;">
+                    <div style="text-align: center;">
+                        <div style="width: 40px; height: 40px; background-color: var(--success-color); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 0.5rem;">✓</div>
+                        <span style="color: var(--success-color);">Chọn rạp</span>
+                    </div>
+                    <div style="text-align: center;">
+                        <div style="width: 40px; height: 40px; background-color: var(--success-color); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 0.5rem;">✓</div>
+                        <span style="color: var(--success-color);">Chọn suất chiếu</span>
+                    </div>
+                    <div style="text-align: center;">
+                        <div style="width: 40px; height: 40px; background-color: var(--success-color); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 0.5rem;">✓</div>
+                        <span style="color: var(--success-color);">Chọn ghế</span>
+                    </div>
+                    <div style="text-align: center;">
+                        <div style="width: 40px; height: 40px; background-color: var(--primary-color); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 0.5rem;">4</div>
+                        <span style="font-weight: bold; color: var(--primary-color);">Dịch vụ F&B</span>
+                    </div>
+                    <div style="text-align: center; opacity: 0.5;">
+                        <div style="width: 40px; height: 40px; background-color: var(--border-color); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 0.5rem;">5</div>
+                        <span>Thanh toán</span>
+                    </div>
+                </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 400px; gap: 2rem;">
+                <!-- F&B Selection -->
+                <div>
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">🍿 Chọn đồ ăn & nước uống</h3>
+                            <p style="color: var(--text-secondary); font-size: 0.875rem; margin-top: 0.5rem;">
+                                Bạn có thể bỏ qua bước này nếu không muốn mua thêm
+                            </p>
+                        </div>
+                        <div class="card-body">
+                            <!-- Popcorn Section -->
+                            <div style="margin-bottom: 2rem;">
+                                <h4 style="margin-bottom: 1rem; color: var(--primary-color);">🍿 Bỏng ngô</h4>
+                                <div style="display: grid; gap: 1rem;">
+                                    <!-- Popcorn Item 1 -->
+                                    <div class="card" style="display: flex; gap: 1rem;">
+                                        <img src="../../images/film1.jpg" alt="Bỏng ngô S" style="width: 100px; height: 100px; object-fit: cover; border-radius: var(--radius-md);">
+                                        <div style="flex: 1;">
+                                            <h5 style="margin-bottom: 0.5rem;">Bỏng ngô Size S</h5>
+                                            <p style="color: var(--text-secondary); font-size: 0.875rem; margin-bottom: 0.5rem;">Bỏng ngô vị bơ thơm ngon</p>
+                                            <p style="color: var(--primary-color); font-weight: bold; margin-bottom: 0.5rem;">45,000 VNĐ</p>
+                                            <div style="display: flex; align-items: center; gap: 1rem;">
+                                                <button class="btn btn-sm btn-secondary" onclick="updateQuantity('popcorn-s', -1)">-</button>
+                                                <span id="popcorn-s-qty" style="min-width: 30px; text-align: center;">0</span>
+                                                <button class="btn btn-sm btn-secondary" onclick="updateQuantity('popcorn-s', 1)">+</button>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Popcorn Item 2 -->
+                                    <div class="card" style="display: flex; gap: 1rem;">
+                                        <img src="../../images/film2.jpg" alt="Bỏng ngô M" style="width: 100px; height: 100px; object-fit: cover; border-radius: var(--radius-md);">
+                                        <div style="flex: 1;">
+                                            <h5 style="margin-bottom: 0.5rem;">Bỏng ngô Size M</h5>
+                                            <p style="color: var(--text-secondary); font-size: 0.875rem; margin-bottom: 0.5rem;">Bỏng ngô vị bơ thơm ngon</p>
+                                            <p style="color: var(--primary-color); font-weight: bold; margin-bottom: 0.5rem;">65,000 VNĐ</p>
+                                            <div style="display: flex; align-items: center; gap: 1rem;">
+                                                <button class="btn btn-sm btn-secondary" onclick="updateQuantity('popcorn-m', -1)">-</button>
+                                                <span id="popcorn-m-qty" style="min-width: 30px; text-align: center;">0</span>
+                                                <button class="btn btn-sm btn-secondary" onclick="updateQuantity('popcorn-m', 1)">+</button>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Popcorn Item 3 -->
+                                    <div class="card" style="display: flex; gap: 1rem;">
+                                        <img src="../../images/film3.jpg" alt="Bỏng ngô L" style="width: 100px; height: 100px; object-fit: cover; border-radius: var(--radius-md);">
+                                        <div style="flex: 1;">
+                                            <h5 style="margin-bottom: 0.5rem;">Bỏng ngô Size L</h5>
+                                            <p style="color: var(--text-secondary); font-size: 0.875rem; margin-bottom: 0.5rem;">Bỏng ngô vị bơ thơm ngon</p>
+                                            <p style="color: var(--primary-color); font-weight: bold; margin-bottom: 0.5rem;">85,000 VNĐ</p>
+                                            <div style="display: flex; align-items: center; gap: 1rem;">
+                                                <button class="btn btn-sm btn-secondary" onclick="updateQuantity('popcorn-l', -1)">-</button>
+                                                <span id="popcorn-l-qty" style="min-width: 30px; text-align: center;">0</span>
+                                                <button class="btn btn-sm btn-secondary" onclick="updateQuantity('popcorn-l', 1)">+</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Drinks Section -->
+                            <div style="margin-bottom: 2rem;">
+                                <h4 style="margin-bottom: 1rem; color: var(--primary-color);">🥤 Nước uống</h4>
+                                <div style="display: grid; gap: 1rem;">
+                                    <!-- Drink Item 1 -->
+                                    <div class="card" style="display: flex; gap: 1rem;">
+                                        <img src="../../images/film1.jpg" alt="Coca Cola" style="width: 100px; height: 100px; object-fit: cover; border-radius: var(--radius-md);">
+                                        <div style="flex: 1;">
+                                            <h5 style="margin-bottom: 0.5rem;">Coca Cola</h5>
+                                            <p style="color: var(--text-secondary); font-size: 0.875rem; margin-bottom: 0.5rem;">Nước ngọt có ga 500ml</p>
+                                            <p style="color: var(--primary-color); font-weight: bold; margin-bottom: 0.5rem;">35,000 VNĐ</p>
+                                            <div style="display: flex; align-items: center; gap: 1rem;">
+                                                <button class="btn btn-sm btn-secondary" onclick="updateQuantity('coke', -1)">-</button>
+                                                <span id="coke-qty" style="min-width: 30px; text-align: center;">0</span>
+                                                <button class="btn btn-sm btn-secondary" onclick="updateQuantity('coke', 1)">+</button>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Drink Item 2 -->
+                                    <div class="card" style="display: flex; gap: 1rem;">
+                                        <img src="../../images/film2.jpg" alt="Pepsi" style="width: 100px; height: 100px; object-fit: cover; border-radius: var(--radius-md);">
+                                        <div style="flex: 1;">
+                                            <h5 style="margin-bottom: 0.5rem;">Pepsi</h5>
+                                            <p style="color: var(--text-secondary); font-size: 0.875rem; margin-bottom: 0.5rem;">Nước ngọt có ga 500ml</p>
+                                            <p style="color: var(--primary-color); font-weight: bold; margin-bottom: 0.5rem;">35,000 VNĐ</p>
+                                            <div style="display: flex; align-items: center; gap: 1rem;">
+                                                <button class="btn btn-sm btn-secondary" onclick="updateQuantity('pepsi', -1)">-</button>
+                                                <span id="pepsi-qty" style="min-width: 30px; text-align: center;">0</span>
+                                                <button class="btn btn-sm btn-secondary" onclick="updateQuantity('pepsi', 1)">+</button>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Drink Item 3 -->
+                                    <div class="card" style="display: flex; gap: 1rem;">
+                                        <img src="../../images/film3.jpg" alt="Nước suối" style="width: 100px; height: 100px; object-fit: cover; border-radius: var(--radius-md);">
+                                        <div style="flex: 1;">
+                                            <h5 style="margin-bottom: 0.5rem;">Nước suối</h5>
+                                            <p style="color: var(--text-secondary); font-size: 0.875rem; margin-bottom: 0.5rem;">Nước khoáng thiên nhiên 500ml</p>
+                                            <p style="color: var(--primary-color); font-weight: bold; margin-bottom: 0.5rem;">20,000 VNĐ</p>
+                                            <div style="display: flex; align-items: center; gap: 1rem;">
+                                                <button class="btn btn-sm btn-secondary" onclick="updateQuantity('water', -1)">-</button>
+                                                <span id="water-qty" style="min-width: 30px; text-align: center;">0</span>
+                                                <button class="btn btn-sm btn-secondary" onclick="updateQuantity('water', 1)">+</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Combo Section -->
+                            <div>
+                                <h4 style="margin-bottom: 1rem; color: var(--primary-color);">🎁 Combo tiết kiệm</h4>
+                                <div style="display: grid; gap: 1rem;">
+                                    <!-- Combo Item 1 -->
+                                    <div class="card" style="display: flex; gap: 1rem;">
+                                        <img src="../../images/film2.jpg" alt="Combo 1" style="width: 100px; height: 100px; object-fit: cover; border-radius: var(--radius-md);">
+                                        <div style="flex: 1;">
+                                            <h5 style="margin-bottom: 0.5rem;">Combo 1 người <span class="badge badge-danger">-10%</span></h5>
+                                            <p style="color: var(--text-secondary); font-size: 0.875rem; margin-bottom: 0.5rem;">1 Bỏng M + 1 Nước ngọt</p>
+                                            <p style="color: var(--primary-color); font-weight: bold; margin-bottom: 0.5rem;">90,000 VNĐ</p>
+                                            <div style="display: flex; align-items: center; gap: 1rem;">
+                                                <button class="btn btn-sm btn-secondary" onclick="updateQuantity('combo1', -1)">-</button>
+                                                <span id="combo1-qty" style="min-width: 30px; text-align: center;">0</span>
+                                                <button class="btn btn-sm btn-secondary" onclick="updateQuantity('combo1', 1)">+</button>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Combo Item 2 -->
+                                    <div class="card" style="display: flex; gap: 1rem;">
+                                        <img src="../../images/film3.jpg" alt="Combo 2" style="width: 100px; height: 100px; object-fit: cover; border-radius: var(--radius-md);">
+                                        <div style="flex: 1;">
+                                            <h5 style="margin-bottom: 0.5rem;">Combo 2 người <span class="badge badge-danger">-15%</span></h5>
+                                            <p style="color: var(--text-secondary); font-size: 0.875rem; margin-bottom: 0.5rem;">2 Bỏng L + 2 Nước ngọt</p>
+                                            <p style="color: var(--primary-color); font-weight: bold; margin-bottom: 0.5rem;">200,000 VNĐ</p>
+                                            <div style="display: flex; align-items: center; gap: 1rem;">
+                                                <button class="btn btn-sm btn-secondary" onclick="updateQuantity('combo2', -1)">-</button>
+                                                <span id="combo2-qty" style="min-width: 30px; text-align: center;">0</span>
+                                                <button class="btn btn-sm btn-secondary" onclick="updateQuantity('combo2', 1)">+</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Order Summary -->
+                <div>
+                    <div class="card" style="position: sticky; top: 100px;">
+                        <div class="card-header">
+                            <h3 class="card-title">Thông tin đơn hàng</h3>
+                        </div>
+                        <div class="card-body">
+                            <div style="margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border-color);">
+                                <h5 style="margin-bottom: 0.5rem;">Avengers: Endgame</h5>
+                                <p style="font-size: 0.875rem; color: var(--text-secondary); margin-bottom: 0.25rem;">Cinema Hà Nội - Phòng 1</p>
+                                <p style="font-size: 0.875rem; color: var(--text-secondary); margin-bottom: 0.25rem;">19:00 - 16/10/2025</p>
+                                <p style="font-size: 0.875rem; color: var(--text-secondary);">Ghế: C5, C6</p>
+                            </div>
+
+                            <div style="margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border-color);">
+                                <div class="flex-between" style="margin-bottom: 0.5rem;">
+                                    <span>Vé (2 ghế VIP)</span>
+                                    <span>240,000 VNĐ</span>
+                                </div>
+                                <div id="fnbItems" style="color: var(--text-secondary); font-size: 0.875rem;">
+                                    <!-- F&B items will be added here -->
+                                </div>
+                            </div>
+
+                            <div class="flex-between" style="margin-bottom: 1rem; font-size: 1.25rem; font-weight: bold;">
+                                <span>Tổng cộng:</span>
+                                <span id="grandTotal" style="color: var(--primary-color);">240,000 VNĐ</span>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <a href="booking-step3-select-seat.html" class="btn btn-secondary" style="width: 100%; margin-bottom: 0.5rem;">← Quay lại</a>
+                            <button class="btn btn-primary" style="width: 100%;" onclick="window.location.href='booking-step5-payment.html'">Tiếp tục →</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer style="background-color: var(--secondary-color); padding: 2rem 0; margin-top: 3rem;">
+        <div class="container text-center">
+            <p style="color: var(--text-secondary);">&copy; 2025 Cinema. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        const prices = {
+            'popcorn-s': 45000,
+            'popcorn-m': 65000,
+            'popcorn-l': 85000,
+            'coke': 35000,
+            'pepsi': 35000,
+            'water': 20000,
+            'combo1': 90000,
+            'combo2': 200000
+        };
+
+        const names = {
+            'popcorn-s': 'Bỏng ngô S',
+            'popcorn-m': 'Bỏng ngô M',
+            'popcorn-l': 'Bỏng ngô L',
+            'coke': 'Coca Cola',
+            'pepsi': 'Pepsi',
+            'water': 'Nước suối',
+            'combo1': 'Combo 1 người',
+            'combo2': 'Combo 2 người'
+        };
+
+        const quantities = {};
+
+        function updateQuantity(item, change) {
+            if (!quantities[item]) quantities[item] = 0;
+            quantities[item] = Math.max(0, quantities[item] + change);
+            document.getElementById(item + '-qty').textContent = quantities[item];
+            updateSummary();
+        }
+
+        function updateSummary() {
+            const ticketPrice = 240000;
+            let fnbTotal = 0;
+            let fnbHTML = '';
+
+            for (const [item, qty] of Object.entries(quantities)) {
+                if (qty > 0) {
+                    const itemTotal = prices[item] * qty;
+                    fnbTotal += itemTotal;
+                    fnbHTML += `<div class="flex-between" style="margin-bottom: 0.25rem;">
+                        <span>${names[item]} x${qty}</span>
+                        <span>${itemTotal.toLocaleString('vi-VN')} VNĐ</span>
+                    </div>`;
+                }
+            }
+
+            document.getElementById('fnbItems').innerHTML = fnbHTML || '<span>Chưa chọn F&B</span>';
+            document.getElementById('grandTotal').textContent = (ticketPrice + fnbTotal).toLocaleString('vi-VN') + ' VNĐ';
+        }
+    </script>
+</body>
+</html>
+
+
+

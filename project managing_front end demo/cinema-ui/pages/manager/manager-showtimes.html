@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý suất chiếu - Quản lý rạp</title>
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+    <div class="admin-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo" style="margin-bottom: 2rem; text-align: center;">🎬 QUẢN LÝ RẠP</div>
+            <ul class="sidebar-menu">
+                <li class="sidebar-item">
+                    <a href="manager-dashboard.html" class="sidebar-link">
+                        📊 Dashboard
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="manager-employees.html" class="sidebar-link">
+                        👥 Quản lý nhân viên
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="manager-showtimes.html" class="sidebar-link active">
+                        🎞️ Quản lý suất chiếu
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="manager-rooms.html" class="sidebar-link">
+                        🚪 Quản lý phòng chiếu
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="manager-reports.html" class="sidebar-link">
+                        📊 Báo cáo doanh thu
+                    </a>
+                </li>
+                <li class="sidebar-item" style="margin-top: 2rem;">
+                    <a href="../../index.html" class="sidebar-link">
+                        🏠 Về trang chủ
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="#" class="sidebar-link">
+                        🚪 Đăng xuất
+                    </a>
+                </li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <div class="flex-between mb-lg">
+                <div>
+                    <h1 style="font-size: 2rem; margin-bottom: 0.5rem;">Quản lý Suất chiếu</h1>
+                    <p style="color: var(--text-secondary);">Rạp: <strong style="color: var(--primary-color);">Galaxy Nguyễn Du</strong></p>
+                </div>
+                <div>
+                    <button class="btn btn-primary" onclick="openAddShowtimeModal()">+ Thêm suất chiếu</button>
+                </div>
+            </div>
+
+            <!-- Filter Bar -->
+            <div style="background: var(--bg-secondary); padding: 1.5rem; border-radius: var(--radius-md); margin-bottom: 2rem;">
+                <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem;">
+                    <div>
+                        <label style="display: block; margin-bottom: 0.5rem; color: var(--text-secondary); font-size: 0.9rem;">Ngày chiếu</label>
+                        <input type="date" id="filterDate" value="2024-10-17" onchange="filterShowtimes()" 
+                            style="width: 100%; padding: 0.75rem; background: var(--bg-primary); border: 1px solid var(--border-color); border-radius: var(--radius-sm); color: var(--text-primary);">
+                    </div>
+                    <div>
+                        <label style="display: block; margin-bottom: 0.5rem; color: var(--text-secondary); font-size: 0.9rem;">Phòng chiếu</label>
+                        <select id="filterRoom" onchange="filterShowtimes()" 
+                            style="width: 100%; padding: 0.75rem; background: var(--bg-primary); border: 1px solid var(--border-color); border-radius: var(--radius-sm); color: var(--text-primary);">
+                            <option value="">Tất cả phòng</option>
+                            <option value="1">Phòng 1 - Standard 2D</option>
+                            <option value="2">Phòng 2 - Standard 3D</option>
+                            <option value="3">Phòng 3 - IMAX</option>
+                            <option value="4">Phòng 4 - VIP</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label style="display: block; margin-bottom: 0.5rem; color: var(--text-secondary); font-size: 0.9rem;">Trạng thái</label>
+                        <select id="filterStatus" onchange="filterShowtimes()" 
+                            style="width: 100%; padding: 0.75rem; background: var(--bg-primary); border: 1px solid var(--border-color); border-radius: var(--radius-sm); color: var(--text-primary);">
+                            <option value="">Tất cả</option>
+                            <option value="upcoming">Sắp chiếu</option>
+                            <option value="selling">Đang bán</option>
+                            <option value="showing">Đang chiếu</option>
+                            <option value="ended">Đã kết thúc</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label style="display: block; margin-bottom: 0.5rem; color: var(--text-secondary); font-size: 0.9rem;">Tìm kiếm</label>
+                        <input type="text" id="filterSearch" placeholder="Tìm theo tên phim..." onkeyup="filterShowtimes()" 
+                            style="width: 100%; padding: 0.75rem; background: var(--bg-primary); border: 1px solid var(--border-color); border-radius: var(--radius-sm); color: var(--text-primary);">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Showtimes Table -->
+            <div>
+                <h3 style="color: var(--primary-color); margin-bottom: 1.5rem; font-size: 1.3rem;">
+                    Lịch chiếu hôm nay - <span id="showtimeCount">5 suất chiếu</span>
+                </h3>
+                
+                <div style="background: var(--bg-secondary); border-radius: var(--radius-md); overflow: hidden;">
+                    <table style="width: 100%; border-collapse: collapse;">
+                        <thead>
+                            <tr style="background: var(--bg-primary); border-bottom: 2px solid var(--border-color);">
+                                <th style="padding: 1rem; text-align: left; font-weight: 600; color: var(--text-primary);">Mã suất</th>
+                                <th style="padding: 1rem; text-align: left; font-weight: 600; color: var(--text-primary);">Phim</th>
+                                <th style="padding: 1rem; text-align: left; font-weight: 600; color: var(--text-primary);">Phòng</th>
+                                <th style="padding: 1rem; text-align: left; font-weight: 600; color: var(--text-primary);">Giờ chiếu</th>
+                                <th style="padding: 1rem; text-align: left; font-weight: 600; color: var(--text-primary);">Thời lượng</th>
+                                <th style="padding: 1rem; text-align: left; font-weight: 600; color: var(--text-primary);">Giá vé</th>
+                                <th style="padding: 1rem; text-align: left; font-weight: 600; color: var(--text-primary);">Đã bán</th>
+                                <th style="padding: 1rem; text-align: left; font-weight: 600; color: var(--text-primary);">Trạng thái</th>
+                                <th style="padding: 1rem; text-align: left; font-weight: 600; color: var(--text-primary);">Thao tác</th>
+                            </tr>
+                        </thead>
+                        <tbody id="showtimesTableBody">
+                            <tr onclick="openShowtimeDetail('ST001')" style="cursor: pointer; border-bottom: 1px solid var(--border-color);" 
+                                onmouseover="this.style.background='var(--bg-primary)'" 
+                                onmouseout="this.style.background='transparent'">
+                                <td style="padding: 1rem; color: var(--text-secondary);">ST001</td>
+                                <td style="padding: 1rem;">
+                                    <strong style="color: var(--text-primary);">Avengers: Endgame</strong>
+                                    <br><span style="color: var(--text-secondary); font-size: 0.85rem;">Hành động, Sci-Fi</span>
+                                </td>
+                                <td style="padding: 1rem; color: var(--text-primary);">Phòng 1</td>
+                                <td style="padding: 1rem; color: var(--text-primary); font-weight: 600; font-size: 1.1rem;">09:00</td>
+                                <td style="padding: 1rem; color: var(--text-secondary);">181 phút</td>
+                                <td style="padding: 1rem; color: #22c55e; font-weight: 600;">80.000đ</td>
+                                <td style="padding: 1rem;">
+                                    <div style="color: var(--text-primary); font-weight: 600;">128/150</div>
+                                    <div style="width: 100%; background: var(--bg-primary); height: 4px; border-radius: 2px; margin-top: 0.25rem;">
+                                        <div style="width: 85%; background: var(--primary-color); height: 100%; border-radius: 2px;"></div>
+                                    </div>
+                                    <div style="color: var(--text-secondary); font-size: 0.8rem; margin-top: 0.25rem;">85%</div>
+                                </td>
+                                <td style="padding: 1rem;"><span class="badge badge-danger">Đang chiếu</span></td>
+                                <td style="padding: 1rem;">
+                                    <button class="btn btn-sm btn-secondary" onclick="event.stopPropagation(); openEditShowtimeModal('ST001')" style="margin-right: 0.5rem;">✏️</button>
+                                    <button class="btn btn-sm btn-danger" onclick="event.stopPropagation(); deleteShowtime('ST001')">🗑️</button>
+                                </td>
+                            </tr>
+                            <tr onclick="openShowtimeDetail('ST002')" style="cursor: pointer; border-bottom: 1px solid var(--border-color);" 
+                                onmouseover="this.style.background='var(--bg-primary)'" 
+                                onmouseout="this.style.background='transparent'">
+                                <td style="padding: 1rem; color: var(--text-secondary);">ST002</td>
+                                <td style="padding: 1rem;">
+                                    <strong style="color: var(--text-primary);">Spider-Man: No Way Home</strong>
+                                    <br><span style="color: var(--text-secondary); font-size: 0.85rem;">Hành động, Phiêu lưu</span>
+                                </td>
+                                <td style="padding: 1rem; color: var(--text-primary);">Phòng 2</td>
+                                <td style="padding: 1rem; color: var(--text-primary); font-weight: 600; font-size: 1.1rem;">10:30</td>
+                                <td style="padding: 1rem; color: var(--text-secondary);">148 phút</td>
+                                <td style="padding: 1rem; color: #22c55e; font-weight: 600;">100.000đ</td>
+                                <td style="padding: 1rem;">
+                                    <div style="color: var(--text-primary); font-weight: 600;">54/120</div>
+                                    <div style="width: 100%; background: var(--bg-primary); height: 4px; border-radius: 2px; margin-top: 0.25rem;">
+                                        <div style="width: 45%; background: #eab308; height: 100%; border-radius: 2px;"></div>
+                                    </div>
+                                    <div style="color: var(--text-secondary); font-size: 0.8rem; margin-top: 0.25rem;">45%</div>
+                                </td>
+                                <td style="padding: 1rem;"><span class="badge badge-success">Đang bán</span></td>
+                                <td style="padding: 1rem;">
+                                    <button class="btn btn-sm btn-secondary" onclick="event.stopPropagation(); openEditShowtimeModal('ST002')" style="margin-right: 0.5rem;">✏️</button>
+                                    <button class="btn btn-sm btn-danger" onclick="event.stopPropagation(); deleteShowtime('ST002')">🗑️</button>
+                                </td>
+                            </tr>
+                            <tr onclick="openShowtimeDetail('ST003')" style="cursor: pointer; border-bottom: 1px solid var(--border-color);" 
+                                onmouseover="this.style.background='var(--bg-primary)'" 
+                                onmouseout="this.style.background='transparent'">
+                                <td style="padding: 1rem; color: var(--text-secondary);">ST003</td>
+                                <td style="padding: 1rem;">
+                                    <strong style="color: var(--text-primary);">The Batman</strong>
+                                    <br><span style="color: var(--text-secondary); font-size: 0.85rem;">Hành động, Bí ẩn</span>
+                                </td>
+                                <td style="padding: 1rem; color: var(--text-primary);">Phòng 3</td>
+                                <td style="padding: 1rem; color: var(--text-primary); font-weight: 600; font-size: 1.1rem;">12:00</td>
+                                <td style="padding: 1rem; color: var(--text-secondary);">176 phút</td>
+                                <td style="padding: 1rem; color: #22c55e; font-weight: 600;">150.000đ</td>
+                                <td style="padding: 1rem;">
+                                    <div style="color: var(--text-primary); font-weight: 600;">184/200</div>
+                                    <div style="width: 100%; background: var(--bg-primary); height: 4px; border-radius: 2px; margin-top: 0.25rem;">
+                                        <div style="width: 92%; background: var(--primary-color); height: 100%; border-radius: 2px;"></div>
+                                    </div>
+                                    <div style="color: var(--text-secondary); font-size: 0.8rem; margin-top: 0.25rem;">92%</div>
+                                </td>
+                                <td style="padding: 1rem;"><span class="badge badge-danger">Đang chiếu</span></td>
+                                <td style="padding: 1rem;">
+                                    <button class="btn btn-sm btn-secondary" onclick="event.stopPropagation(); openEditShowtimeModal('ST003')" style="margin-right: 0.5rem;">✏️</button>
+                                    <button class="btn btn-sm btn-danger" onclick="event.stopPropagation(); deleteShowtime('ST003')">🗑️</button>
+                                </td>
+                            </tr>
+                            <tr onclick="openShowtimeDetail('ST004')" style="cursor: pointer; border-bottom: 1px solid var(--border-color);" 
+                                onmouseover="this.style.background='var(--bg-primary)'" 
+                                onmouseout="this.style.background='transparent'">
+                                <td style="padding: 1rem; color: var(--text-secondary);">ST004</td>
+                                <td style="padding: 1rem;">
+                                    <strong style="color: var(--text-primary);">Dune: Part Two</strong>
+                                    <br><span style="color: var(--text-secondary); font-size: 0.85rem;">Sci-Fi, Phiêu lưu</span>
+                                </td>
+                                <td style="padding: 1rem; color: var(--text-primary);">Phòng 1</td>
+                                <td style="padding: 1rem; color: var(--text-primary); font-weight: 600; font-size: 1.1rem;">14:00</td>
+                                <td style="padding: 1rem; color: var(--text-secondary);">166 phút</td>
+                                <td style="padding: 1rem; color: #22c55e; font-weight: 600;">80.000đ</td>
+                                <td style="padding: 1rem;">
+                                    <div style="color: var(--text-primary); font-weight: 600;">57/150</div>
+                                    <div style="width: 100%; background: var(--bg-primary); height: 4px; border-radius: 2px; margin-top: 0.25rem;">
+                                        <div style="width: 38%; background: #eab308; height: 100%; border-radius: 2px;"></div>
+                                    </div>
+                                    <div style="color: var(--text-secondary); font-size: 0.8rem; margin-top: 0.25rem;">38%</div>
+                                </td>
+                                <td style="padding: 1rem;"><span class="badge badge-success">Đang bán</span></td>
+                                <td style="padding: 1rem;">
+                                    <button class="btn btn-sm btn-secondary" onclick="event.stopPropagation(); openEditShowtimeModal('ST004')" style="margin-right: 0.5rem;">✏️</button>
+                                    <button class="btn btn-sm btn-danger" onclick="event.stopPropagation(); deleteShowtime('ST004')">🗑️</button>
+                                </td>
+                            </tr>
+                            <tr onclick="openShowtimeDetail('ST005')" style="cursor: pointer;" 
+                                onmouseover="this.style.background='var(--bg-primary)'" 
+                                onmouseout="this.style.background='transparent'">
+                                <td style="padding: 1rem; color: var(--text-secondary);">ST005</td>
+                                <td style="padding: 1rem;">
+                                    <strong style="color: var(--text-primary);">Oppenheimer</strong>
+                                    <br><span style="color: var(--text-secondary); font-size: 0.85rem;">Drama, Lịch sử</span>
+                                </td>
+                                <td style="padding: 1rem; color: var(--text-primary);">Phòng 4</td>
+                                <td style="padding: 1rem; color: var(--text-primary); font-weight: 600; font-size: 1.1rem;">16:30</td>
+                                <td style="padding: 1rem; color: var(--text-secondary);">180 phút</td>
+                                <td style="padding: 1rem; color: #22c55e; font-weight: 600;">200.000đ</td>
+                                <td style="padding: 1rem;">
+                                    <div style="color: var(--text-primary); font-weight: 600;">62/80</div>
+                                    <div style="width: 100%; background: var(--bg-primary); height: 4px; border-radius: 2px; margin-top: 0.25rem;">
+                                        <div style="width: 78%; background: var(--primary-color); height: 100%; border-radius: 2px;"></div>
+                                    </div>
+                                    <div style="color: var(--text-secondary); font-size: 0.8rem; margin-top: 0.25rem;">78%</div>
+                                </td>
+                                <td style="padding: 1rem;"><span class="badge badge-success">Đang bán</span></td>
+                                <td style="padding: 1rem;">
+                                    <button class="btn btn-sm btn-secondary" onclick="event.stopPropagation(); openEditShowtimeModal('ST005')" style="margin-right: 0.5rem;">✏️</button>
+                                    <button class="btn btn-sm btn-danger" onclick="event.stopPropagation(); deleteShowtime('ST005')">🗑️</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Add Showtime Modal -->
+    <div id="addShowtimeModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Thêm Suất chiếu</h2>
+                <span class="close" onclick="closeAddShowtimeModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="addShowtimeForm">
+                    <div class="form-group">
+                        <label for="showtimeId">Mã suất chiếu *</label>
+                        <input type="text" id="showtimeId" placeholder="VD: ST006" required style="text-transform: uppercase;">
+                    </div>
+                    <div class="form-group">
+                        <label for="showtimeMovie">Phim *</label>
+                        <select id="showtimeMovie" required style="width: 100%; padding: 0.75rem; background: var(--bg-primary); border: 1px solid var(--border-color); border-radius: var(--radius-sm); color: var(--text-primary);">
+                            <option value="">-- Chọn phim --</option>
+                            <option value="1">Avengers: Endgame</option>
+                            <option value="2">Spider-Man: No Way Home</option>
+                            <option value="3">The Batman</option>
+                            <option value="4">Dune: Part Two</option>
+                            <option value="5">Oppenheimer</option>
+                            <option value="6">Deadpool & Wolverine</option>
+                            <option value="7">Inside Out 2</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="showtimeRoom">Phòng chiếu *</label>
+                        <select id="showtimeRoom" required style="width: 100%; padding: 0.75rem; background: var(--bg-primary); border: 1px solid var(--border-color); border-radius: var(--radius-sm); color: var(--text-primary);">
+                            <option value="">-- Chọn phòng --</option>
+                            <option value="1">Phòng 1 - Standard 2D (150 ghế)</option>
+                            <option value="2">Phòng 2 - Standard 3D (120 ghế)</option>
+                            <option value="3">Phòng 3 - IMAX (200 ghế)</option>
+                            <option value="4">Phòng 4 - VIP (80 ghế)</option>
+                        </select>
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div class="form-group">
+                            <label for="showtimeDate">Ngày chiếu *</label>
+                            <input type="date" id="showtimeDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="showtimeTime">Giờ chiếu *</label>
+                            <input type="time" id="showtimeTime" required>
+                        </div>
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div class="form-group">
+                            <label for="showtimePrice">Giá vé (VNĐ) *</label>
+                            <input type="number" id="showtimePrice" placeholder="VD: 80000" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="showtimeDuration">Thời lượng (phút) *</label>
+                            <input type="number" id="showtimeDuration" placeholder="VD: 120" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="showtimeNote">Ghi chú</label>
+                        <textarea id="showtimeNote" rows="3" placeholder="Ghi chú về suất chiếu..." 
+                            style="width: 100%; padding: 0.75rem; background: var(--bg-primary); border: 1px solid var(--border-color); border-radius: var(--radius-sm); color: var(--text-primary); resize: vertical;"></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeAddShowtimeModal()">Hủy</button>
+                <button class="btn btn-primary" onclick="submitAddShowtime()">Thêm</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Showtime Modal -->
+    <div id="editShowtimeModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Chỉnh sửa Suất chiếu</h2>
+                <span class="close" onclick="closeEditShowtimeModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="editShowtimeForm">
+                    <div class="form-group">
+                        <label>Mã suất chiếu</label>
+                        <input type="text" id="editShowtimeId" readonly style="background: var(--bg-primary); cursor: not-allowed;">
+                    </div>
+                    <div class="form-group">
+                        <label for="editShowtimeMovie">Phim *</label>
+                        <select id="editShowtimeMovie" required style="width: 100%; padding: 0.75rem; background: var(--bg-primary); border: 1px solid var(--border-color); border-radius: var(--radius-sm); color: var(--text-primary);">
+                            <option value="1">Avengers: Endgame</option>
+                            <option value="2">Spider-Man: No Way Home</option>
+                            <option value="3">The Batman</option>
+                            <option value="4">Dune: Part Two</option>
+                            <option value="5">Oppenheimer</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="editShowtimeRoom">Phòng chiếu *</label>
+                        <select id="editShowtimeRoom" required style="width: 100%; padding: 0.75rem; background: var(--bg-primary); border: 1px solid var(--border-color); border-radius: var(--radius-sm); color: var(--text-primary);">
+                            <option value="1">Phòng 1 - Standard 2D</option>
+                            <option value="2">Phòng 2 - Standard 3D</option>
+                            <option value="3">Phòng 3 - IMAX</option>
+                            <option value="4">Phòng 4 - VIP</option>
+                        </select>
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div class="form-group">
+                            <label for="editShowtimeDate">Ngày chiếu *</label>
+                            <input type="date" id="editShowtimeDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="editShowtimeTime">Giờ chiếu *</label>
+                            <input type="time" id="editShowtimeTime" required>
+                        </div>
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div class="form-group">
+                            <label for="editShowtimePrice">Giá vé (VNĐ) *</label>
+                            <input type="number" id="editShowtimePrice" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="editShowtimeStatus">Trạng thái *</label>
+                            <select id="editShowtimeStatus" required style="width: 100%; padding: 0.75rem; background: var(--bg-primary); border: 1px solid var(--border-color); border-radius: var(--radius-sm); color: var(--text-primary);">
+                                <option value="upcoming">Sắp chiếu</option>
+                                <option value="selling">Đang bán</option>
+                                <option value="showing">Đang chiếu</option>
+                                <option value="ended">Đã kết thúc</option>
+                                <option value="cancelled">Đã hủy</option>
+                            </select>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-danger" onclick="deleteCurrentShowtime()">Xóa suất chiếu</button>
+                <button class="btn btn-secondary" onclick="closeEditShowtimeModal()">Hủy</button>
+                <button class="btn btn-primary" onclick="submitEditShowtime()">Cập nhật</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Showtime Detail Modal -->
+    <div id="showtimeDetailModal" class="modal">
+        <div class="modal-content" style="max-width: 900px;">
+            <div class="modal-header">
+                <h2>Chi tiết Suất chiếu</h2>
+                <span class="close" onclick="closeShowtimeDetailModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <!-- Showtime Info -->
+                <div style="margin-bottom: 2rem;">
+                    <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 1.5rem;">
+                        <div>
+                            <h3 style="color: var(--primary-color); margin: 0 0 0.5rem 0; font-size: 1.5rem;">Avengers: Endgame</h3>
+                            <p style="margin: 0; color: var(--text-secondary);">Mã: ST001 | Rạp: Galaxy Nguyễn Du</p>
+                        </div>
+                        <span class="badge badge-danger">Đang chiếu</span>
+                    </div>
+
+                    <div style="background: var(--bg-primary); padding: 1.5rem; border-radius: var(--radius-md); margin-bottom: 1.5rem;">
+                        <h4 style="margin: 0 0 1rem 0; color: var(--text-primary); font-size: 1.1rem;">🎬 Thông tin suất chiếu</h4>
+                        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem;">
+                            <div>
+                                <p style="margin: 0; color: var(--text-secondary); font-size: 0.85rem;">🚪 Phòng</p>
+                                <p style="margin: 0.25rem 0 0 0; color: var(--text-primary); font-weight: 500;">Phòng 1 - Standard 2D</p>
+                            </div>
+                            <div>
+                                <p style="margin: 0; color: var(--text-secondary); font-size: 0.85rem;">📅 Ngày chiếu</p>
+                                <p style="margin: 0.25rem 0 0 0; color: var(--text-primary); font-weight: 500;">17/10/2024</p>
+                            </div>
+                            <div>
+                                <p style="margin: 0; color: var(--text-secondary); font-size: 0.85rem;">⏰ Giờ chiếu</p>
+                                <p style="margin: 0.25rem 0 0 0; color: var(--text-primary); font-weight: 500;">09:00 - 12:01</p>
+                            </div>
+                            <div>
+                                <p style="margin: 0; color: var(--text-secondary); font-size: 0.85rem;">⏱️ Thời lượng</p>
+                                <p style="margin: 0.25rem 0 0 0; color: var(--text-primary); font-weight: 500;">181 phút</p>
+                            </div>
+                            <div>
+                                <p style="margin: 0; color: var(--text-secondary); font-size: 0.85rem;">💰 Giá vé</p>
+                                <p style="margin: 0.25rem 0 0 0; color: #22c55e; font-weight: 600; font-size: 1.05rem;">80.000đ</p>
+                            </div>
+                            <div>
+                                <p style="margin: 0; color: var(--text-secondary); font-size: 0.85rem;">🎭 Thể loại</p>
+                                <p style="margin: 0.25rem 0 0 0; color: var(--text-primary); font-weight: 500;">Hành động, Sci-Fi</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <hr style="border: none; border-top: 1px solid var(--border-color); margin: 1.5rem 0;">
+
+                <!-- Statistics -->
+                <div>
+                    <h4 style="margin-bottom: 1rem; color: var(--text-primary);">📊 Thống kê bán vé</h4>
+                    <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-bottom: 1.5rem;">
+                        <div style="text-align: center; padding: 1rem; background: var(--bg-primary); border-radius: var(--radius-sm);">
+                            <p style="margin: 0; color: var(--text-secondary); font-size: 0.85rem;">Tổng ghế</p>
+                            <p style="margin: 0.5rem 0 0 0; color: var(--text-primary); font-size: 1.5rem; font-weight: 600;">150</p>
+                        </div>
+                        <div style="text-align: center; padding: 1rem; background: var(--bg-primary); border-radius: var(--radius-sm);">
+                            <p style="margin: 0; color: var(--text-secondary); font-size: 0.85rem;">Đã bán</p>
+                            <p style="margin: 0.5rem 0 0 0; color: #22c55e; font-size: 1.5rem; font-weight: 600;">128</p>
+                        </div>
+                        <div style="text-align: center; padding: 1rem; background: var(--bg-primary); border-radius: var(--radius-sm);">
+                            <p style="margin: 0; color: var(--text-secondary); font-size: 0.85rem;">Tỷ lệ lấp đầy</p>
+                            <p style="margin: 0.5rem 0 0 0; color: var(--primary-color); font-size: 1.5rem; font-weight: 600;">85%</p>
+                        </div>
+                        <div style="text-align: center; padding: 1rem; background: var(--bg-primary); border-radius: var(--radius-sm);">
+                            <p style="margin: 0; color: var(--text-secondary); font-size: 0.85rem;">Doanh thu</p>
+                            <p style="margin: 0.5rem 0 0 0; color: #eab308; font-size: 1.5rem; font-weight: 600;">10.24M</p>
+                        </div>
+                    </div>
+
+                    <!-- Seat Map Preview -->
+                    <div style="background: var(--bg-primary); padding: 1.5rem; border-radius: var(--radius-md);">
+                        <h4 style="margin: 0 0 1rem 0; color: var(--text-primary); font-size: 1.1rem;">💺 Sơ đồ ghế ngồi</h4>
+                        <div style="text-align: center; padding: 2rem; background: var(--bg-secondary); border-radius: var(--radius-sm);">
+                            <p style="margin: 0; color: var(--text-secondary);">🖥️ MÀN HÌNH</p>
+                            <div style="margin-top: 1.5rem; display: inline-block;">
+                                <p style="margin: 0 0 0.5rem 0; color: var(--text-primary); font-size: 0.9rem;">
+                                    <span style="display: inline-block; width: 12px; height: 12px; background: #22c55e; border-radius: 2px; margin-right: 0.5rem;"></span>
+                                    Còn trống: 22 ghế
+                                </p>
+                                <p style="margin: 0; color: var(--text-primary); font-size: 0.9rem;">
+                                    <span style="display: inline-block; width: 12px; height: 12px; background: #ef4444; border-radius: 2px; margin-right: 0.5rem;"></span>
+                                    Đã đặt: 128 ghế
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-danger" onclick="deleteShowtimeFromDetail()">Xóa suất chiếu</button>
+                <button class="btn btn-secondary" onclick="closeShowtimeDetailModal()">Đóng</button>
+                <button class="btn btn-primary" onclick="openEditShowtimeFromDetail()">Chỉnh sửa</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../../js/main.js"></script>
+    <script>
+        window.currentShowtimeId = null;
+
+        // Showtimes data for Galaxy Nguyễn Du
+        const showtimes = [
+            { id: 'ST001', movie: 'Avengers: Endgame', movieId: 1, room: 'Phòng 1', roomId: 1, date: '2024-10-17', time: '09:00', price: 80000, duration: 181, status: 'showing', totalSeats: 150, bookedSeats: 128 },
+            { id: 'ST002', movie: 'Spider-Man: No Way Home', movieId: 2, room: 'Phòng 2', roomId: 2, date: '2024-10-17', time: '10:30', price: 100000, duration: 148, status: 'selling', totalSeats: 120, bookedSeats: 54 },
+            { id: 'ST003', movie: 'The Batman', movieId: 3, room: 'Phòng 3', roomId: 3, date: '2024-10-17', time: '12:00', price: 150000, duration: 176, status: 'showing', totalSeats: 200, bookedSeats: 184 },
+            { id: 'ST004', movie: 'Dune: Part Two', movieId: 4, room: 'Phòng 1', roomId: 1, date: '2024-10-17', time: '14:00', price: 80000, duration: 166, status: 'selling', totalSeats: 150, bookedSeats: 57 },
+            { id: 'ST005', movie: 'Oppenheimer', movieId: 5, room: 'Phòng 4', roomId: 4, date: '2024-10-17', time: '16:30', price: 200000, duration: 180, status: 'selling', totalSeats: 80, bookedSeats: 62 }
+        ];
+
+        // Filter showtimes
+        function filterShowtimes() {
+            // This would filter the table based on selected criteria
+            console.log('Filtering showtimes...');
+        }
+
+        // Add Showtime Modal
+        function openAddShowtimeModal() {
+            document.getElementById('addShowtimeModal').style.display = 'block';
+        }
+
+        function closeAddShowtimeModal() {
+            document.getElementById('addShowtimeModal').style.display = 'none';
+            document.getElementById('addShowtimeForm').reset();
+        }
+
+        function submitAddShowtime() {
+            const id = document.getElementById('showtimeId').value;
+            const movie = document.getElementById('showtimeMovie').options[document.getElementById('showtimeMovie').selectedIndex].text;
+            
+            if (!id || !movie) {
+                alert('Vui lòng điền đầy đủ thông tin bắt buộc!');
+                return;
+            }
+            
+            alert(`Thêm suất chiếu thành công!\n\nMã: ${id}\nPhim: ${movie}\nRạp: Galaxy Nguyễn Du`);
+            closeAddShowtimeModal();
+        }
+
+        // Edit Showtime Modal
+        function openEditShowtimeModal(showId) {
+            const show = showtimes.find(s => s.id === showId);
+            if (!show) return;
+            
+            document.getElementById('editShowtimeId').value = show.id;
+            document.getElementById('editShowtimeMovie').value = show.movieId;
+            document.getElementById('editShowtimeRoom').value = show.roomId;
+            document.getElementById('editShowtimeDate').value = show.date;
+            document.getElementById('editShowtimeTime').value = show.time;
+            document.getElementById('editShowtimePrice').value = show.price;
+            document.getElementById('editShowtimeStatus').value = show.status;
+            
+            window.currentShowtimeId = showId;
+            document.getElementById('editShowtimeModal').style.display = 'block';
+        }
+
+        function closeEditShowtimeModal() {
+            document.getElementById('editShowtimeModal').style.display = 'none';
+            window.currentShowtimeId = null;
+        }
+
+        function submitEditShowtime() {
+            alert('Cập nhật suất chiếu thành công!');
+            closeEditShowtimeModal();
+        }
+
+        function deleteCurrentShowtime() {
+            if (confirm('Bạn có chắc chắn muốn xóa suất chiếu này? Thao tác này không thể hoàn tác!')) {
+                alert('Đã xóa suất chiếu thành công!');
+                closeEditShowtimeModal();
+            }
+        }
+
+        // Showtime Detail Modal
+        function openShowtimeDetail(showId) {
+            window.currentShowtimeId = showId;
+            document.getElementById('showtimeDetailModal').style.display = 'block';
+        }
+
+        function closeShowtimeDetailModal() {
+            document.getElementById('showtimeDetailModal').style.display = 'none';
+            window.currentShowtimeId = null;
+        }
+
+        function openEditShowtimeFromDetail() {
+            closeShowtimeDetailModal();
+            if (window.currentShowtimeId) {
+                openEditShowtimeModal(window.currentShowtimeId);
+            }
+        }
+
+        function deleteShowtimeFromDetail() {
+            if (confirm('Bạn có chắc chắn muốn xóa suất chiếu này? Thao tác này không thể hoàn tác!')) {
+                alert('Đã xóa suất chiếu thành công!');
+                closeShowtimeDetailModal();
+            }
+        }
+
+        function deleteShowtime(showId) {
+            if (confirm('Bạn có chắc chắn muốn xóa suất chiếu này? Thao tác này không thể hoàn tác!')) {
+                alert('Đã xóa suất chiếu thành công!');
+            }
+        }
+
+        // Close modals when clicking outside
+        window.onclick = function(event) {
+            const modals = ['addShowtimeModal', 'editShowtimeModal', 'showtimeDetailModal'];
+            modals.forEach(modalId => {
+                const modal = document.getElementById(modalId);
+                if (event.target === modal) {
+                    modal.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</body>
+</html>
+
+
+
